@@ -1,0 +1,79 @@
+Design: Local-First Cognitive Runtime for a Public Archive's Document-Scanning Queue
+
+Introduction
+
+The local-first cognitive runtime is a design for a cognitive runtime that prioritizes local decision-making and minimizes the need for external context. This design is particularly useful for a public archive's document-scanning queue, where the workload is diverse and unpredictable. The runtime aims to make decisions based on local information, observe different catalogue versions, and allow for operator intervention. The goal is to create a robust and adaptive system that can handle the complexities of the scanning queue while minimizing the need for external context.
+
+Design Choices
+
+One design choice worth testing even if it fails is the use of a hybrid approach that combines the benefits of both local and global decision-making. This approach involves using local cognitive processes to make decisions based on local information, while also allowing for global knowledge to be incorporated through external sources. For example, the runtime could use local knowledge to determine the priority of a document, while also allowing for global knowledge to be used to determine the overall efficiency of the scanning process.
+
+Another design choice worth testing is the use of a feedback loop to learn from corrections. This approach involves using the results of corrections to update the runtime's knowledge and improve its decision-making capabilities. For example, if a correction is made to a document's priority, the runtime could use this information to adjust its decision-making process for future documents.
+
+Tools and Actions
+
+The runtime will utilize a variety of tools and actions to manage the document-scanning queue. These tools and actions will include:
+
+1. Catalogues: The runtime will use local catalogues to store information about the documents in the queue. These catalogues will be updated in real-time based on new information and corrections.
+2. Workers: The runtime will use a variety of workers to perform the scanning tasks. These workers will be able to observe different catalogue versions and make decisions based on local information.
+3. Operators: The runtime will use operators to intervene in the scanning process and make decisions based on global knowledge.
+4. Feedback: The runtime will use feedback to learn from corrections and improve its decision-making capabilities.
+
+World Representation
+
+The runtime will use a minimal record shape with named fields to represent the documents in the queue. This shape will include fields such as:
+
+1. Document ID
+2. Priority
+3. Status
+4. Scanner ID
+5. Scanner Name
+
+Provenance
+
+The runtime will maintain a record of the provenance of each document in the queue. This provenance will include information such as:
+
+1. Creation date
+2. Last update date
+3. Last correction date
+4. Scanner ID
+5. Scanner Name
+
+Governance
+
+The runtime will be governed by a set of rules and policies that dictate how the documents in the queue should be managed. These rules and policies will include:
+
+1. Priority: The runtime will prioritize documents based on their priority.
+2. Scanner: The runtime will assign scanning tasks to workers based on their availability and expertise.
+3. Operator: The runtime will allow operators to intervene in the scanning process and make decisions based on global knowledge.
+
+Evaluation
+
+The runtime will be evaluated based on a variety of metrics, including:
+
+1. Accuracy: The runtime will be evaluated based on the accuracy of its decisions.
+2. Efficiency: The runtime will be evaluated based on the efficiency of its scanning process.
+3. Scalability: The runtime will be evaluated based on its ability to handle a large volume of documents.
+
+Persistence after Restart
+
+The runtime will be designed to persist after restart. This will involve:
+
+1. Saving the current state of the document-scanning queue.
+2. Saving the current state of the catalogues and workers.
+3. Restoring the state of the runtime when it is restarted.
+
+Coordination between Workers
+
+The runtime will use a variety of coordination mechanisms to ensure that the workers are working together effectively. These mechanisms will include:
+
+1. Leader-follower: The runtime will use a leader-follower mechanism to coordinate the work of the workers.
+2. Round-robin: The runtime will use a round-robin mechanism to assign scanning tasks to workers.
+
+First Implementation Milestone
+
+The first implementation milestone will be to develop a basic version of the runtime that can handle a small volume of documents. This version will be designed to demonstrate the core principles of the runtime and will be used as a starting point for further development.
+
+Conclusion
+
+The local-first cognitive runtime is a design that prioritizes local decision-making and minimizes the need for external context. This design is particularly useful for a public archive's document-scanning queue, where the workload is diverse and unpredictable. The runtime aims to make decisions based on local information, observe different catalogue versions, and allow for operator intervention. The goal is to create a robust and adaptive system that can handle the complexities of the scanning queue while minimizing the need for external context. While the runtime is not expected to achieve general intelligence, it is designed to be a useful tool for managing the document-scanning queue and can be used as a starting point for further development.

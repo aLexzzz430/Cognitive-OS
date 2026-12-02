@@ -1,0 +1,58 @@
+## Local-First Cognitive Runtime for a Public Archive Scan Queue
+
+This design outlines a local-first cognitive runtime for a public archive’s document scanning queue, prioritizing resilience, human oversight, and iterative improvement. The core principle is a reactive, simulation-driven system that learns from corrections and anticipates potential issues, all operating within a constrained, self-contained environment.
+
+**Core Architecture:**
+
+The runtime, dubbed “Chronos,” operates on a single server, leveraging a local database (PostgreSQL) for persistent state and a custom-built actor system (written in Rust) for concurrency and planning. Chronos doesn't aim for general intelligence; it’s a sophisticated workflow engine.
+
+**World Representation:**
+
+The archive’s document collection is represented as a directed acyclic graph (DAG) within the database. Nodes represent boxes, and edges represent the order of documents within those boxes. Each node contains metadata: box ID, estimated document count, fragility assessment (low, medium, high), and associated catalogue versions. 
+
+**Planning Loop & Simulation:**
+
+Chronos employs a planning loop. Initially, a patron schedules a scan. The system generates a proposed scan plan – a sequence of boxes and documents – based on the catalogue data and pre-defined heuristics (e.g., prioritizing lower fragility items first). This plan is then *simulated* – Chronos runs the plan through a simplified document processing model, estimating scan time and potential bottlenecks. 
+
+**Tools & Actions:**
+
+Chronos’s actions are limited to:
+*   **Propose Scan Plan:** Generates a new scan plan.
+*   **Simulate Scan Plan:** Runs a simulation.
+*   **Correct Deadline:** Modifies a box’s deadline.
+*   **Withdraw Scan Permission:** Revokes scanning rights for a box.
+*   **Record Observation:** Logs a worker’s catalogue version.
+
+**Governance & Learning:**
+
+Multiple workers (simulated here) can observe different catalogue versions. Chronos tracks these observations and uses them to refine its heuristics – for example, if multiple workers consistently report a different fragility assessment for a box, Chronos adjusts its prioritization accordingly.  Corrections to deadlines trigger a re-simulation of the plan. 
+
+**Memory & Provenance:**
+
+All state, including catalogue versions, scan plans, and worker observations, is stored persistently in PostgreSQL.  Each action is logged with a timestamp, user ID (simulated), and a detailed description, creating a complete provenance trail.
+
+**Trace Example:**
+
+Consider Box 123. Initially, a deadline of 2024-03-15 is set. A worker, observing a catalogue version indicating high fragility, suggests extending the deadline to 2024-03-22. Chronos accepts this correction, re-simulates the plan, and adjusts the scan order to prioritize Box 123.  Later, another worker, observing a catalogue version showing low fragility, suggests the original deadline. Chronos, considering both perspectives, might propose a hybrid approach – scanning Box 123 with heightened care but adhering to the original deadline.
+
+**Persistence After Restart:**
+
+Chronos utilizes PostgreSQL’s snapshot isolation to ensure data consistency upon restart. 
+
+**Coordination Between Workers:**
+
+Coordination is achieved through asynchronous message passing within the actor system, allowing workers to react to changes in the state without blocking the main planning loop.
+
+**First Implementation Milestone:**
+
+A functional prototype focusing solely on deadline correction and plan simulation, validating the core planning loop and data persistence.
+
+**Design Choice Worth Testing (Even if it Fails):**
+
+Implementing a rudimentary "confidence score" for catalogue versions.  The idea is to assign a confidence level to each observed catalogue version based on factors like the number of workers observing it and the consistency of its data.  This is a complex area and likely to introduce significant overhead and inaccuracies.  If it fails, it will highlight the difficulty of automatically resolving conflicting catalogue information.
+
+**Conditions for Losing to FIFO:**
+
+If the archive’s catalogue is inherently unstable and rapidly changing, with no discernible patterns, a simple FIFO (First-In, First-Out) queue – simply processing boxes in the order they are scheduled – would likely outperform Chronos. The cost of checking the confidence of catalogue versions would outweigh the benefits.
+
+**Cost of Checking:**  Checking the confidence of a catalogue version involves querying the database for all worker observations related to that version, calculating a confidence score, and potentially triggering a re-simulation.  The cost would be measured in CPU time and database query latency.  A simple FIFO baseline would only require a single database query to determine the next box to scan.

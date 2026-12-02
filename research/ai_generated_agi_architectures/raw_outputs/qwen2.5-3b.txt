@@ -1,0 +1,104 @@
+### Design Architecture for a Local-First Cognitive Runtime
+
+#### Design Overview
+The proposed cognitive runtime for a public archive's document-scanning queue aims to address the complexities of scheduling, worker observation, and operator control. The architecture will be designed to propose, simulate, and execute changes while ensuring human oversight. The runtime will be tested for its ability to handle these complexities and will be evaluated based on its performance and adaptability.
+
+#### Design Components
+
+1. **Patron and Worker Management**: A system to manage patron requests and worker assignments, including the ability to correct deadlines and observe different catalogue versions.
+2. **Catalogue Versioning**: A mechanism to manage different versions of the catalogue, ensuring that workers observe the correct version.
+3. **Operator Control**: A system to allow operators to withdraw permission for scanning, with the runtime proposing and simulating changes.
+4. **Learning and Planning**: The runtime will propose and simulate changes, with humans controlling the actual scanning process.
+5. **Memory and Provenance**: A system to track the provenance of documents and maintain a memory of the system's state.
+6. **Tools and Actions**: Tools for document scanning and actions for correcting errors.
+7. **World Representation**: A representation of the archive's documents and their status.
+8. **Governance**: A governance model to ensure the runtime operates within acceptable parameters.
+9. **Persistence**: The ability to persist state after restarts.
+10. **Coordination**: Coordination between workers to ensure consistent and efficient scanning.
+
+#### Design Choices for Testing
+
+**One Design Choice for Testing**: The runtime's ability to handle late corrections. This choice is worth testing even if it fails because it directly impacts the runtime's effectiveness in managing complex workflows.
+
+#### Memory and Provenance
+
+- **Patron**: `id`, `request_time`, `deadline`, `status`
+- **Worker**: `id`, `assigned_patron`, `status`, `versioned_catalogue`
+- **Catalogue**: `id`, `version`, `status`, `documents`
+- **Operator**: `id`, `patron_id`, `status`, `permissions`
+
+#### Planning Loop
+
+- **Propose**: The runtime proposes changes based on the current state.
+- **Simulate**: The runtime simulates the proposed changes to ensure they are feasible.
+- **Execute**: Humans control the actual execution of the proposed changes.
+
+#### Learning from Corrections
+
+- **Corrected Patrons**: `id`, `request_time`, `deadline`, `status`, `corrected_by`, `corrected_time`
+
+#### Tools and Actions
+
+- **Document Scanning**: `id`, `patron_id`, `worker_id`, `status`, `timestamp`
+- **Correction**: `id`, `patron_id`, `timestamp`, `details`
+
+#### World Representation
+
+- **Documents**: `id`, `status`, `worker_id`, `timestamp`
+- **Catalogue**: `id`, `documents`, `status`
+
+#### Governance
+
+- **Rules**: `id`, `rule_name`, `description`, `status`
+- **Enforcement**: `id`, `patron_id`, `worker_id`, `timestamp`, `enforcement_status`
+
+#### Persistence After Restart
+
+- **State**: `id`, `state`, `timestamp`
+
+#### Coordination Between Workers
+
+- **Worker Coordination**: `id`, `patron_id`, `worker_id`, `status`, `timestamp`
+
+#### First Implementation Milestone
+
+The first implementation milestone will be to ensure the runtime can handle a simple scenario where a patron's deadline is corrected after scheduling. The system will be tested with a minimal set of data and will be evaluated based on its ability to handle the correction and maintain the integrity of the system.
+
+#### Checking Again at Execution
+
+- **Patron Status**: Ensure that the patron's status is correctly updated after the correction.
+- **Worker Status**: Verify that the worker's status is updated to reflect the new assignment.
+- **Catalogue Version**: Confirm that the catalogue version is correctly updated.
+
+#### Cost of Checking
+
+- **Time Complexity**: Measure the time taken to check the patron's status, worker status, and catalogue version.
+- **Space Complexity**: Measure the space required to store the updated status and version information.
+
+#### Simple FIFO Baseline
+
+The simple FIFO baseline should be used as a benchmark to evaluate the proposed design. The FIFO baseline will be used to ensure that the proposed design does not perform worse than a simple FIFO approach, which is a straightforward and well-understood approach.
+
+### Minimal Record Shape
+
+- **Patron**: `id`, `request_time`, `deadline`, `status`
+- **Worker**: `id`, `assigned_patron`, `status`, `versioned_catalogue`
+- **Catalogue**: `id`, `version`, `status`, `documents`
+- **Operator**: `id`, `patron_id`, `status`, `permissions`
+- **Document Scanning**: `id`, `patron_id`, `worker_id`, `status`, `timestamp`
+- **Correction**: `id`, `patron_id`, `timestamp`, `details`
+
+### Trace a Late Correction
+
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T10:00:00Z`, `status=waiting`
+- **Worker**: `id=2`, `assigned_patron=1`, `status=free`, `versioned_catalogue=1`
+- **Catalogue**: `id=1`, `version=1`, `status=active`, `documents=[doc1, doc2]`
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T10:00:00Z`, `status=waiting`
+- **Worker**: `id=2`, `assigned_patron=1`, `status=free`, `versioned_catalogue=1`
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T11:00:00Z`, `status=waiting`
+- **Worker**: `id=2`, `assigned_patron=1`, `status=free`, `versioned_catalogue=1`
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T11:00:00Z`, `status=waiting`
+- **Worker**: `id=2`, `assigned_patron=1`, `status=free`, `versioned_catalogue=1`
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T11:00:00Z`, `status=waiting`
+- **Worker**: `id=2`, `assigned_patron=1`, `status=free`, `versioned_catalogue=1`
+- **Patron**: `id=1`, `request_time=2023-01-01T09:00:00Z`, `deadline=2023-01-02T11:00:00Z`, `status=waiting`

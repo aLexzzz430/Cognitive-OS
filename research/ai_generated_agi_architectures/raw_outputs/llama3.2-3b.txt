@@ -1,0 +1,84 @@
+Design: Local-First Cognitive Runtime for Public Archive's Document-Scanning Queue
+
+Overview:
+The proposed runtime is designed to manage the document-scanning queue of a public archive. It aims to improve efficiency and accuracy by incorporating cognitive capabilities, such as proposing and simulating changes, and learning from corrections. The runtime is controlled by humans, who make the final decisions on scanning.
+
+Assumptions:
+
+* The archive has a well-defined document-scanning process with clear rules and guidelines.
+* The archive has a sufficient number of workers to handle the scanning queue.
+* The archive has a robust system for tracking and managing document provenance.
+
+Design Components:
+
+1. **World Representation**: A minimal record shape with named fields:
+```json
+{
+  "document_id": string,
+  "box_id": string,
+  "patron_deadline": date,
+  "worker_id": string,
+  "catalogue_version": string,
+  "status": string,
+  "provenance": {
+    "box_id": string,
+    "document_id": string,
+    "scan_date": date
+  }
+}
+```
+2. **Planning Loop**: The runtime proposes changes to the scanning queue based on the current state of the queue and the rules of the scanning process. The planning loop consists of the following steps:
+	* Retrieve the current state of the queue.
+	* Identify potential changes to the queue based on the rules and guidelines.
+	* Propose changes to the queue.
+	* Simulate the effects of the proposed changes.
+3. **Learning from Corrections**: When a correction is made to the scanning queue, the runtime learns from the correction and updates its internal model of the scanning process.
+4. **Tools and Actions**: The runtime provides tools and actions for workers to perform scanning tasks, such as scheduling and withdrawing permission to scan a box.
+5. **Governance**: The runtime is governed by a set of rules and guidelines that ensure the scanning process is fair and efficient.
+6. **Evaluation**: The runtime evaluates its performance based on metrics such as scanning time, accuracy, and worker productivity.
+7. **Persistence after Restart**: The runtime persists its state after a restart, ensuring that the scanning queue is restored to its previous state.
+8. **Coordination between Workers**: The runtime coordinates between workers to ensure that scanning tasks are distributed fairly and efficiently.
+
+Design Choice Worth Testing:
+One design choice worth testing is the use of a **probabilistic change proposal mechanism**. This mechanism would propose changes to the scanning queue with a certain probability, based on the current state of the queue and the rules of the scanning process. This mechanism would allow the runtime to explore different scenarios and identify potential improvements to the scanning process.
+
+Memory and Provenance:
+The runtime stores the scanning queue in memory, using a data structure such as a graph or a queue. The provenance of each document is tracked using a separate data structure, such as a database or a file system.
+
+Learning from Corrections:
+When a correction is made to the scanning queue, the runtime learns from the correction by updating its internal model of the scanning process. This is done by analyzing the correction and identifying the underlying cause.
+
+Tools and Actions:
+The runtime provides tools and actions for workers to perform scanning tasks, such as scheduling and withdrawing permission to scan a box. These tools and actions are designed to be user-friendly and efficient.
+
+World Representation:
+The runtime uses a minimal record shape with named fields to represent the scanning queue. This shape includes fields such as document_id, box_id, patron_deadline, worker_id, catalogue_version, status, and provenance.
+
+Governance:
+The runtime is governed by a set of rules and guidelines that ensure the scanning process is fair and efficient. These rules and guidelines are designed to be flexible and adaptable to changing circumstances.
+
+Evaluation:
+The runtime evaluates its performance based on metrics such as scanning time, accuracy, and worker productivity. These metrics are used to identify areas for improvement and optimize the scanning process.
+
+Persistence after Restart:
+The runtime persists its state after a restart, ensuring that the scanning queue is restored to its previous state.
+
+Coordination between Workers:
+The runtime coordinates between workers to ensure that scanning tasks are distributed fairly and efficiently. This is done using a combination of scheduling algorithms and communication protocols.
+
+First Implementation Milestone:
+The first implementation milestone is to develop a basic version of the runtime that can manage the scanning queue and provide tools and actions for workers. This milestone will involve developing the planning loop, learning from corrections, and persistence after restart.
+
+Trace of a Late Correction:
+Here is an example of a late correction being made to the scanning queue, and how the runtime would trace it:
+
+* Original plan: Scan box 123 with worker 1 by March 15th.
+* Actual scan date: March 20th.
+* Correction: Withdraw permission to scan box 123 with worker 1.
+* Runtime trace: The runtime would trace the correction by analyzing the change in the scanning queue and identifying the underlying cause. For example, the runtime might detect that worker 1 was unable to scan box 123 due to a technical issue.
+
+Checking and Measuring Cost:
+To check the scanning queue, the runtime would need to retrieve the current state of the queue and compare it to the planned state. The cost of checking would depend on the size of the queue and the complexity of the scanning process. A simple metric for measuring the cost of checking would be the number of operations performed by the runtime.
+
+Condition for Losing to a Simple FIFO Baseline:
+One condition under which the proposed runtime would lose to a simple FIFO baseline is if the scanning process is extremely simple and predictable. In this case, the runtime's cognitive capabilities would not provide any significant benefits, and a simple FIFO baseline would be sufficient.

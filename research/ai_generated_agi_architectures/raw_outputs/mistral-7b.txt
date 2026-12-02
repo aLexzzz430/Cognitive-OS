@@ -1,0 +1,47 @@
+ Title: Local-First Cognitive Runtime for Document Scanning Queue in a Public Archive
+
+The Local-First Cognitive Runtime (LFCR) is a proposed system designed to manage a public archive's document-scanning queue, addressing the unique challenges of deadline corrections, version discrepancies, and human intervention.
+
+Design Choices:
+1. Decentralized Memory and Provenance: Each worker maintains a local memory, ensuring data availability even when network connections are unstable. Each action, decision, and change is logged with timestamps and provenance for traceability and auditing.
+
+2. Planning Loop: The system employs a recursive planning loop, allowing it to propose and simulate changes based on the current state and the desired outcome. The loop considers the deadline, worker availability, and catalog versions.
+
+3. Learning from Corrections: The system learns from human corrections, updating its models and heuristics to improve future decisions. This learning is incremental, allowing the system to adapt over time.
+
+4. Tools and Actions: The system provides tools for scheduling, rescheduling, and withdrawing scanning permissions. Actions include assigning tasks, monitoring progress, and logging corrections.
+
+5. World Representation: The system represents the world as a graph, with nodes representing documents, boxes, deadlines, and workers, and edges representing relationships such as task assignments and dependencies.
+
+6. Governance: A central authority oversees the system, ensuring compliance with policies, resolving conflicts, and making final decisions when necessary.
+
+7. Evaluation: The system's performance is evaluated based on factors such as task completion rate, average completion time, and user satisfaction.
+
+8. Persistence after Restart: The system saves its state periodically, allowing it to resume work after a restart.
+
+9. Coordination between Workers: Workers communicate through a peer-to-peer network, sharing updates and coordinating their actions.
+
+10. First Implementation Milestone: The initial implementation will focus on scheduling, task assignment, and basic monitoring, with subsequent milestones adding features such as simulation, learning, and governance.
+
+Minimal Record Shape:
+- Document ID
+- Box ID
+- Deadline
+- Current Status (Unscanned, In Progress, Completed, Withdrawn)
+- Assigned Worker ID
+- Version of Catalogue
+- Timestamps (Creation, Last Update)
+- Provenance (Who made each change)
+
+Trace a Late Correction:
+1. A patron requests to extend a deadline for a specific document.
+2. The system proposes changes to the schedule, considering worker availability and catalog versions.
+3. The central authority reviews the proposed changes and approves the extension.
+4. The system updates the document's deadline and notifies the assigned worker.
+5. If the worker has already started scanning the document, they complete the scan and correct the metadata accordingly.
+
+At execution, the system checks the current status of each document, the assigned worker's availability, and the catalog version to ensure the proposed changes are feasible. The cost of checking can be measured by the time taken to gather and process this information.
+
+The LFCR should lose to a simple FIFO baseline under conditions where the archive's workload is entirely predictable and does not require adaptability or optimization. In such cases, the simplicity of the FIFO system may outperform the LFCR's more complex planning and learning mechanisms. However, in real-world scenarios, the LFCR's ability to adapt and learn from corrections is expected to provide significant benefits.
+
+This design is based on the assumption that the archive's workload is complex enough to benefit from the proposed features, and that the system's learning and adaptability will improve its performance over time. Benchmarks will be developed and measured separately to evaluate the system's effectiveness.
