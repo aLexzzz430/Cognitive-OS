@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T18:53:22.5309269Z",
+  "done_reason": "stop",
+  "eval_count": 968,
+  "prompt_eval_count": 260,
+  "eval_duration": 34869484000,
+  "model": "olmo2:7b",
+  "manifest_digest": "4208d3b406db076e1569c97a2fb67cf9c86b845544c1a61ff218259daf9e3538",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "olmo2",
+    "families": [
+      "olmo2"
+    ],
+    "parameter_size": "7.3B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 4096,
+    "embedding_length": 4096
+  },
+  "answer_sha256": "a9f6d40cca4bacff0fb8f85b701ed62dd1148bf727e854326715032e2894c625",
+  "prompt_sha256": "e786d8a09382666be09df718e38a1e9574be3e320477790b9f1beefad28772b1",
+  "collected_at": "2026-12-02T18:53:22.540702+00:00",
+  "options": {
+    "seed": 20261202,
+    "temperature": 0.2,
+    "num_ctx": 4096,
+    "num_predict": 1600
+  }
+}

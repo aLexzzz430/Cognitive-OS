@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T18:15:41.2070145Z",
+  "done_reason": "stop",
+  "eval_count": 1062,
+  "prompt_eval_count": 289,
+  "eval_duration": 9124348000,
+  "model": "granite3.3:2b",
+  "manifest_digest": "07bd1f170855240f9e162bf54ea494a8bc1c73d8cbd1365d7fccbeb7d2504947",
+  "details": {
+    "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+    "format": "gguf",
+    "family": "granite",
+    "families": [
+      "granite"
+    ],
+    "parameter_size": "2.5B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 131072,
+    "embedding_length": 2048
+  },
+  "answer_sha256": "54bc323929959398a2b8e1c889ac69ce9db308e1ffabd85c2a46bfd954ae9c84",
+  "prompt_sha256": "e786d8a09382666be09df718e38a1e9574be3e320477790b9f1beefad28772b1",
+  "collected_at": "2026-12-02T18:15:41.215759+00:00",
+  "options": {
+    "seed": 20261202,
+    "temperature": 0.2,
+    "num_ctx": 4096,
+    "num_predict": 1600
+  }
+}

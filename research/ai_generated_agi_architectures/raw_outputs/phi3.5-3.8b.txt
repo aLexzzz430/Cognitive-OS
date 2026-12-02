@@ -1,0 +1,66 @@
+Title: Designing a Local-First Cognitive Runtime for Public Archive Document-Scanning
+
+Introduction:
+The public archive' extraneous document-scanning queue presents unique challenges, including deadline corrections, multiple catalogue versions, and operator interventions. This paper outlines a design for a local-first cognitive runtime tailored to address these challenges, ensuring efficient and accurate document processing while maintaining human oversight.
+
+Design Choices:
+
+1. Memory and Provenance:
+To manage memory and provenance, we employ a distributed ledger technology (DLT) such as blockchain. Each document's metadata, including deadlines, catalogue versions, and scanning status, is recorded on the ledger. This ensures transparency and traceability, allowing for easy identification of changes and interventions.
+
+2. Planning Loop:
+Our planning loop consists of three main components: scanning scheduling, intervention handling, and learning from corrections. The runtime continuously monitors the queue, proposes scanning schedules, and adapts to changes in deadlines and catalogue versions.
+
+3. Learning from Corrections:
+The runtime employs reinforcement learning (RL) to learn from corrections made by operators. By analyzing the outcomes of past interventions, the system can refine its scheduling and decision-making algorithms, improving efficiency over time.
+
+4. Tools and Actions:
+The runtime provides a user-friendly interface for operators to make corrections, withdraw permissions, and monitor scanning progress. It also offers automated reminders for approaching deadlines and alerts for potential issues.
+
+5. World Representation:
+We represent the world as a graph, with documents as nodes and dependencies (e.g., scanning order, deadlines) as edges. This representation enables efficient querying and manipulation of the queue.
+
+6. Governance:
+The runtime operates under a governance model that balances automation and human intervention. It provides operators with the ability to override the system's decisions when necessary, ensuring ultimate control remains with the human operators.
+
+7. Evaluation:
+Our evaluation metrics include scanning efficiency, accuracy, and operator satisfaction. We aim to demonstrate that our runtime improves these metrics compared to a simple FIFO baseline.
+
+8. Persistence after Restart:
+The runtime maintains persistent state across restarts using the distributed ledger technology. This ensures continuity and consistency in document processing, even after unexpected interrus.
+
+9. Coordination between Workers:
+The runtime employs a coordination mechanism that ensures workers are aware of each other's actions and interventions. This prevents conflicts and ensures efficient document processing.
+
+10. First Implementation Milestone:
+Our first implementation milestone is to develop a prototype that demonstrates the core functionality of the runtime, including scheduling, intervention handling, and learning from corrections.
+
+Minimal Record Shape:
+{
+    "document_id": "12345",
+    "deadline": "2022-05-15",
+    "catalogue_version": "1.0",
+    "scanning_status": "scheduled",
+    "operator_intervention": false
+}
+
+Late Correction Trace:
+A late correction occurs when an operator withdraws permission to scan a box due to a catalogue version discrepancy. The runtime proposes a new scanning schedule, taking into account the corrected catalogue version and the approaching deadline. The planned scan is then completed with the updated information.
+
+At execution, the runtime must check the current catalogue version, deadline, and operator intervention status for each document. The cost of checking can be measured in terms of computational resources (e.g., CPU cycles, memory usage) and time.
+
+Condition for Simple FIFO Baseline:
+Our design should lose to a simple FIFO baseline when the document-scanning queue is relatively stable, with minimal deadline corrections and operator interventions. In this case, the overhead of implementing a complex cognitive runtime may not justify the benefits.
+
+Assumptions:
+1. The distributed ledger technology is reliable and secure.
+2. Operators have sufficient training and experience to make informed interventions.
+3. The reinforcement learning algorithm can effectively learn from corrections.
+
+Benchmarks:
+1. Scanning efficiency: Percentage of documents scanned within deadlines.
+2. Accuracy: Percentage of documents processed correctly according to the latest catalogue version.
+3. Operator satisfaction: Survey-based assessment of operator experience and perceived benefits of the runtime.
+
+Conclusion:
+Our local-first cognitive runtime addresses the unique challenges of public archive document-scanning, providing efficient and accurate processing while maintaining human oversight. By incorporating distributed ledger technology, reinforcement learning, and a user-friendly interface, we aim to improve scanning efficiency, accuracy, and operator satisfaction compared to a simple FIFO baseline. Future work will focus on refining the runtime and conducting comprehensive evaluations.

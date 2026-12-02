@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T18:43:31.8666628Z",
+  "done_reason": "stop",
+  "eval_count": 851,
+  "prompt_eval_count": 255,
+  "eval_duration": 16560865000,
+  "model": "mistral:7b",
+  "manifest_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "7.2B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 4096
+  },
+  "answer_sha256": "ccc6ee2c9d1faa072e32dea63070e80aaf5f4e01260c7bee3e5c661aa6e867a9",
+  "prompt_sha256": "e786d8a09382666be09df718e38a1e9574be3e320477790b9f1beefad28772b1",
+  "collected_at": "2026-12-02T18:43:31.872185+00:00",
+  "options": {
+    "seed": 20261202,
+    "temperature": 0.2,
+    "num_ctx": 4096,
+    "num_predict": 1600
+  }
+}

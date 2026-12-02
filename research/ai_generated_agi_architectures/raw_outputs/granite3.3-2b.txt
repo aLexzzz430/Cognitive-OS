@@ -1,0 +1,67 @@
+Title: Local-First Cognitive Runtime for Public Archive Document-Scanning Queue
+
+This research architecture aims to design a local-first cognitive runtime for a public archive's document-scanning queue, focusing on a local-first approach, where decisions are primarily made based on local data and context, with occasional global coordination. The system will handle patron deadlines, catalogue version discrepancies, and operator-initiated permission withdrawals, while humans control the actual scanning process.
+
+Design Choices:
+
+1. **Local-First Approach**: Decisions will be primarily made locally, using the available data and context, with occasional global coordination. This choice is worth testing even if it fails, as it allows for better adaptability to local conditions and reduces reliance on centralized control.
+
+2. **Memory and Provenance**: Each document will be represented with a unique identifier, version history, and metadata (e.g., creation date, last modification). This ensures that the system can track changes and maintain provenance, enabling better decision-making and auditing.
+
+3. **Planning Loop**: The runtime will employ a dynamic planning loop, considering available resources, deadlines, and potential conflicts. This loop will be continuously updated as new information becomes available or as conditions change.
+
+4. **Learning from Corrections**: The system will incorporate a feedback mechanism to learn from corrections made by operators. This will help improve the accuracy of future predictions and decisions.
+
+5. **Tools and Actions**: The runtime will use a set of predefined tools (e.g., deadline adjustment, catalogue synchronization, permission withdrawal) and actions (e.g., scheduling, resource allocation) to manage the scanning queue.
+
+6. **World Representation**: The system will maintain a local, up-to-date representation of the archive's state, including the current scanning queue, available resources, and patron deadlines.
+
+7. **Governance**: A decentralized governance model will be employed, with operators having the authority to make decisions within their scope. This ensures that the system remains flexible and adaptable to changing circumstances.
+
+8. **Evaluation**: The system's performance will be evaluated using metrics such as queue processing time, scanning accuracy, and operator satisfaction. These metrics will be collected and analyzed periodically to identify areas for improvement.
+
+9. **Persistence after Restart**: The system will employ a persistent data storage mechanism (e.g., database) to maintain the archive's state and ensure that the runtime can resume operations seamlessly after restarts.
+
+10. **Coordination between Workers**: The runtime will facilitate communication and coordination between workers using a message-passing or publish-subscribe pattern, ensuring that all parties have access to the most up-to-date information.
+
+Minimal Record Shape:
+
+```
+{
+  "document_id": "unique_identifier",
+  "version": "current_version",
+  "metadata": {
+    "creation_date": "YYYY-MM-DD",
+    "last_modification": "YYYY-MM-DD"
+  },
+  "status": "pending",
+  "priority": "low",
+  "deadline": "2023-04-15",
+  "workers": ["worker1", "worker2"],
+  "corrections": [],
+  "permissions": ["operator1", "operator2"]
+}
+```
+
+Trace a late correction across a planned and completed scan:
+
+Planned Scan:
+- Document status: "pending"
+- Deadline: "2023-04-15"
+- Assigned to: "worker1"
+
+Completed Scan:
+- Document status: "completed"
+- Deadline: "2023-04-14" (due to operator correction)
+- Assigned to: "worker2"
+
+Condition for losing to a simple FIFO baseline:
+
+The local-first cognitive runtime should lose to a simple FIFO baseline when:
+
+1. The archive's documents are static, with no changes or updates over time.
+2. Patron deadlines are fixed and unchangeable.
+3. There are no catalogue version discrepancies or operator-initiated permission withdrawals.
+4. The system's decision-making process is reduced to a simple first-in, first-out (FIFO) approach, without any local-first optimizations or learning from corrections.
+
+In this scenario, the local-first cognitive runtime would not provide any benefits over a basic FIFO approach, as it would not be able to adapt to changing conditions or learn from past mistakes. The cost of checking would be the computational resources spent on implementing and maintaining the local-first optimizations, which could be considered as a performance overhead. To measure this cost, one could compare the runtime and throughput of the local-first cognitive runtime against a simple FIFO baseline, while keeping other factors (e.g., hardware, network latency) constant.

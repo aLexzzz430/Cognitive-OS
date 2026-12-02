@@ -1,0 +1,27 @@
+To design a local-first cognitive runtime for a public archive's document-scanning queue, we must consider several key components that ensure the system is robust, adaptive, and user-friendly. The system will be built on the principles of distributed cognition, where the intelligence emerges from the interaction between humans and the computational system, rather than the system's autonomous capabilities.
+
+**Memory and Provenance:** The system will maintain a persistent log of all interactions with the document-scanning queue. This log, or "memory," will include timestamps, user identifiers, action descriptions, and any relevant document identifiers. Each entry will also capture the state of the world at the time of the action, serving as provenance to understand the context in which decisions were made. This approach ensures that we can trace back any action and its consequences, facilitating debugging and learning.
+
+**Planning Loop:** The runtime will propose actions to the human operator based on the current state of the queue and the deadlines of the documents. The planning loop will incorporate feedback from the operator, allowing for dynamic adjustments to the scanning schedule. For instance, if a document's deadline is extended, the system will propose a new schedule that accommodates this change.
+
+**Learning from Corrections:** If an operator corrects a scheduled scan, the system will log this correction and use it to refine its future proposals. This learning mechanism will be based on a reinforcement learning framework, where positive corrections (those that meet or exceed deadlines) are rewarded, and negative corrections (those that lead to missed deadlines) are penalized. Over time, the system will adapt its scheduling heuristics to minimize the occurrence of late scans.
+
+**Tools and Actions:** The system will provide a simple, intuitive interface for interacting with the scanning queue. Key actions include rescheduling a scan, canceling a scan, and confirming a scan. Tools will include filters for selecting documents based on criteria like urgency or category.
+
+**World Representation:** The world representation will be a snapshot of the current state of the scanning queue, including document details, deadlines, and the status of each document's scanning progress. This representation will be updated in real-time to reflect changes made by the operators or the natural progression of the scanning process.
+
+**Governance:** The system will incorporate a simple governance model where an operator, designated as the "queue manager," has the authority to withdraw scanning permissions for any box if a change in policy or priority dictates so. This hierarchical structure ensures a clear chain of command and accountability.
+
+**Evaluation:** The system's effectiveness will be evaluated based on metrics such as the percentage of documents meeting their deadlines, the average time between the proposal of a scan and its completion, and the overall satisfaction of the operators. Benchmarks will include comparing against a simple FIFO (First In, First Out) approach, which schedules scans in the order they are received.
+
+**Persistence After Restart:** The system will maintain its state across restarts using a durable storage mechanism, such as a database or a file system with persistence features. This ensures that the system can recover from crashes and continue from where it left off.
+
+**Coordination Between Workers:** Since the system relies on human workers, coordination will be achieved through clear communication channels and the use of shared, real-time data representations. The system will also propose optimal schedules that minimize overlap and maximize efficiency, leveraging the human workers' ability to perform multiple scans concurrently.
+
+**First Implementation Milestone:** The first milestone will be to create a minimal record shape for each document entry in the queue, including fields such as document ID, scan timestamp, operator ID, action taken, and any notes. The system will then simulate a simple scenario where a document's deadline is extended, and the operator reschedules the scan. This scenario will demonstrate the system's ability to propose and handle such a correction.
+
+**Checking Cost:** Upon execution, the system must verify that the correct document was scanned and that it adheres to the new deadline. The cost of this check is minimal, as it involves a simple database lookup and comparison. The system could measure the cost in terms of CPU cycles or database operations, ensuring that this overhead remains negligible.
+
+**Condition for Losing to FIFO:** The system should lose to a simple FIFO baseline if the queue's complexity and variability are such that human intervention consistently leads to suboptimal outcomes. For example, if the operators frequently cancel and re-schedule scans without clear reasoning, the FIFO approach might be more efficient due to its simplicity and lack of overhead from a planning system.
+
+This design choice is to test the hypothesis that a lightweight, human-in-the-loop planning system can outperform a purely automated or FIFO approach by leveraging human judgment in a structured and efficient manner. This test is worth pursuing even if it fails, as it will provide valuable insights into the limitations and potential of such a hybrid system.
