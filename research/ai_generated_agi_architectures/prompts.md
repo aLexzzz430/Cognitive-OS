@@ -17,7 +17,7 @@
 > 10. Whether the system is single-agent or multi-agent, and how orchestration works
 > 11. How the design could actually be built with current or near-term technology
 
-The prompt text was **identical for all six collected systems**. No system received a different question, a system prompt from the collector, or follow-up steering. (The local LFM2 endpoint is served behind an on-host guard proxy that applies the host's standing server-side configuration to all local chat traffic; the collector added nothing to the prompt, and the user-turn text was the base prompt above.)
+The prompt text was **identical for all nine collected systems**. No system received a different question, a system prompt from the collector, or follow-up steering. (The local LFM2 endpoint is served behind an on-host guard proxy that applies the host's standing server-side configuration to all local chat traffic; the collector added nothing to the prompt, and the user-turn text was the base prompt above.)
 
 ## Per-model generation parameters (the only adaptations)
 
@@ -30,6 +30,9 @@ The prompt wording never changed. Generation budgets differed for one documented
 | NVIDIA Nemotron-3-Nano-Omni-30B | 0.7 | 1600 | Reached via the OpenRouter `openrouter/free` router; the API recorded the served model. Single attempt; output hit the cap during §1. |
 | NVIDIA Nemotron-3.5-Super-VL | 0.7 | 4000 | A first 1600-token attempt was consumed entirely by internal reasoning (empty answer). 4000 tokens produced the collected answer (still truncated in §3). |
 | Baidu ERNIE-5.5-Flash | 0.7 | 4000 | Same pattern: a 1600-token attempt was consumed by reasoning; an attempt with reasoning excluded returned empty. 4000 tokens produced the collected answer. |
-| Recursive Flint v1.0 | 0.7 | 8000 | Attempts at 1600 and 4000 tokens were consumed by reasoning (18k chars of reasoning, ~0 chars of answer). At 8000 the model finished reasoning and produced the packet's only complete answer (`finish_reason=stop`). |
+| Recursive Flint v1.0 | 0.7 | 8000 | Attempts at 1600 and 4000 tokens were consumed by reasoning (18k chars of reasoning, ~0 chars of answer). At 8000 the model finished reasoning and produced a complete answer (`finish_reason=stop`). |
+| NVIDIA Nemotron-3.5-Lightning | 0.7 | 12000 | Collected in the second round (2026-12-03). First-round attempts were consumed by internal reasoning with empty answers. In the second round one response body arrived malformed in transfer and was discarded unread; the retry produced the collected complete answer (`finish_reason=stop`). |
+| Liquid LFM-3-1.7B (hosted) | 0.7 | 8000 | Collected in the third round (2026-12-05). First-round attempts hit provider errors and an empty response via the free router. The collected response is the first answer-bearing one and is complete (`finish_reason=stop`). |
+| Particle-1 | 0.7 | 8000 | Collected in the third round (2026-12-05) via the OpenRouter `openrouter/free` router; the API recorded the served model. First-round attempts were consumed by reasoning with an empty answer, and a retry with reasoning excluded returned empty. The collected output covers §1–§9 and is truncated inside §10 (`finish_reason=length`). |
 
 No other parameters were varied. No output was re-rolled for quality: each file in `raw_outputs/` is the first response that contained the model's actual answer, preserved as received.
