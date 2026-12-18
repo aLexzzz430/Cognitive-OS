@@ -1,0 +1,21 @@
+1. Short-term memory: A sliding window of recent interactions. Limitation: Limited by the window size, which may not capture long-term dependencies.
+
+2. Long-term memory: A relational database to store knowledge. Limitation: Limited by the laptop's storage capacity and retrieval speed.
+
+3. Planning and revision loop: A hierarchical planning system with a revision loop. Limitation: Limited by the laptop's processing power and memory capacity.
+
+4. Learning from failures without silent policy changes: A reinforcement learning algorithm that updates its policy based on feedback. Limitation: Limited by the laptop's processing power and memory capacity.
+
+5. Tool execution and the lost reply: A timeout mechanism that cancels a tool execution if it takes too long. Limitation: Limited by the laptop's processing power and memory capacity.
+
+6. World state and conflicting observations: A belief revision system that updates its beliefs based on new observations. Limitation: Limited by the laptop's processing power and memory capacity.
+
+7. Governance after approval is withdrawn: A human-in-the-loop system that allows a human to withdraw approval. Limitation: Limited by the human's availability and willingness to intervene.
+
+8. Evaluation with a measurable failure criterion: A performance metric that measures the agent's success rate. Limitation: Limited by the laptop's processing power and memory capacity.
+
+9. Persistence and restarting after a crash: A checkpointing system that saves the agent's state periodically. Limitation: Limited by the laptop's storage capacity.
+
+10. Coordination between workers: A distributed computing system that allows multiple agents to work together. Limitation: Limited by the laptop's processing power and memory capacity.
+
+11. One less obvious design idea: A neural network that learns to predict the outcome of tool executions. Test: Run the agent with and without the neural network and compare its performance. If the neural network improves the agent's performance, it is a viable design idea. If not, it can be discarded.

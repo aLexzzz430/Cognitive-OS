@@ -1,0 +1,10 @@
+{
+  "id": "phi4",
+  "model": "microsoft/Phi-4-mini-instruct",
+  "quantizer_repo": "unsloth/Phi-4-mini-instruct-GGUF",
+  "release": "b13435",
+  "model_card_license": "mit",
+  "weights_url": "https://www.modelscope.cn/models/unsloth/Phi-4-mini-instruct-GGUF/resolve/3765ea43dcb53343ae9fe1ca31e089902aa3ba63/Phi-4-mini-instruct-Q4_K_M.gguf",
+  "model_bytes": 2491874272,
+  "model_sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a"
+}

@@ -1,0 +1,23 @@
+1. **Short/Long-Term Memory**: Use a vector database (e.g., FAISS) for short-term memory (active tasks), and a persistent JSON log for long-term memory (past decisions, tool outputs). *Limitation*: Memory decay over time due to lack of active review.  
+
+2. **Planning and Revision Loop**: Implement a recursive planner with goal decomposition and backtracking. *Limitation*: May generate redundant plans if failure modes are not well-modeled.  
+
+3. **Learning from Failures**: Log failure contexts (tool output, state, plan) and use a simple rule-based update system (e.g., "if tool X fails in context Y, try Z"). *Limitation*: Cannot generalize beyond observed failure patterns.  
+
+4. **Tool Execution and Lost Reply**: Use idempotent tool calls with checksums and retry with exponential backoff. *Limitation*: Cannot recover from remote tool state changes between call and reply.  
+
+5. **World State and Conflicting Observations**: Maintain a shared world state via a versioned log; resolve conflicts using timestamped observation priority. *Limitation*: May misattribute causality in asynchronous updates.  
+
+6. **Governance After Withdrawal**: On withdrawal, trigger a "halt and audit" mode, preserving all logs and halting future actions. *Limitation*: No real-time enforcement; human must manually review logs.  
+
+7. **Evaluation with Failure Criterion**: Define failure as unmet goal or unverified tool output. Measure via success rate over 100 task runs. *Limitation*: May miss subtle degradation in reasoning quality.  
+
+8. **Persistence and Restarting**: Save state to disk every 5 minutes; restart from last known state. *Limitation*: Lost progress if crash occurs mid-tool execution.  
+
+9. **Coordination Between Workers**: Use a shared in-memory queue with FIFO ordering and task ownership. *Limitation*: Synchronization delays during high load.  
+
+10. **Feasibility on Laptop**: All components run in Python with lightweight libraries (e.g., LangChain, PyTorch Lite). RAM usage capped at 14 GiB. *Limitation*: Complex tasks exceed available memory.  
+
+11. **Less Obvious Design Idea**: Use a "belief revision" mechanism where the agent updates its internal model based on tool outputs. *Test to refute*: Run agent with identical inputs and tools but random tool order—observe if belief updates are consistent. If not, the mechanism is flawed.  
+
+This architecture prioritizes reliability, auditability, and offline operation within strict resource limits. It avoids deep learning or distributed systems, focusing on rule-based, observable, and recoverable components.

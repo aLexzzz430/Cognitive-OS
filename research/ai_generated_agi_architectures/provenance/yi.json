@@ -1,0 +1,10 @@
+{
+  "id": "yi",
+  "model": "01-ai/Yi-1.5-6B-Chat",
+  "quantizer_repo": "bartowski/Yi-1.5-6B-Chat-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/bartowski/Yi-1.5-6B-Chat-GGUF/resolve/6f871b4c2bb05089a4fc019cc70e71d262d876cf/Yi-1.5-6B-Chat-Q4_K_M.gguf",
+  "model_bytes": 3673968736,
+  "model_sha256": "9187794e1be34335df42a2f82e80c9b4ca7131c0f634aa976e7d70c834afd69f"
+}

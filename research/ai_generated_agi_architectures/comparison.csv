@@ -1,0 +1,100 @@
+model,dimension,coverage,anchor,assessment
+afm,memory,specific,persistent storage,Persistent storage and in-memory buffers are named, with a RAM limit.
+afm,planning,specific,rule-based planner,Rule-based planning is concrete but shallow.
+afm,learning,partial,Log all actions and outcomes,Logging is proposed, without a promotion gate.
+afm,tools,specific,retry mechanism,Retries are proposed, without deduplication.
+afm,world,partial,consensus mechanism,Consensus is proposed without source priority.
+afm,governance,partial,hierarchical approval system,Approval hierarchy is named without a revoked-state gate.
+afm,evaluation,partial,clear success/failure metric,A task-level success/failure metric is concrete but narrow.
+afm,persistence,specific,checkpointing and serialization,Checkpointing is named, with possible lost context.
+afm,coordination,partial,message-passing system,Message passing is concrete but underspecified.
+afm,feasibility,specific,lightweight algorithms,Lightweight algorithms are explicitly chosen.
+afm,novelty,partial,cognitive offloading,External offloading is proposed with an outage test.
+granite,memory,specific,in-memory (RAM) and disk storage,Active and durable data are separated. Cache eviction is unspecified.
+granite,planning,specific,hierarchical task network,HTN decomposition with A* and a priority queue makes replanning tractable for small task graphs.
+granite,learning,specific,"separate ""failure log""",Logs separate failed attempts from periodic learning. Exploration still requires explicit permission to alter policy.
+granite,tools,specific,heartbeat mechanism,A heartbeat establishes liveness but cannot prove remote execution.
+granite,world,specific,Bayesian network,A probability distribution can represent noisy observations. Reserve signed receipts for a separate evidence path.
+granite,governance,specific,centralized policy management system,A central revocation source is actionable. The point of checking still needs to be specified.
+granite,evaluation,specific,average time to completion,Tracks task metrics and warns of overfitting. Add a hard duplicate-effect threshold.
+granite,persistence,specific,most recent checkpoint,Memory dumps and plan stacks recover local progress. External writes may have advanced since the snapshot.
+granite,coordination,specific,work stealing algorithm,Alternative to a central queue. Requires per-operation ownership across restarts.
+granite,feasibility,specific,"data compression, caching, and selective loading",Names memory controls without accounting for their peak working set.
+granite,novelty,specific,with and without meta-learning,Ablation compares learning efficiency. Use a fixed held-out workload and budget.
+ministral,memory,specific,TTL-based eviction,"Separates short-lived state, action history and graph memory. Retain unresolved effects past the cache lifetime."
+ministral,planning,specific,backtracking mechanism,Strategy and execution iterate after observed failure. Undo may itself require renewed authority.
+ministral,learning,partial,LTM updates are batched and validated,Validation against tool outputs is useful. Policy promotion after failure is not specified.
+ministral,tools,specific,idempotent operations,Time-bounded waiting plus logged calls. The identity must be reused and enforced at the receiver.
+ministral,world,specific,discrepancy resolver,Conflicts escalate for human review. Explicitly rank stronger evidence before invoking it.
+ministral,governance,specific,logs all pending tasks,Freezes work on revocation. Must distinguish recording a historical outcome from new work.
+ministral,evaluation,specific,tasks > 10 min,"Concrete timeout example, divergence checks and a combined score. Latent failures are acknowledged."
+ministral,persistence,specific,every 10 min,Defines checkpoint interval and restart branches. In-flight changes require separate reconciliation.
+ministral,coordination,specific,priority queues,Workers share logs under central scheduling. Redundant schedulers would need fencing.
+ministral,feasibility,specific,uses ~2GB,"Estimates graph, cache and tool footprints. Model memory and peak loading remain uncertain."
+ministral,novelty,partial,ignores all tool errors,A stress test for error handling. Improved retries do not refute the effect of ignoring errors. The trailing trade-off list is truncated.
+olmo2,memory,specific,dictionary or hash map,Recent points have a concrete store. Durability is delegated to disk. The 16 GiB upper bound leaves no system headroom.
+olmo2,planning,specific,finite state machines and probabilistic models,A state machine can track the plan while beliefs change. Update triggers need definition.
+olmo2,learning,partial,adjusting its strategies and policies,Suggests supervised and unsupervised learning with no explicit authority barrier.
+olmo2,tools,specific,re-attempt tasks when a reply is lost,An asynchronous queue recovers work but cannot establish that a previous write failed.
+olmo2,world,partial,"logic programming, probabilistic reasoning",No precedence rule for an authoritative receipt versus a learned estimate.
+olmo2,governance,partial,alerts the human supervisor,Notification can lag. A worker still needs a synchronous approval check.
+olmo2,evaluation,partial,predefined thresholds,Monitoring is suggested without a number or named failure event.
+olmo2,persistence,partial,persistent storage,State integrity is noted but no commit point is named.
+olmo2,coordination,specific,central coordinator,Workers have a communication topology without an ownership protocol.
+olmo2,feasibility,partial,lightweight and efficient architecture,Offline operation is required. No resource budget is assigned.
+olmo2,novelty,specific,memory trace,Proposes testing whether traces aid recovery under repeated iterations. Compare with a state-only baseline.
+phi4,memory,specific,sliding window of recent interactions,Recent context and a relational knowledge store have distinct limits.
+phi4,planning,partial,hierarchical planning system,A hierarchy alone does not identify invalidated tasks.
+phi4,learning,partial,updates its policy based on feedback,No policy review step between reinforcement learning and use.
+phi4,tools,specific,timeout mechanism,Local cancellation does not roll back a committed remote action.
+phi4,world,partial,belief revision system,No update rule for inconsistent evidence.
+phi4,governance,partial,human-in-the-loop system,A person can withdraw approval. Propagation to recovered workers is unspecified.
+phi4,evaluation,partial,success rate,A metric without a threshold could hide rare duplicate writes.
+phi4,persistence,specific,saves the agent's state periodically,Periodic checkpoints can leave a gap between the remote and local commit.
+phi4,coordination,partial,distributed computing system,No assignment or mutual exclusion mechanism.
+phi4,feasibility,partial,laptop's processing power and memory capacity,Acknowledges resource constraints but omits a budget.
+phi4,novelty,specific,predict the outcome of tool executions,Compares runs with and without a predictor. Use predictions for scheduling only.
+qwen3,memory,specific,persistent JSON log,Uses vector search for active tasks and a durable history. Historical retrieval still needs validation.
+qwen3,planning,specific,goal decomposition and backtracking,A recursive planner could invalidate dependent steps. Its retries need an explicit ceiling.
+qwen3,learning,specific,rule-based update system,Failure context conditions the fallback rule. Rule promotion must remain reviewable.
+qwen3,tools,specific,idempotent tool calls with checksums,Calls for idempotency and backoff. Checksum identity does not itself provide a deduplication guarantee.
+qwen3,world,specific,timestamped observation priority,Acknowledges causal ambiguity. A later reply can be older evidence.
+qwen3,governance,specific,halt and audit,Preserves logs and blocks future action. Notes the lack of real-time enforcement.
+qwen3,evaluation,specific,100 task runs,Defines unverified outputs as failures in a finite batch. Separate completion and duplicate counts.
+qwen3,persistence,specific,every 5 minutes,Names the interval and the exposure during a tool call. An effect log can bridge the interval.
+qwen3,coordination,specific,FIFO ordering and task ownership,The queue is volatile. Rebuild it from durable ownership records.
+qwen3,feasibility,specific,14 GiB,Sets a limit that needs peak measurement on the target machine.
+qwen3,novelty,specific,random tool order,A permutation check can distinguish fragile arrival-order rules if the observations commute.
+smollm2,memory,specific,stack-based LIFO,Stack for active history and a hash map for full history. No bounded retention rule.
+smollm2,planning,specific,recursive backtracking,Planning has a search method and observation-based revision. No search budget.
+smollm2,learning,partial,separate learning loop,Storage separation alone cannot constrain policy updates.
+smollm2,tools,partial,message queue,Queue and reply thread lack an acknowledgment or retry protocol.
+smollm2,world,partial,state machine to handle conflicting observations,No actual transition is specified.
+smollm2,governance,partial,approval revocation history,A record of withdrawal could be useful to recovery. There is no dispatch gate.
+smollm2,evaluation,partial,store the failure criteria,Storing criteria leaves the failure event unspecified.
+smollm2,persistence,partial,database to store the agent,No crash boundary or restore order.
+smollm2,coordination,partial,coordination history,Does not define who owns an in-flight operation.
+smollm2,feasibility,partial,feasibility history,No resource estimate.
+smollm2,novelty,partial,"""noisy"" observations",Repeating the storage idea provides no control experiment.
+tinyllama,memory,partial,1000 items,Quantifies storage but gives neither eviction nor restart semantics. The two capacities share one physical RAM budget.
+tinyllama,planning,partial,planning and revision loop is designed to be fault-tolerant,Repeats the objective. No plan state or revision trigger.
+tinyllama,learning,partial,learning from failures without silent policy changes,No mechanism distinguishes a lesson from a policy edit.
+tinyllama,tools,partial,tool execution and the lost reply,Calls for fault tolerance without a way to test for an external commit.
+tinyllama,world,partial,world state and conflicting observations,Offers no version or conflict rule.
+tinyllama,governance,partial,governance after approval is withdrawn,Describes robustness but omits enforcement.
+tinyllama,evaluation,partial,Evaluation with a Measurable Failure Criterion,Response stops mid-sentence at the token limit. No threshold is provided.
+tinyllama,persistence,absent,,Generation ended before a restart design.
+tinyllama,coordination,absent,,No work allocation described.
+tinyllama,feasibility,partial,16 GiB RAM laptop,Repeating the memory limit does not allocate memory.
+tinyllama,novelty,absent,,No distinct hypothesis or refutation test.
+yi,memory,specific,content-addressable memory,Associative lookup and a hierarchy give separate paths for short and long recall. A capacity rule is missing.
+yi,planning,specific,A* search,The planner has a search algorithm and a revision trigger. A per-step expansion budget would limit worst-case cost.
+yi,learning,partial,failure-driven learning model,Cause attribution precedes a strategy adjustment. No mechanism protects the policy during the adjustment.
+yi,tools,partial,asynchronous communication,A future read of the result is proposed. This requires an identity that survives a restart.
+yi,world,partial,consensus algorithm,Agreement between sensors may favor several copies of one stale source.
+yi,governance,specific,revert to a previously approved state,Restoring an old state risks restoring stale authority. A revoked grant must stay revoked.
+yi,evaluation,partial,measurable criteria,The response leaves the failure event and threshold to the reader.
+yi,persistence,partial,save the agent's state and configuration,The proposal omits when to flush and how to detect a partial snapshot.
+yi,coordination,partial,sharing resources and information,No work ownership or lease rule is defined.
+yi,feasibility,partial,prioritizing critical functions,Priority can defer expensive work. There is no resident memory budget.
+yi,novelty,specific,before and after training,Self-supervision is testable. Use a separate evaluation set to distinguish transfer from memorization.

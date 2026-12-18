@@ -1,0 +1,10 @@
+{
+  "id": "afm",
+  "model": "arcee-ai/AFM-4.5B",
+  "quantizer_repo": "bartowski/arcee-ai_AFM-4.5B-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/bartowski/arcee-ai_AFM-4.5B-GGUF/resolve/cd2984154aa816a3b073674b8c3805acc154efbd/arcee-ai_AFM-4.5B-Q4_K_M.gguf",
+  "model_bytes": 2916301824,
+  "model_sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f"
+}

@@ -1,0 +1,51 @@
+**Engineering Proposal for General-Purpose Cognitive Agent**
+
+**Introduction**
+This proposal outlines a general-purpose cognitive agent (GPCA) designed to operate offline on a laptop with 16 GiB RAM. The GPCA aims to navigate complex environments, learn from its experiences, and adapt to new situations. It will be capable of executing approved tools, learning from failures, and restarting after crashes.
+
+**1. Short and Long Term Memory**
+- **Mechanism**: Utilize a combination of a content-addressable memory (CAM) for short-term memory and a hierarchical memory system for long-term memory.
+- **Limitation**: The CAM's capacity is limited by the available RAM, and the hierarchical memory system's recall speed may be slow, affecting real-time decision-making.
+
+**2. Planning and Revision Loop**
+- **Mechanism**: Implement a planning algorithm (e.g., A* search) that integrates with a revision loop to continuously update plans based on new information.
+- **Limitation**: The computational complexity of planning and revision may exceed the agent's processing power, especially in dynamic environments.
+
+**3. Learning from Failures without Silent Policy Changes**
+- **Mechanism**: Employ a failure-driven learning model that identifies the cause of failure and adjusts its strategy accordingly, without altering its policy silently.
+- **Limitation**: The model's ability to accurately identify the root cause of failure and apply the corrective action may be limited by the agent's current understanding and the complexity of the environment.
+
+**4. Tool Execution and the Lost Reply**
+- **Mechanism**: Use a tool execution framework that can handle asynchronous communication, ensuring tools can be executed and their results retrieved even if the agent crashes before receiving a reply.
+- **Limitation**: The framework's complexity increases with the number and complexity of tools, potentially leading to performance degradation.
+
+**5. World State and Conflicting Observations**
+- **Mechanism**: Employ a distributed world model that integrates observations from multiple sensors and resolves conflicts through a consensus algorithm.
+- **Limitation**: The computational overhead of maintaining and resolving conflicts in a distributed world model may limit the agent's real-time response capabilities.
+
+**6. Governance after Approval is Withdrawn**
+- **Mechanism**: Implement a governance module that can revert to a previously approved state or a default state upon withdrawal of approval.
+- **Limitation**: The module's ability to accurately identify the most appropriate state to revert to may be limited by the agent's current understanding and the complexity of the environment.
+
+**7. Evaluation with a Measurable Failure Criterion**
+- **Mechanism**: Define a set of measurable criteria for success and failure, and use these criteria to evaluate the agent's performance.
+- **Limitation**: The criteria may not fully capture the agent's performance in dynamic and unpredictable environments, leading to potential misjudgments.
+
+**8. Persistence and Restarting after a Crash**
+- **Mechanism**: Use a persistent storage system that can save the agent's state and configuration, allowing for seamless restarting after a crash.
+- **Limitation**: The persistence system's reliability and the agent's ability to recover from a crash depend on the complexity of the recovery process and the persistence system's integrity.
+
+**9. Coordination between Workers**
+- **Mechanism**: Employ a coordination algorithm that allows multiple workers to collaborate on tasks, sharing resources and information.
+- **Limitation**: The coordination overhead may increase with the number of workers, potentially leading to performance degradation.
+
+**10. Feasibility on This Laptop**
+- **Mechanism**: Optimize the agent's resource usage by prioritizing critical functions and using lightweight algorithms and tools.
+- **Limitation**: The agent's feasibility is limited by the computational resources available, including CPU, GPU, and network bandwidth.
+
+**11. One Less Obvious Design Idea and a Test**
+- **Design Idea**: Implement a self-supervised learning module that trains the agent on tasks it performs, improving its performance over time without human intervention.
+- **Test**: Evaluate the module's effectiveness by comparing the agent's performance before and after training on a set of tasks. If performance improves, the module is effective; otherwise, it may need further refinement.
+
+**Conclusion**
+The proposed GPCA architecture aims to address the limitations of current cognitive agents by integrating short-term and long-term memory, planning and revision loops, and a self-supervised learning module. The design is feasible on a laptop with 16 GiB RAM, offering a promising direction for general-purpose AGI research. However, further research and development are necessary to overcome the identified limitations and ensure the agent's reliability and effectiveness in complex environments.

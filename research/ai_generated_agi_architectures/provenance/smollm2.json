@@ -1,0 +1,10 @@
+{
+  "id": "smollm2",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "quantizer_repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/efe21d251ed8ef07a1ff04356d76d08e03e6c193/smollm2-1.7b-instruct-q4_k_m.gguf",
+  "model_bytes": 1055609536,
+  "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33"
+}

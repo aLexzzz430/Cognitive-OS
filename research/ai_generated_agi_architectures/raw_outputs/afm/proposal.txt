@@ -1,0 +1,47 @@
+Here's a 400-word engineering proposal for a general-purpose cognitive agent (AGI research direction) with the specified constraints:
+
+1. Short and long term memory:
+   - Mechanism: Use a combination of persistent storage (e.g., SQLite database) and in-memory buffers.
+   - Limitation: Limited 16 GiB RAM may restrict the amount of data that can be kept in memory simultaneously.
+
+2. Planning and revision loop:
+   - Mechanism: Implement a simple rule-based planner with periodic self-assessment.
+   - Limitation: The agent may struggle with complex, long-term planning due to computational constraints.
+
+3. Learning from failures without silent policy changes:
+   - Mechanism: Log all actions and outcomes, then periodically review and adjust policies.
+   - Limitation: The review process may be too slow to prevent silent changes in real-time.
+
+4. Tool execution and the lost reply:
+   - Mechanism: Implement a retry mechanism with exponential backoff for tool calls.
+   - Limitation: The agent may not be able to detect if a tool has been updated between calls.
+
+5. World state and conflicting observations:
+   - Mechanism: Use a consensus mechanism to resolve conflicting data from different sources.
+   - Limitation: The agent may not be able to distinguish between temporary and permanent conflicts.
+
+6. Governance after approval is withdrawn:
+   - Mechanism: Implement a hierarchical approval system with fallback to default policies.
+   - Limitation: The agent may not be able to adapt quickly to sudden changes in governance.
+
+7. Evaluation with a measurable failure criterion:
+   - Mechanism: Define a specific task (e.g., solving a complex puzzle) with a clear success/failure metric.
+   - Limitation: The failure criterion may be too narrow to fully test AGI capabilities.
+
+8. Persistence and restarting after a crash:
+   - Mechanism: Use checkpointing and serialization to save the agent's state.
+   - Limitation: The agent may lose some context or progress upon restart.
+
+9. Coordination between workers:
+   - Mechanism: Implement a simple message-passing system between agents.
+   - Limitation: Coordination may be limited to predefined tasks and communication channels.
+
+10. Feasibility on this laptop:
+    - Mechanism: Use lightweight algorithms and optimize for low-resource environments.
+    - Limitation: The agent may not be able to handle complex tasks efficiently.
+
+11. One less obvious design idea and a test that could refute it:
+    - Design idea: Implement a form of "cognitive offloading" to external servers.
+    - Refutation test: Simulate a scenario where external servers are unavailable for extended periods.
+
+This architecture aims to balance functionality with the given constraints while providing opportunities for evaluation and potential improvements.

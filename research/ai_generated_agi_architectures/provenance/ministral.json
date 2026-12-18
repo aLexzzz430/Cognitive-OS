@@ -1,0 +1,10 @@
+{
+  "id": "ministral",
+  "model": "mistralai/Ministral-3-3B-Instruct-2512",
+  "quantizer_repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/unsloth/Ministral-3-3B-Instruct-2512-GGUF/resolve/b68dc3986d27ef3540ec38e78a9d2efce8fbee0b/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "model_bytes": 2146497824,
+  "model_sha256": "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4"
+}
