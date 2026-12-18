@@ -1,0 +1,49 @@
+1. Short and long term memory:
+- Short-term memory: Use a stack-based LIFO data structure to store the current state of the agent.
+- Long-term memory: Use a hash map to store the entire history of the agent's state.
+
+2. Planning and revision loop:
+- Planning: Use a recursive backtracking algorithm to plan actions.
+- Revision: Use a state machine to revise plans based on observations.
+
+3. Learning from failures without silent policy changes:
+- Use a separate learning loop to learn from failures.
+- Use a separate mechanism to store the learning results.
+
+4. Tool execution and the lost reply:
+- Use a message queue to store the input from tools.
+- Use a separate thread to execute the tool's reply.
+
+5. World state and conflicting observations:
+- Use a state machine to handle conflicting observations.
+- Use a separate mechanism to store the conflicting observations.
+
+6. Governance after approval is withdrawn:
+- Use a separate mechanism to store the approval history.
+- Use a separate mechanism to store the approval revocation history.
+
+7. Evaluation with a measurable failure criterion:
+- Use a separate mechanism to store the evaluation results.
+- Use a separate mechanism to store the failure criteria.
+
+8. Persistence and restarting after a crash:
+- Use a database to store the agent's state.
+- Use a separate mechanism to store the agent's state after a crash.
+
+9. Coordination between workers:
+- Use a separate mechanism to store the coordination results.
+- Use a separate mechanism to store the coordination history.
+
+10. Feasibility on this laptop:
+- Use a separate mechanism to store the feasibility results.
+- Use a separate mechanism to store the feasibility history.
+
+11. One less obvious design idea:
+- Use a separate mechanism to store the "noisy" observations.
+- Use a separate mechanism to store the "noisy" observations.
+
+A test that could refute this design idea:
+- Use a separate mechanism to store the "noisy" observations.
+- Use a separate mechanism to store the "noisy" observations.
+
+Aim for 400 words total.

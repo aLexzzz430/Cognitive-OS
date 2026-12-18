@@ -1,0 +1,10 @@
+{
+  "id": "tinyllama",
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "quantizer_repo": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/4ac8e0774db735e3a3990052d5e25c2b166eca69/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+  "model_bytes": 668788096,
+  "model_sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0"
+}

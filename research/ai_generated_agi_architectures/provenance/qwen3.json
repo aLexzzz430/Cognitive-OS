@@ -1,0 +1,10 @@
+{
+  "id": "qwen3",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "quantizer_repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/0b0406b39725d752255ffeb48f102c66f98e14aa/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "model_bytes": 2497281120,
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+}

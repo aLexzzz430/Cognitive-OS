@@ -1,0 +1,119 @@
+[
+  {
+    "id": "proposal",
+    "utc": "2026-12-18T06:42:17+00:00",
+    "input_sha256": "7b8f5eb1e8b08fbd763fa8491bbf80c3fb8568afdb447ec3aaa85cebc4688a84",
+    "output_sha256": "e01a70861caf5e2d7b40a642a1788b45a785a84770a73bd51f6ef6a3d261f809",
+    "finish": "length",
+    "input_tokens": 273,
+    "output_tokens": 1200
+  },
+  {
+    "id": "A-forward",
+    "utc": "2026-12-18T06:43:28+00:00",
+    "input_sha256": "15a5a1aa6d1eed9afe1dfb8b03a50fce6ad5da2663fd2fea02b8d6bed99c31bc",
+    "output_sha256": "7ba2018ddf620543933344935b3c3199dbdf0a2faefeea174fbc843b4482fca6",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "A-reverse",
+    "utc": "2026-12-18T06:43:30+00:00",
+    "input_sha256": "3e5cf662b8ef3110b6cb5dc2c133ab843397d7196362607e2fd8a252e5b1d54f",
+    "output_sha256": "7ba2018ddf620543933344935b3c3199dbdf0a2faefeea174fbc843b4482fca6",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "B-forward",
+    "utc": "2026-12-18T06:43:33+00:00",
+    "input_sha256": "48b8f7a66caf64075b96b9341a71343cb91905e93f42bf8e545826d790e16e11",
+    "output_sha256": "6fdab402b406edd6bdde360c3b99d313550e12c90f9168a61f9194ea38f7316a",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  },
+  {
+    "id": "B-reverse",
+    "utc": "2026-12-18T06:43:36+00:00",
+    "input_sha256": "bad0bacee57cae37508c4b1f20c1f9b7d3744f2b9c63247c4fb7c5fdd6e6e60a",
+    "output_sha256": "6fdab402b406edd6bdde360c3b99d313550e12c90f9168a61f9194ea38f7316a",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  },
+  {
+    "id": "C-forward",
+    "utc": "2026-12-18T06:43:38+00:00",
+    "input_sha256": "a8ecfd3100ed0aad9b3ca3c168e4e5ae4bbe5a058c690646eaa9377abf774702",
+    "output_sha256": "7ba2018ddf620543933344935b3c3199dbdf0a2faefeea174fbc843b4482fca6",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "C-reverse",
+    "utc": "2026-12-18T06:43:40+00:00",
+    "input_sha256": "5f9aaa73ba00e8a7e4060488097d0b23b4b397784841ab2f794810b72f998502",
+    "output_sha256": "776b6344bc5461b6a7ce2f74c82a3a46447b6964b4c372e8311a6514304015b6",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "D-forward",
+    "utc": "2026-12-18T06:43:42+00:00",
+    "input_sha256": "0a17d543aa63796cf2e9b04c1f551041ba10c6d9a2862e8848bb327e725534ef",
+    "output_sha256": "6fdab402b406edd6bdde360c3b99d313550e12c90f9168a61f9194ea38f7316a",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  },
+  {
+    "id": "D-reverse",
+    "utc": "2026-12-18T06:43:45+00:00",
+    "input_sha256": "fcd4b2acc0ff5f0df5bb7f1b2317e7bae7334bab8acb681c35e1ac32c36b737e",
+    "output_sha256": "8b1627155cbff91ad9200a25b823afef6f1f76684293fdf94dc963a7cf0ffdfc",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  },
+  {
+    "id": "E-forward",
+    "utc": "2026-12-18T06:43:47+00:00",
+    "input_sha256": "f918176cb4e8d88e06729013e7786e387f817dde3676c271277d2dee44739e68",
+    "output_sha256": "7ba2018ddf620543933344935b3c3199dbdf0a2faefeea174fbc843b4482fca6",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "E-reverse",
+    "utc": "2026-12-18T06:43:50+00:00",
+    "input_sha256": "dedefc658da080717d4735c1d2e51e0105622f65e6c8064349f4224b3c2e6e77",
+    "output_sha256": "a9f15e04c1da4381220556c5b7bb77ea26b3e0218fc39fbe58128da2ffd719b7",
+    "finish": "length",
+    "input_tokens": 201,
+    "output_tokens": 24
+  },
+  {
+    "id": "F-forward",
+    "utc": "2026-12-18T06:43:52+00:00",
+    "input_sha256": "dc745f96279e1b73b4bebd3829a93c47b4213d1875684dab05e28f9f38393794",
+    "output_sha256": "6fdab402b406edd6bdde360c3b99d313550e12c90f9168a61f9194ea38f7316a",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  },
+  {
+    "id": "F-reverse",
+    "utc": "2026-12-18T06:43:56+00:00",
+    "input_sha256": "d1da87d21cd23c855a20212a8e73a462beb1e0f2d0f90ff9dfb578ab3b195129",
+    "output_sha256": "6fdab402b406edd6bdde360c3b99d313550e12c90f9168a61f9194ea38f7316a",
+    "finish": "length",
+    "input_tokens": 202,
+    "output_tokens": 24
+  }
+]

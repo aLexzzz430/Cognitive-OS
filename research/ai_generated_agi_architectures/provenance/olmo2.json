@@ -1,0 +1,10 @@
+{
+  "id": "olmo2",
+  "model": "allenai/OLMo-2-0425-1B-Instruct",
+  "quantizer_repo": "unsloth/OLMo-2-0425-1B-Instruct-GGUF",
+  "release": "b13435",
+  "model_card_license": "apache-2.0",
+  "weights_url": "https://www.modelscope.cn/models/unsloth/OLMo-2-0425-1B-Instruct-GGUF/resolve/b6b896f57298512fff7883dcd2337d817075e008/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+  "model_bytes": 935515360,
+  "model_sha256": "54b26d5388274d038608b42fdf1afb7544d2e51a0fac4d1abf4a8c54a813fbbc"
+}

@@ -1,0 +1,52 @@
+**Engineering Proposal: Offline General-Purpose Cognitive Agent**
+
+1. **Short-term memory (STM):**
+   *Mechanism:* A **hybrid in-memory cache** (e.g., Redis-like key-value store) with TTL-based eviction for active tasks, paired with a **persistent log** of recent actions (last 24h) to recover from crashes. STM prioritizes task-specific knowledge (e.g., tool parameters, dialogue context) over raw data.
+   *Limitation:* STM cannot store unbounded knowledge; critical data must be explicitly saved to persistent storage (e.g., SQLite) or tool outputs.
+
+2. **Long-term memory (LTM):**
+   *Mechanism:* A **modular knowledge graph** (e.g., Neo4j) with semantic layers (facts, beliefs, procedural rules) and a **differentiable memory** (e.g., LoRA fine-tuning on a pre-trained language model) for implicit learning. LTM updates are batched and validated against tool outputs.
+   *Limitation:* LTM is prone to **concept drift**—new facts may conflict with outdated ones; reconciliation requires explicit conflict resolution rules.
+
+3. **Planning and revision loop:**
+   *Mechanism:* A **multi-agent planning system** where a high-level *strategist* generates goals, and low-level *executors* (e.g., LLMs + tools) refine plans iteratively. Failures trigger a **backtracking mechanism** (e.g., undo last tool call + re-plan).
+   *Limitation:* Infinite loops risk **policy drift**—revision must be tied to observable failures (e.g., tool errors or timeouts).
+
+4. **Tool execution and lost replies:**
+   *Mechanism:* **Asynchronous task queues** (e.g., Celery) with **idempotent operations** (e.g., retry with unique IDs). If a reply is lost, the agent waits for a timeout (e.g., 5 min) before retrying or aborting. Logs store tool inputs/outputs for replay.
+   *Limitation:* **Race conditions** occur if two retries conflict (e.g., duplicate file edits); requires conflict detection (e.g., versioned logs).
+
+5. **World state and conflicting observations:**
+   *Mechanism:* A **discrepancy resolver** (e.g., Bayesian network) merges tool outputs with STM/LTM, flagging inconsistencies (e.g., "Tool A says X, but Tool B says Y"). Conflicts trigger a **human-in-the-loop** (HITL) prompt: *"Which observation is more reliable?"*
+   *Limitation:* HITL adds latency; **silent resolution** (e.g., defaulting to STM) risks errors if STM is corrupted.
+
+6. **Governance after approval withdrawal:**
+   *Mechanism:* A **dynamic policy manager** (e.g., Prometheus + Grafana) monitors agent activity. If approval is withdrawn, the agent **freezes** and logs all pending tasks. New tasks require explicit human review before execution.
+   *Limitation:* **Partial shutdowns** (e.g., RAM exhaustion) may interrupt logging; requires **checkpointing** (e.g., save STM + task queue state).
+
+7. **Evaluation with measurable failure criterion:**
+   *Mechanism:* **Failure metrics** track:
+   - *Tool errors* (e.g., HTTP 5xx responses).
+   - *Timeouts* (e.g., tasks > 10 min).
+   - *Inconsistent outputs* (e.g., STM vs. tool logs diverge).
+   A **success score** = (1 – failure rate) × (task completion rate).
+   *Limitation:* Metrics are **post-hoc**; **latent failures** (e.g., corrupted LTM) may not surface until later.
+
+8. **Persistence and restarting after a crash:**
+   *Mechanism:* **Automatic checkpointing** saves STM (RAM) + critical LTM (disk) every 10 min. On restart, the agent **resumes from checkpoint** if no new tasks are pending; otherwise, it reinitializes.
+   *Limitation:* **Checkpoint size** grows with RAM usage; may crash if disk space is exhausted.
+
+9. **Coordination between workers:**
+   *Mechanism:* A **centralized task scheduler** (e.g., Redis) assigns tasks to workers (e.g., Python threads) with **priority queues**. Workers communicate via shared logs (e.g., SQLite).
+   *Limitation:* **Single point of failure** if the scheduler crashes; requires **redundant schedulers** (e.g., two instances).
+
+10. **Feasibility on 16GB RAM:**
+    *Mechanism:* **Modular design**: LTM (knowledge graph) uses ~2GB; STM (in-memory cache) ~3GB; tool execution (~1GB). Workers share RAM via **process isolation** (e.g., Docker).
+    *Limitation:* **LLM fine-tuning** (e.g., LoRA) may exceed RAM; requires **distillation** (e.g., smaller models) or **offline training**.
+
+11. **Less obvious design idea: "Anti-pattern" for robustness**
+    *Mechanism:* **Test:** If the agent **ignores all tool errors** (e.g., assumes they’re transient), it fails catastrophically when a critical tool fails permanently. **Refute by:** Enforcing **strict tool validation** (e.g., retry with exponential backoff) and **logging all errors** for post-mortem analysis.
+
+---
+**Key Trade-offs:**
+- **Speed vs. Safety**: Asynchronous

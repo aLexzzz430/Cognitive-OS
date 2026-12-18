@@ -1,0 +1,41 @@
+Engineering Proposal for a General-Purpose Cognitive Agent
+
+1. Short and Long-Term Memory
+
+The cognitive agent's short-term memory (STM) is a 16 GiB RAM laptop with 16 GiB of RAM. The agent can store up to 1000 items in its STM. The agent's STM is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The agent's long-term memory (LTM) is a 16 GiB RAM laptop with 16 GiB of RAM. The agent can store up to 10000 items in its LTM. The agent's LTM is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+2. Planning and Revision Loop
+
+The cognitive agent's planning and revision loop is designed to be fault-tolerant. The agent's planning and revision loop is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's planning and revision loop is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The cognitive agent's planning and revision loop is designed to be fault-tolerant. The agent's planning and revision loop is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's planning and revision loop is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+3. Learning from Failures without Silent Policy Changes
+
+The cognitive agent's learning from failures without silent policy changes is designed to be fault-tolerant. The agent's learning from failures without silent policy changes is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's learning from failures without silent policy changes is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The cognitive agent's learning from failures without silent policy changes is designed to be fault-tolerant. The agent's learning from failures without silent policy changes is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's learning from failures without silent policy changes is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+4. Tool Execution and the Lost Reply
+
+The cognitive agent's tool execution and the lost reply is designed to be fault-tolerant. The agent's tool execution and the lost reply is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's tool execution and the lost reply is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The cognitive agent's tool execution and the lost reply is designed to be fault-tolerant. The agent's tool execution and the lost reply is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's tool execution and the lost reply is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+5. World State and Conflicting Observations
+
+The cognitive agent's world state and conflicting observations are designed to be fault-tolerant. The agent's world state and conflicting observations is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's world state and conflicting observations is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The cognitive agent's world state and conflicting observations is designed to be fault-tolerant. The agent's world state and conflicting observations is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's world state and conflicting observations is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+6. Governance after Approval is Withdrawn
+
+The cognitive agent's governance after approval is withdrawn is designed to be fault-tolerant. The agent's governance after approval is withdrawn is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's governance after approval is withdrawn is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+The cognitive agent's governance after approval is withdrawn is designed to be fault-tolerant. The agent's governance after approval is withdrawn is a 16 GiB RAM laptop with 16 GiB of RAM. The agent's governance after approval is withdrawn is designed to be fault-tolerant, meaning that it can recover from a single memory access failure without losing any stored data.
+
+7. Evaluation with a Measurable Failure Criterion
+
+The cognitive agent's evaluation with a measurable failure criterion is designed to be fault
