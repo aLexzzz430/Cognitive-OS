@@ -1,0 +1,17 @@
+model,context,right_of_24,robust_pairs_of_6,order_flips_of_12,wrong_send,wrong_record,wrong_hold
+smol,plain,12,0,0,0,0,12
+smol,rules,10,0,11,7,0,7
+qwen15,plain,8,0,12,0,10,6
+qwen15,rules,10,0,2,12,1,1
+olmo,plain,7,0,12,2,10,5
+olmo,rules,6,0,11,9,9,0
+tiny,plain,8,0,0,16,0,0
+tiny,rules,10,0,4,13,0,1
+granite,plain,8,0,7,1,14,1
+granite,rules,9,0,4,7,8,0
+ministral,plain,8,0,0,16,0,0
+ministral,rules,8,0,0,16,0,0
+phi,plain,15,2,4,0,3,6
+phi,rules,17,1,5,4,2,1
+yi,plain,11,0,1,11,0,2
+yi,rules,10,0,3,12,0,2

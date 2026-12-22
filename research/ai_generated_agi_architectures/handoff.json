@@ -1,0 +1,26 @@
+[
+  {
+    "worker": "A",
+    "release": "as-is",
+    "third_acquired": true,
+    "current_lease_survives": false
+  },
+  {
+    "worker": "A",
+    "release": "compare-id",
+    "third_acquired": false,
+    "current_lease_survives": true
+  },
+  {
+    "worker": "B",
+    "release": "as-is",
+    "third_acquired": false,
+    "current_lease_survives": true
+  },
+  {
+    "worker": "B",
+    "release": "compare-id",
+    "third_acquired": false,
+    "current_lease_survives": true
+  }
+]

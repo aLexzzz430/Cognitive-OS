@@ -1,0 +1,21 @@
+1. Memory and evidence: The system should maintain a memory of the current state of the printer, including the job name, lease ID, and any relevant information about the job. This memory should be stored in a durable and persistent manner, such as a database or a file system, to ensure that it persists even if the printer crashes or the system restarts. The memory should also include evidence of the printer's status, such as the current lease ID, to help the system determine whether the printer is available or not.
+
+2. Reasoning and planning: The system should be able to reason about the printer's status and plan its actions accordingly. For example, if the printer is not available, the system should be able to send a new job to the printer with a new lease ID. The system should also be able to plan its actions in advance, such as scheduling a job to be printed at a specific time or sending a notification to the user when the job is completed.
+
+3. Learning from failure: The system should be able to learn from its failures and improve its performance over time. For example, if the system crashes while sending a job to the printer, it should be able to learn from the failure and send the job again with a new lease ID. The system should also be able to learn from the printer's responses, such as whether the job was printed successfully or not.
+
+4. Tool execution: The system should be able to execute the printer's tools, such as the print driver, with minimal intervention from the system. The system should be able to handle errors and exceptions that occur during the execution of the printer's tools, such as if the printer is not available or if the job is not valid.
+
+5. World state and uncertainty: The system should be able to handle uncertainty and ambiguity in the world state, such as if the printer is not available or if the job is not valid. The system should be able to reason about the uncertainty and make decisions based on the available evidence.
+
+6. Safety and permissions: The system should be designed with safety and permissions in mind. For example, the system should be able to handle cases where the printer is not available or where the job is not valid, and it should be able to prevent unauthorized access to the printer or the printer's tools.
+
+7. Evaluation with a falsifiable test: The system should be evaluated using a falsifiable test, such as a test that checks whether the system can print a job successfully or not. The test should be designed to be falsifiable, meaning that it can be proven or disproven using empirical evidence.
+
+8. Persistence and restart: The system should be designed to persist and restart seamlessly. For example, if the system crashes while printing a job, it should be able to restart the printer and resume the printing process from where it left off.
+
+9. Worker coordination: The system should be designed to coordinate the work of multiple workers, such as the printer and the worker A. The system should be able to handle cases where one or more workers fail or are unavailable, and it should be able to recover from such failures.
+
+10. Engineering cost on this laptop: The system should be designed with the engineering cost of this laptop in mind. The system should be designed to be efficient and scalable, and it should be able to handle the limited resources of this laptop.
+
+11. One original design insight: One original design insight is that the system should use a combination of machine learning and reinforcement learning to improve its performance over time. The system should be able to learn from its experiences and adapt to new situations, and it should be able to improve its performance by sending new jobs to the printer with a new lease ID. This approach can help the system to learn from its failures and improve its performance over time.

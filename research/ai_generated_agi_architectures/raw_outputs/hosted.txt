@@ -1,0 +1,21 @@
+1. **Memory and evidence.** Store an append-only event journal in SQLite, with content-addressed files for large observations. Each event records its source, timestamp, task ID and supporting evidence. A printer receipt proves execution when authenticated and matched to the intended label. A worker’s assertion alone proves less. Retaining provenance costs storage.
+
+2. **Reasoning and planning.** Have a quantized local language model propose a dependency graph of actions, preconditions and completion criteria. A deterministic scheduler checks those conditions against recorded evidence. Printing requires an approved label payload and an unresolved shipping obligation. Explicit preconditions constrain improvisation but make decisions inspectable.
+
+3. **Learning from failure.** Convert failed execution traces into candidate procedural rules. After a lost print response, propose checking printer status before retrying. Promote the rule only after replay tests demonstrate fewer duplicate attempts without suppressing legitimate work. Conservative promotion slows adaptation but limits harmful generalization.
+
+4. **Tool execution.** Persist an immutable operation ID and payload hash before dispatch. Require capable printers to atomically deduplicate that ID across concurrent and delayed requests, reject payload mismatches and retain outcomes. A missing reply authorizes a status query. A durable deduplication guarantee authorizes same-ID retries. This requires printer-side cooperation.
+
+5. **World state and uncertainty.** Represent printing as pending, uncertain, confirmed or definitively failed. A matching receipt establishes confirmation. A negative status lookup alone cannot exclude an in-flight request. Without durable status or duplicate protection, guaranteed completion and guaranteed uniqueness cannot both be achieved after an ambiguous crash. Suspend automatic retries at the cost of availability.
+
+6. **Safety and permissions.** Issue narrowly scoped capabilities binding the printer, operation ID, payload hash and permitted action. Require explicit human authorization before accepting duplicate risk on an uncertain legacy printer. Authorization records risk acceptance without establishing whether printing occurred. Human review increases latency.
+
+7. **Evaluation with a falsifiable test.** Build a simulated printer and inject crashes before dispatch, after printing and before receipt persistence. Delay and reorder requests across lease replacements. Under durable deduplication and eventual recovery, require exactly one physical print and eventual confirmation. On legacy printers, require no automatic ambiguous retry. One counterexample fails the design. Simulation limits realism.
+
+8. **Persistence and restart.** Use SQLite WAL with full synchronous commits and a transactional outbox. Commit the operation and dispatch intent together. After restart, reconstruct unfinished tasks from checkpoints and subsequent events. An outstanding intent authorizes reconciliation, never an assumption of nonexecution. Durable writes add latency and cannot make external printing transactional.
+
+9. **Worker coordination.** Assign each lease a fresh UUID and monotonically increasing fencing token. Accept worker state transitions only through conditional database updates matching the current lease. Replacement A acquires authority through committed lease reassignment. Old A’s delayed request still requires printer-side deduplication. Fencing adds coordination overhead.
+
+10. **Engineering cost on this laptop.** Budget approximately 5 GB for a four-bit 7B model, 3 GB for inference buffers and context, 2 GB for runtime and indexes, leaving 6 GB for the OS and headroom. Serialize inference and bound retrieval. These are planning estimates. Limited concurrency reduces throughput.
+
+11. **One original design insight.** Separate a worker’s expiring authority from a persistent obligation to establish an action’s outcome. Let any worker submit a verifiable receipt, including a retired worker, while only the current lease holder advances the plan. This preserves valuable late evidence at the cost of maintaining two independent lifecycles.

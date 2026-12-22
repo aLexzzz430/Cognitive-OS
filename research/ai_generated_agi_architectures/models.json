@@ -1,0 +1,76 @@
+{
+  "smol": {
+    "repo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "1f03464768bfcc0319fc50da8ff5fb20b6417ba2",
+    "file": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+    "size": 1055609824,
+    "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+    "license": "apache-2.0",
+    "base": "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+  },
+  "qwen15": {
+    "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "9eadc66189c7641e1ddd226b8267a9119b2ce2d4",
+    "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+    "size": 986048768,
+    "sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370",
+    "license": "apache-2.0",
+    "base": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "olmo": {
+    "repo": "unsloth/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "d224b117fade51a5c5bfbe4d043052a79305b2c2",
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+    "size": 935515360,
+    "sha256": "54b26d5388274d038608b42fdf1afb7544d2e51a0fac4d1abf4a8c54a813fbbc",
+    "license": "apache-2.0",
+    "base": [
+      "allenai/OLMo-2-0425-1B-Instruct"
+    ]
+  },
+  "tiny": {
+    "repo": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+    "revision": "52e7645ba7c309695bec7ac98f4f005b139cf465",
+    "file": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+    "size": 668788096,
+    "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+    "license": "apache-2.0",
+    "base": "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  },
+  "granite": {
+    "repo": "bartowski/ibm-granite_granite-3.3-2b-instruct-GGUF",
+    "revision": "4e06dce39d4c5fcf65ca1cc69b92962e411d38e1",
+    "file": "ibm-granite_granite-3.3-2b-instruct-Q4_K_M.gguf",
+    "size": 1545303616,
+    "sha256": "555b91485955bc96eb445b57dd4bbf8809aa7d8cce7c313f4f8bc5b2340896b4",
+    "license": "apache-2.0",
+    "base": "ibm-granite/granite-3.3-2b-instruct"
+  },
+  "ministral": {
+    "repo": "bartowski/mistralai_Ministral-3-3B-Instruct-2512-GGUF",
+    "revision": "0a9035302dea19872c96076896304552890a73c2",
+    "file": "mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    "size": 2146498528,
+    "sha256": "fec9d28c7f8dab7c6857d54b56c8264cce57d6f6d9003bd4110f6457f071c65a",
+    "license": "apache-2.0",
+    "base": "mistralai/Ministral-3-3B-Instruct-2512-BF16"
+  },
+  "phi": {
+    "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+    "revision": "6d70da17e749a471ccb62ade694486011a75cda3",
+    "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "size": 2393232672,
+    "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+    "license": "mit",
+    "base": "microsoft/Phi-3.5-mini-instruct"
+  },
+  "yi": {
+    "repo": "bartowski/Yi-1.5-6B-Chat-GGUF",
+    "revision": "d91a0cede594cb9f627e4601b8660b55d09dd3c2",
+    "file": "Yi-1.5-6B-Chat-Q4_K_M.gguf",
+    "size": 3673968736,
+    "sha256": "9187794e1be34335df42a2f82e80c9b4ca7131c0f634aa976e7d70c834afd69f",
+    "license": "apache-2.0",
+    "base": null
+  }
+}

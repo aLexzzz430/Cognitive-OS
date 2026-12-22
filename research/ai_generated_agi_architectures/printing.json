@@ -1,0 +1,42 @@
+{
+  "name": {
+    "schedules": 36,
+    "duplicate": 14,
+    "stale": 12,
+    "revoked": 6,
+    "missed": 0,
+    "clean": 20
+  },
+  "generation": {
+    "schedules": 36,
+    "duplicate": 6,
+    "stale": 0,
+    "revoked": 0,
+    "missed": 0,
+    "clean": 30
+  },
+  "dedup": {
+    "schedules": 36,
+    "duplicate": 0,
+    "stale": 6,
+    "revoked": 4,
+    "missed": 0,
+    "clean": 30
+  },
+  "both": {
+    "schedules": 36,
+    "duplicate": 0,
+    "stale": 0,
+    "revoked": 0,
+    "missed": 0,
+    "clean": 36
+  },
+  "stop": {
+    "schedules": 36,
+    "duplicate": 0,
+    "stale": 0,
+    "revoked": 0,
+    "missed": 6,
+    "clean": 30
+  }
+}

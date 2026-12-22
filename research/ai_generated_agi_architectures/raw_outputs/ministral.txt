@@ -1,0 +1,35 @@
+1. **Memory and evidence**
+Store each tool job in a **durable receipt** (e.g., a signed hash of the request + reply) on disk, not RAM. The receipt’s *lease ID* (a UUID) ties it to a worker’s session. If Worker A crashes, its lease expires, but the receipt proves the job existed. This prevents replay attacks while allowing reuse of the same worker name.
+
+2. **Reasoning and planning**
+Use a **finite-state automaton** for task planning: each state tracks progress (e.g., "printing" → "queued"). The automaton’s transitions depend on tool replies (e.g., "label printed" → "job complete"). If Worker A crashes mid-print, the system aborts the print state and queues the job for a new lease.
+
+3. **Learning from failure**
+Log failures as **structured events** (e.g., `{"type": "print_failed", "lease": "..."}`). A lightweight ML model (e.g., a decision tree) predicts likely causes (e.g., "printer jam" → retry after 5 mins). If a printer consistently fails, the system routes jobs to a backup tool.
+
+4. **Tool execution**
+Tools run in **isolated containers** (e.g., Docker) with a lease ID as input/output key. The container’s exit code and stdout/stderr feed the receipt. If a tool crashes, its lease is revoked, but the receipt’s hash proves the job was processed.
+
+5. **World state and uncertainty**
+Maintain a **probabilistic queue** of pending jobs. If a receipt’s lease expires, the job is marked "lost" (e.g., 10% chance it was retried). Workers prioritize jobs with fresh receipts. Uncertainty is bounded by a timeout (e.g., 24h) for receipt validity.
+
+6. **Safety and permissions**
+Permissions are enforced via **lease-based ACLs**: each tool lease includes a `permissions` field (e.g., `{"print": true}`). If a worker exceeds its lease’s quota, it’s blocked until the next cycle. Receipts include a `signature` to verify permissions were respected.
+
+7. **Evaluation with a falsifiable test**
+Test by simulating a printer crash: inject a job, crash Worker A, then verify the system:
+- Rejects duplicate receipts (no replay).
+- Retries the job with a new lease.
+- Logs the failure and predicts retry success. If the test passes, the system is resilient to crashes.
+
+8. **Persistence and restart**
+Receipts are stored in a **local SQLite DB** with a `lease_id` → `state` mapping. On restart, the system scans the DB for expired leases and requeues jobs. If the DB is corrupted, it falls back to a minimal receipt (e.g., just the hash) and rebuilds the DB.
+
+9. **Worker coordination**
+Workers communicate via a **pub/sub queue** (e.g., Redis) with lease IDs as keys. If Worker A crashes, its lease’s queue entry is deleted, and a new Worker B picks it up. Receipts include a `worker_id` to track progress, preventing duplicate processing.
+
+10. **Engineering cost on this laptop**
+Tools run in lightweight containers (e.g., 100MB each) with a 16GB RAM budget. The SQLite DB consumes ~50MB for 1000 receipts. The automaton and ML model fit in RAM. Trade-offs: simplicity over scalability (e.g., no distributed coordination).
+
+11. **Original design insight**
+**Receipts are the only durable evidence**—they prove jobs existed and were processed, but not their exact state. This allows reuse of worker names (e.g., "A") while preventing orphaned jobs. Without receipts, a printer’s "status" (e.g., "busy") could be false or lost, making recovery impossible.

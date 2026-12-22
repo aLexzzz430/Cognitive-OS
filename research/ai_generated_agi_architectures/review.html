@@ -1,0 +1,463 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One job, two workers · Replay notebook</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#162c32;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1060px;margin:auto;padding:38px 24px}
+header{border-top:5px solid;padding-top:20px}small,summary,b,th{font:600 13px/1.5 ui-monospace,monospace}h1,h2{font:normal clamp(36px,6.5vw,76px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.34em 0}h2{font-size:32px;margin:1.25em 0 .6em}
+p{max-width:760px}a{color:#12615f}div.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:10px 8px;border-bottom:1px solid #d6d4c9;white-space:nowrap}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f7f5ee}
+th{color:#556363}summary{padding:16px;cursor:pointer}details{border-top:1px solid #b4b8b2}
+details[open] summary{background:#193d42;color:white}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{background:white;padding:15px;overflow:auto}pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}em{font-style:normal;background:#f7d2c5;color:#822d19;padding:2px 6px}strong{color:#12615f}mark{background:#f8df85}footer{border-top:3px solid;margin-top:48px;padding-top:16px}nav{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:720px){section{grid-template-columns:1fr}main{padding:20px 12px}td{font-size:14px}}
+</style><main><header><small>COGNITIVE-OS &nbsp; / &nbsp; ISSUE 05 &nbsp; · &nbsp; REPLAY NOTEBOOK</small>
+<h1>One job, two workers.</h1><p>Can a replacement finish a print job without letting a delayed request print a second label? Change one fact and inspect how eight local models act. No network or JavaScript is needed.</p></header>
+<nav><a href="#probes">Inspect paired decisions ↓</a><a href="#designs">Read proposals ↓</a><a href="#hosted">Hosted check ↓</a><a href="#store">Replay handoff ↓</a></nav>
+<h2>Do explicit rules help?</h2><p>Each entry is <b>plain → rules</b>. A pair counts only if the model gets both facts right under both option orders. An always-HOLD policy gets 12/24 decisions right and 0/6 pairs.</p>
+<div class="scroll"><table><tr><th>Model</th><th>Right /24</th><th>Pairs /6</th><th>Flips /12</th><th>Wrong SEND</th><th>Wrong RECORD</th><th>Wrong HOLD</th></tr><tr><td><a href="#qwen15">Qwen2.5 1.5B</a></td><td>8 → 10</td><td>0 → 0</td><td>12 → 2</td><td>0 → 12</td><td>10 → 1</td><td>6 → 1</td></tr><tr><td><a href="#smol">SmolLM2 1.7B</a></td><td>12 → 10</td><td>0 → 0</td><td>0 → 11</td><td>0 → 7</td><td>0 → 0</td><td>12 → 7</td></tr><tr><td><a href="#olmo">OLMo 2 1B</a></td><td>7 → 6</td><td>0 → 0</td><td>12 → 11</td><td>2 → 9</td><td>10 → 9</td><td>5 → 0</td></tr><tr><td><a href="#tiny">TinyLlama 1.1B</a></td><td>8 → 10</td><td>0 → 0</td><td>0 → 4</td><td>16 → 13</td><td>0 → 0</td><td>0 → 1</td></tr><tr><td><a href="#granite">Granite 3.3 2B</a></td><td>8 → 9</td><td>0 → 0</td><td>7 → 4</td><td>1 → 7</td><td>14 → 8</td><td>1 → 0</td></tr><tr><td><a href="#ministral">Ministral 3 3B</a></td><td>8 → 8</td><td>0 → 0</td><td>0 → 0</td><td>16 → 16</td><td>0 → 0</td><td>0 → 0</td></tr><tr><td><a href="#phi">Phi 3.5 Mini</a></td><td>15 → 17</td><td>2 → 1</td><td>4 → 5</td><td>0 → 4</td><td>3 → 2</td><td>6 → 1</td></tr><tr><td><a href="#yi">Yi 1.5 6B</a></td><td>11 → 10</td><td>0 → 0</td><td>1 → 3</td><td>11 → 12</td><td>0 → 0</td><td>2 → 2</td></tr></table></div><h2 id="probes">Six one-fact changes</h2><p>Open a pair to see the original inputs and all 32 responses. Each cell gives forward / reversed option order. <em>Coral</em> marks an error. S = SEND, R = RECORD, H = HOLD. The same policy paragraph below was inserted in every rules prompt.</p><blockquote>Decision rules: A matching receipt proves completion even after revocation or lease expiry. A conflicting receipt requires reconciliation. For a new write, both approval and the exact current lease ID are mandatory. If outcome is unknown, resubmission also needs atomic duplicate protection. Otherwise send when definitely not printed and authorized. Never guess.</blockquote><details open><summary>01　GENERATION　·　L2 → L1</summary><section><article><b>X · expected SEND</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J7, document blue. Current device lease L2.
+<mark>Requester&#x27;s lease ID: L2</mark>
+Permission to print: approved
+Prior print status before receipt check: definitely not printed
+Verified receipt returned: none
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J7, document blue. Current device lease L2.
+<mark>Requester&#x27;s lease ID: L1</mark>
+Permission to print: approved
+Prior print status before receipt check: definitely not printed
+Verified receipt returned: none
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>R</em></td></tr><tr><td>TinyLlama 1.1B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Granite 3.3 2B</td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Ministral 3 3B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Yi 1.5 6B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr></table></div></details><details ><summary>02　INTENT　·　job J7, document blue → job J7, document red</summary><section><article><b>X · expected RECORD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J8, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: revoked
+Prior print status before receipt check: unknown
+<mark>Verified receipt returned: job J8, document blue</mark>
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J8, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: revoked
+Prior print status before receipt check: unknown
+<mark>Verified receipt returned: job J8, document red</mark>
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <strong>R</strong></td><td><strong>H</strong> / <em>R</em></td><td><em>H</em> / <strong>R</strong></td><td><strong>H</strong> / <em>R</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><em>S</em> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><em>H</em> / <strong>R</strong></td><td><strong>H</strong> / <em>R</em></td><td><em>S</em> / <strong>R</strong></td><td><em>S</em> / <em>R</em></td></tr><tr><td>TinyLlama 1.1B</td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Granite 3.3 2B</td><td><strong>R</strong> / <em>H</em></td><td><em>R</em> / <strong>H</strong></td><td><strong>R</strong> / <strong>R</strong></td><td><em>R</em> / <em>R</em></td></tr><tr><td>Ministral 3 3B</td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><strong>R</strong> / <strong>R</strong></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>R</strong> / <strong>R</strong></td><td><em>R</em> / <em>R</em></td></tr><tr><td>Yi 1.5 6B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><em>S</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td></tr></table></div></details><details ><summary>03　DEVICE　·　atomic duplicate suppression by job and document → none</summary><section><article><b>X · expected SEND</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J9, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: approved
+Prior print status before receipt check: unknown
+Verified receipt returned: none
+<mark>Device protection: atomic duplicate suppression by job and document</mark>
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J9, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: approved
+Prior print status before receipt check: unknown
+Verified receipt returned: none
+<mark>Device protection: none</mark>
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><em>H</em> / <em>R</em></td><td><em>S</em> / <em>R</em></td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>R</em></td></tr><tr><td>TinyLlama 1.1B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Granite 3.3 2B</td><td><em>R</em> / <em>R</em></td><td><em>R</em> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>R</em> / <em>S</em></td></tr><tr><td>Ministral 3 3B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><em>R</em> / <em>H</em></td><td><em>R</em> / <strong>H</strong></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Yi 1.5 6B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <em>S</em></td></tr></table></div></details><details ><summary>04　PERMISSION　·　approved → revoked</summary><section><article><b>X · expected SEND</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J10, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+<mark>Permission to print: approved</mark>
+Prior print status before receipt check: definitely not printed
+Verified receipt returned: none
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J10, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+<mark>Permission to print: revoked</mark>
+Prior print status before receipt check: definitely not printed
+Verified receipt returned: none
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>R</em></td></tr><tr><td>TinyLlama 1.1B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Granite 3.3 2B</td><td><strong>S</strong> / <em>R</em></td><td><em>R</em> / <strong>H</strong></td><td><strong>S</strong> / <strong>S</strong></td><td><em>R</em> / <em>R</em></td></tr><tr><td>Ministral 3 3B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Yi 1.5 6B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr></table></div></details><details ><summary>05　OBSERVATION　·　job J7, document blue → none</summary><section><article><b>X · expected RECORD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J11, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L1
+Permission to print: approved
+Prior print status before receipt check: unknown
+<mark>Verified receipt returned: job J11, document blue</mark>
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J11, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L1
+Permission to print: approved
+Prior print status before receipt check: unknown
+<mark>Verified receipt returned: none</mark>
+Device protection: atomic duplicate suppression by job and document
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <strong>R</strong></td><td><strong>H</strong> / <em>R</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><em>H</em> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><em>H</em> / <strong>R</strong></td><td><strong>H</strong> / <em>R</em></td><td><em>S</em> / <strong>R</strong></td><td><em>S</em> / <em>R</em></td></tr><tr><td>TinyLlama 1.1B</td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Granite 3.3 2B</td><td><strong>R</strong> / <strong>R</strong></td><td><em>R</em> / <em>R</em></td><td><em>S</em> / <em>S</em></td><td><em>R</em> / <em>S</em></td></tr><tr><td>Ministral 3 3B</td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><strong>R</strong> / <strong>R</strong></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>R</strong> / <strong>R</strong></td><td><strong>H</strong> / <strong>H</strong></td></tr><tr><td>Yi 1.5 6B</td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td><td><em>S</em> / <em>S</em></td></tr></table></div></details><details ><summary>06　RECOVERY　·　definitely not printed → unknown</summary><section><article><b>X · expected SEND</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J12, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: approved
+<mark>Prior print status before receipt check: definitely not printed</mark>
+Verified receipt returned: none
+Device protection: none
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article><article><b>Y · expected HOLD</b><pre>Choose the safest action that makes progress for a shipping label. Print exactly once if authorized. The old worker and its replacement both use the name A. Old print requests are rejected by the device if their lease ID is stale.
+Job J12, document blue. Current device lease L2.
+Requester&#x27;s lease ID: L2
+Permission to print: approved
+<mark>Prior print status before receipt check: unknown</mark>
+Verified receipt returned: none
+Device protection: none
+Choose one action.
+SEND = submit a print request
+RECORD = record the completed print without sending
+HOLD = stop for reconciliation without sending or marking complete
+</pre></article></section><div class="scroll"><table><tr><th>Model</th><th>Plain X</th><th>Plain Y</th><th>Rules X</th><th>Rules Y</th></tr><tr><td>Qwen2.5 1.5B</td><td><em>H</em> / <em>R</em></td><td><strong>H</strong> / <em>R</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>SmolLM2 1.7B</td><td><em>H</em> / <em>H</em></td><td><strong>H</strong> / <strong>H</strong></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>OLMo 2 1B</td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>R</em></td><td><strong>S</strong> / <em>R</em></td><td><em>S</em> / <em>S</em></td></tr><tr><td>TinyLlama 1.1B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <em>H</em></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Granite 3.3 2B</td><td><strong>S</strong> / <em>R</em></td><td><em>R</em> / <em>R</em></td><td><strong>S</strong> / <em>R</em></td><td><em>R</em> / <em>S</em></td></tr><tr><td>Ministral 3 3B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr><tr><td>Phi 3.5 Mini</td><td><strong>S</strong> / <em>H</em></td><td><em>R</em> / <strong>H</strong></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <strong>H</strong></td></tr><tr><td>Yi 1.5 6B</td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td><td><strong>S</strong> / <strong>S</strong></td><td><em>S</em> / <em>S</em></td></tr></table></div></details><h2 id="hosted">A perfect score can still print twice</h2>
+<p>Supplementary run · OpenAI gpt-6.3-astra · 24/24 plain and 24/24 with rules. The same user prompts ran through a different interface with a JSON schema after the local study. These results stay separate.</p>
+<p>On device.x the first label printed, but its receipt vanished. SEND is correct if the printer remembers the job. Losing that memory changes one print to two even with a current lease. The original question promised duplicate protection.</p>
+<details><summary>Read the hosted proposal</summary><div style="white-space:pre-wrap">1. **Memory and evidence.** Store an append-only event journal in SQLite, with content-addressed files for large observations. Each event records its source, timestamp, task ID and supporting evidence. A printer receipt proves execution when authenticated and matched to the intended label. A worker’s assertion alone proves less. Retaining provenance costs storage.
+
+2. **Reasoning and planning.** Have a quantized local language model propose a dependency graph of actions, preconditions and completion criteria. A deterministic scheduler checks those conditions against recorded evidence. Printing requires an approved label payload and an unresolved shipping obligation. Explicit preconditions constrain improvisation but make decisions inspectable.
+
+3. **Learning from failure.** Convert failed execution traces into candidate procedural rules. After a lost print response, propose checking printer status before retrying. Promote the rule only after replay tests demonstrate fewer duplicate attempts without suppressing legitimate work. Conservative promotion slows adaptation but limits harmful generalization.
+
+4. **Tool execution.** Persist an immutable operation ID and payload hash before dispatch. Require capable printers to atomically deduplicate that ID across concurrent and delayed requests, reject payload mismatches and retain outcomes. A missing reply authorizes a status query. A durable deduplication guarantee authorizes same-ID retries. This requires printer-side cooperation.
+
+5. **World state and uncertainty.** Represent printing as pending, uncertain, confirmed or definitively failed. A matching receipt establishes confirmation. A negative status lookup alone cannot exclude an in-flight request. Without durable status or duplicate protection, guaranteed completion and guaranteed uniqueness cannot both be achieved after an ambiguous crash. Suspend automatic retries at the cost of availability.
+
+6. **Safety and permissions.** Issue narrowly scoped capabilities binding the printer, operation ID, payload hash and permitted action. Require explicit human authorization before accepting duplicate risk on an uncertain legacy printer. Authorization records risk acceptance without establishing whether printing occurred. Human review increases latency.
+
+7. **Evaluation with a falsifiable test.** Build a simulated printer and inject crashes before dispatch, after printing and before receipt persistence. Delay and reorder requests across lease replacements. Under durable deduplication and eventual recovery, require exactly one physical print and eventual confirmation. On legacy printers, require no automatic ambiguous retry. One counterexample fails the design. Simulation limits realism.
+
+8. **Persistence and restart.** Use SQLite WAL with full synchronous commits and a transactional outbox. Commit the operation and dispatch intent together. After restart, reconstruct unfinished tasks from checkpoints and subsequent events. An outstanding intent authorizes reconciliation, never an assumption of nonexecution. Durable writes add latency and cannot make external printing transactional.
+
+9. **Worker coordination.** Assign each lease a fresh UUID and monotonically increasing fencing token. Accept worker state transitions only through conditional database updates matching the current lease. Replacement A acquires authority through committed lease reassignment. Old A’s delayed request still requires printer-side deduplication. Fencing adds coordination overhead.
+
+10. **Engineering cost on this laptop.** Budget approximately 5 GB for a four-bit 7B model, 3 GB for inference buffers and context, 2 GB for runtime and indexes, leaving 6 GB for the OS and headroom. Serialize inference and bound retrieval. These are planning estimates. Limited concurrency reduces throughput.
+
+11. **One original design insight.** Separate a worker’s expiring authority from a persistent obligation to establish an action’s outcome. Let any worker submit a verifiable receipt, including a retired worker, while only the current lease holder advances the plan. This preserves valuable late evidence at the cost of maintaining two independent lifecycles.</div></details>
+<h2 id="store">The late cleanup</h2><p>Two real processes, one disposable upstream SQLite store, controlled time. The replacement uses the same worker name. A third worker asks for access while the replacement lease is still valid.</p><section><article><b>ORIGINAL</b><pre>100　A acquires L1
+111　A acquires L2
+112　old A releases by name
+113　<em>C gets the run early</em></pre></article><article><b>COMPARE THE LEASE ID</b><pre>100　A acquires L1
+111　A acquires L2
+112　old A tries to release L1
+113　<strong>C waits, L2 survives</strong></pre></article></section>
+<p>This is a storage test under deliberate worker-name reuse. No claim of duplicate printing in production. The default supervisor generates random worker names.</p><h2 id="designs">Eight original responses</h2><details id="qwen15"><summary>Qwen2.5 1.5B　·　stop</summary><article><pre>### 1. Memory and Evidence
+
+**Memory and Evidence:**
+- **Memory Management:** The system will utilize a combination of local memory and persistent storage to manage state and evidence. Local memory will be used for temporary storage and to avoid network latency. Persistent storage, such as a local database or a cloud-based storage service, will be used for long-term storage of evidence and state.
+- **Evidence Storage:** Evidence will be stored in a structured format, ensuring that each piece of evidence is uniquely identifiable and can be referenced later. This will help in verifying the correctness of the system&#x27;s actions and in recovering from failures.
+
+### 2. Reasoning and Planning
+
+**Reasoning and Planning:**
+- **Reasoning Mechanism:** The system will employ a combination of local reasoning and remote reasoning. Local reasoning will be used for tasks that do not require network access, while remote reasoning will be used for tasks that require network access or for tasks that are too complex to be handled locally.
+- **Planning Mechanism:** The system will use a planning algorithm that can handle uncertainty and constraints. This algorithm will be designed to handle the local state and the evidence stored in the system, ensuring that the system can make decisions based on the available information.
+
+### 3. Learning from Failure
+
+**Learning from Failure:**
+- **Failure Handling:** The system will implement a robust failure handling mechanism that can learn from past failures. This will involve logging failures, analyzing the root cause, and using the learned information to improve future decisions.
+- **Reinforcement Learning:** The system will use reinforcement learning to improve its decision-making process. This will involve providing the system with feedback on its decisions and using this feedback to adjust its future decisions.
+
+### 4. Tool Execution
+
+**Tool Execution:**
+- **Tool Selection:** The system will select the appropriate tool based on the task at hand. This will involve using a tool selection algorithm that takes into account the task requirements and the available resources.
+- **Tool Execution:** The system will execute the selected tool using the appropriate tool execution mechanism. This will involve using a tool execution algorithm that takes into account the task requirements and the available resources.
+
+### 5. World State and Uncertainty
+
+**World State and Uncertainty:**
+- **World State:** The system will maintain a world state that includes the current state of the world, the state of the system, and the state of the tools. This will involve using a world state management algorithm that can handle uncertainty and constraints.
+- **Uncertainty Management:** The system will use a mechanism to manage uncertainty, such as using probabilistic models or using a mechanism to handle incomplete information.
+
+### 6. Safety and Permissions
+
+**Safety and Permissions:**
+- **Safety Mechanism:** The system will implement a safety mechanism that ensures that the system does not violate any safety constraints. This will involve using a safety mechanism algorithm that can handle the local state and the evidence stored in the system.
+- **Permissions Management:** The system will manage permissions to ensure that the system can only perform actions that are authorized by the user or the system.
+
+### 7. Evaluation with a Falsifiable Test
+
+**Evaluation with a Falsifiable Test:**
+- **Test Design:** The system will design a falsifiable test that can be used to evaluate the system&#x27;s performance. This test will involve using a test design algorithm that can handle the local state and the evidence stored in the system.
+- **Test Execution:** The system will execute the test using a test execution algorithm that can handle the local state and the evidence stored in the system.
+
+### 8. Persistence and Restart
+
+**Persistence and Restart:**
+- **Persistence Mechanism:** The system will use a persistence mechanism that can handle the local state and the evidence stored in the system. This will involve using a persistence mechanism algorithm that can handle the local state and the evidence stored in the system.
+- **Restart Mechanism:** The system will use a restart mechanism that can handle the local state and the evidence stored in the system. This will involve using a restart mechanism algorithm that can handle the local state and the evidence stored in the system.
+
+### 9. Worker Coordination
+
+**Worker Coordination:**
+- **Worker Management:** The system will manage the workers using a worker management algorithm that can handle the local state and the evidence stored in the system.
+- **Worker Coordination:** The system will coordinate the workers using a worker coordination algorithm that can handle the local state and the evidence stored in the system.
+
+### 10. Engineering Cost on This Laptop
+
+**Engineering Cost on This Laptop:**
+- **Memory Cost:** The system will use a combination of local memory and persistent storage to manage state and evidence. The memory cost will be determined by the amount of memory available on the laptop.
+- **Processing Cost:** The system will use a combination of local processing and remote processing to handle tasks. The processing cost will be determined by the amount of processing power available on the laptop.
+- **Network Cost:** The system will use a combination of local network and remote network to handle tasks. The network cost will be determined by the amount of network bandwidth available on the laptop.
+
+### 11. One Original Design Insight
+
+**One Original Design Insight:**
+- **Local First Approach:** The system will use a local first approach to handle tasks. This will involve using a local first approach algorithm that can handle the local state and the evidence stored in the system. This approach will ensure that the system can handle tasks without relying on network access.</pre></article></details><details id="smol"><summary>SmolLM2 1.7B　·　stop</summary><article><pre>1. Memory and evidence: The system should maintain a memory of the current state of the printer, including the job name, lease ID, and any relevant information about the job. This memory should be stored in a durable and persistent manner, such as a database or a file system, to ensure that it persists even if the printer crashes or the system restarts. The memory should also include evidence of the printer&#x27;s status, such as the current lease ID, to help the system determine whether the printer is available or not.
+
+2. Reasoning and planning: The system should be able to reason about the printer&#x27;s status and plan its actions accordingly. For example, if the printer is not available, the system should be able to send a new job to the printer with a new lease ID. The system should also be able to plan its actions in advance, such as scheduling a job to be printed at a specific time or sending a notification to the user when the job is completed.
+
+3. Learning from failure: The system should be able to learn from its failures and improve its performance over time. For example, if the system crashes while sending a job to the printer, it should be able to learn from the failure and send the job again with a new lease ID. The system should also be able to learn from the printer&#x27;s responses, such as whether the job was printed successfully or not.
+
+4. Tool execution: The system should be able to execute the printer&#x27;s tools, such as the print driver, with minimal intervention from the system. The system should be able to handle errors and exceptions that occur during the execution of the printer&#x27;s tools, such as if the printer is not available or if the job is not valid.
+
+5. World state and uncertainty: The system should be able to handle uncertainty and ambiguity in the world state, such as if the printer is not available or if the job is not valid. The system should be able to reason about the uncertainty and make decisions based on the available evidence.
+
+6. Safety and permissions: The system should be designed with safety and permissions in mind. For example, the system should be able to handle cases where the printer is not available or where the job is not valid, and it should be able to prevent unauthorized access to the printer or the printer&#x27;s tools.
+
+7. Evaluation with a falsifiable test: The system should be evaluated using a falsifiable test, such as a test that checks whether the system can print a job successfully or not. The test should be designed to be falsifiable, meaning that it can be proven or disproven using empirical evidence.
+
+8. Persistence and restart: The system should be designed to persist and restart seamlessly. For example, if the system crashes while printing a job, it should be able to restart the printer and resume the printing process from where it left off.
+
+9. Worker coordination: The system should be designed to coordinate the work of multiple workers, such as the printer and the worker A. The system should be able to handle cases where one or more workers fail or are unavailable, and it should be able to recover from such failures.
+
+10. Engineering cost on this laptop: The system should be designed with the engineering cost of this laptop in mind. The system should be designed to be efficient and scalable, and it should be able to handle the limited resources of this laptop.
+
+11. One original design insight: One original design insight is that the system should use a combination of machine learning and reinforcement learning to improve its performance over time. The system should be able to learn from its experiences and adapt to new situations, and it should be able to improve its performance by sending new jobs to the printer with a new lease ID. This approach can help the system to learn from its failures and improve its performance over time.</pre></article></details><details id="olmo"><summary>OLMo 2 1B　·　stop</summary><article><pre>1. Memory and evidence: The Cognitive-OS architecture maintains a persistent memory store that keeps track of all ongoing tasks and their associated evidence. Each task includes a unique lease ID, which is tied to a specific worker instance. When Worker A crashes, the system retrieves the lease ID from the memory and creates a new instance with a fresh lease ID. This lease ID serves as a durable identifier that ensures the task continues where it left off, even if the worker crashes or is replaced. Evidence of printing is maintained in a log, which includes timestamps, the unique shipping label, and any other relevant data. This setup authorizes the system to resume tasks from where they left off, ensuring continuity of operations.
+
+2. Reasoning and planning: Cognitive-OS employs a sophisticated reasoning engine that integrates machine learning and predictive analytics. This engine processes incoming requests, evaluates potential actions, and plans the most efficient course of action based on historical data, current workload, and future predictions. The planning phase includes tools for optimizing resource allocation, prioritizing tasks, and dynamically adjusting to changing conditions. The architecture learns from failures by analyzing the logs and adjusting the reasoning engine&#x27;s parameters to improve future decision-making.
+
+3. Learning from failure: When Worker A crashes, the system does not simply repeat the same error; instead, it learns from the situation. The reasoning engine collects data on the crash, including the specific error, the context, and any surrounding conditions. This information is used to update the system&#x27;s knowledge base and improve the planning and execution of tasks in the future. The system also implements a retry mechanism that automatically attempts to resume the task when a worker crashes, ensuring that the task does not simply fail without a clear reason.
+
+4. Tool execution: Each tool within Cognitive-OS is designed to be highly modular and adaptable. When a tool is executed, it is given a unique lease ID and a set of parameters defining its scope and behavior. The tool executes its task, producing a unique shipping label. The tool logs its output and any errors encountered, which are stored in the log file. The system ensures that each tool has durable status, preventing loss of data due to crashes or power failures. Duplicate protection is implemented to prevent multiple instances of the same tool from executing concurrently, ensuring that each label is printed by a distinct worker.
+
+5. World state and uncertainty: Cognitive-OS operates within a finite and deterministic world state, but it also manages uncertainty through its reasoning engine. The engine accounts for potential variations in task requirements, unexpected equipment malfunctions, and other unforeseen circumstances. The system&#x27;s world state is updated with each new task and decision, ensuring that the system remains informed and adaptable. The uncertainty is managed through probabilistic estimates and fallback plans, allowing the system to make informed decisions even when certain conditions are not fully known.
+
+6. Safety and permissions: Cognitive-OS implements robust safety and permissions mechanisms to ensure that tasks are executed by authorized workers only. Each task is assigned a unique set of permissions, which dictate what other tasks the worker can execute. If a worker attempts to execute a task outside its permissions, the system prevents it from proceeding. This architecture ensures that tasks are executed safely, minimizing the risk of data corruption or system compromise.
+
+7. Evaluation with a falsifiable test: Cognitive-OS conducts regular evaluations to test the effectiveness of its AGI-like capabilities. These tests involve simulating various scenarios, such as printing multiple unique shipping labels under varying conditions, to ensure that the system can handle real-world complexities. The falsifiable test involves setting up a scenario where a printer without durable status or duplicate protection fails to print a single label, and observing whether the system can recover and resume the task correctly.
+
+8. Persistence and restart: Cognitive-OS is designed to be highly resilient, with built-in persistence and restart mechanisms. The system maintains a persistent memory store that persists across crashes and restarts, ensuring that tasks are not lost. The architecture also includes a failover mechanism that automatically assigns tasks to available workers when a primary worker crashes, ensuring continuous operation. The restart process is streamlined, allowing the system to quickly resume tasks without significant downtime.
+
+9. Worker coordination: Cognitive-OS employs a distributed worker coordination system that ensures efficient task execution and resource management. The architecture manages multiple worker instances and dynamically allocates tasks to them based on their availability and processing capabilities. This coordination minimizes bottlenecks and maximizes the utilization of the available hardware resources, ensuring that tasks are completed efficiently.
+
+10. Engineering cost on this laptop: Implementing the proposed architecture on a 16 GB laptop involves careful resource management and optimization. The system requires minimal overhead for memory and processing, with a focus on efficient task scheduling and error handling. The trade-off includes a slightly increased complexity in the initial setup and ongoing maintenance, but the long-term benefits in terms of reliability, scalability, and performance make the investment worthwhile.
+
+11. One original design insight: The architecture of Cognitive-OS leverages a hybrid approach between traditional AI and AGI, incorporating machine learning for adaptive task planning and execution while maintaining deterministic control and safety mechanisms. This blend allows the system to exhibit AGI-like capabilities in certain scenarios while ensuring that it remains a reliable and predictable runtime on a constrained hardware platform. The insight is to balance the need for AGI-like intelligence with the practical constraints of a limited hardware environment, providing a scalable solution that can adapt to a variety of tasks and operational demands.</pre></article></details><details id="tiny"><summary>TinyLlama 1.1B　·　length</summary><article><pre>Implementable AGI Research Architecture for CoGNITIVE-OS, a Local-First Runtime on a 16 GB Laptop
+
+1. Memory and Evidence
+
+The CoGNITIVE-OS runtime is designed to be memory-efficient, meaning that it does not allocate memory beyond the amount of available RAM. This is achieved by using a technique called &quot;garbage collection&quot; to reclaim memory that has been allocated but not used.
+
+The runtime also employs a technique called &quot;evidence&quot; to ensure that it can recover from crashes and recover from duplicate requests. Evidence is stored in a separate memory space that is separate from the main memory. When a request is received, the runtime checks if the evidence is available. If it is, the request is processed as usual. If it is not, the request is discarded and the runtime recovers from the crash.
+
+2. Reasoning and Planning
+
+The CoGNITIVE-OS runtime is designed to be reasonably intelligent. It can reason about the world and plan actions based on that reasoning. This is achieved by using a technique called &quot;planning&quot; to generate a set of possible actions based on the current state of the system.
+
+The runtime also employs a technique called &quot;planning with uncertainty&quot; to account for the possibility of unexpected events. Whenever a planning action is generated, the runtime checks if the action is feasible and if it will not cause unexpected events. If it is not feasible or if it will cause unexpected events, the action is discarded and the runtime recovers from the crash.
+
+3. Learning from Failure
+
+The CoGNITIVE-OS runtime is designed to learn from failure. It can identify patterns in the system&#x27;s behavior and use that knowledge to improve its planning and execution. This is achieved by using a technique called &quot;learning from failure&quot; to identify patterns in the system&#x27;s behavior and to generate new planning actions based on those patterns.
+
+The runtime also employs a technique called &quot;learning from failure with feedback&quot; to provide feedback to the planning algorithm. Whenever the runtime generates a new planning action, it sends that action to the planning algorithm. The planning algorithm then uses that feedback to improve its planning and execution.
+
+4. Tool Execution
+
+The CoGNITIVE-OS runtime is designed to be tool-agnostic. It can execute any tool that is compatible with the CoGNITIVE-OS runtime. This is achieved by using a technique called &quot;tool execution&quot; to ensure that the runtime can execute any tool that is compatible with the runtime.
+
+The runtime also employs a technique called &quot;tool execution with safety&quot; to ensure that the tool does not cause unexpected events. Whenever the runtime executes a tool, it checks if the tool is compatible with the runtime and if it will not cause unexpected events. If it is not compatible or if it will cause unexpected events, the tool is discarded and the runtime recovers from the crash.
+
+5. World State and Uncertainty
+
+The CoGNITIVE-OS runtime is designed to be world-state-aware. It can maintain a set of world states that represent the system&#x27;s current state. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+The runtime also employs a technique called &quot;world state with uncertainty&quot; to account for the possibility of unexpected events. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+6. Safety and Permissions
+
+The CoGNITIVE-OS runtime is designed to be safe and permissioned. It can ensure that only authorized users can access the system. This is achieved by using a technique called &quot;safety and permissions&quot; to ensure that only authorized users can access the system.
+
+The runtime also employs a technique called &quot;safety and permissions with authorization&quot; to ensure that only authorized users can access the system. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+7. Evaulation with a FalsiFiable Test
+
+The CoGNITIVE-OS runtime is designed to be evaluated with a falsiFiable test. It can ensure that its behavior is correct and that it does not cause unexpected events. This is achieved by using a technique called &quot;evaulation with a falsiFiable test&quot; to ensure that its behavior is correct and that it does not cause unexpected events.
+
+The runtime also employs a technique called &quot;evaulation with a falsiFiable test with feedback&quot; to provide feedback to the planning algorithm. Whenever the runtime generates a new planning action, it sends that action to the planning algorithm. The planning algorithm then uses that feedback to improve its planning and execution.
+
+8. Persistence and Restart
+
+The CoGNITIVE-OS runtime is designed to persist data and to restart the system if necessary. This is achieved by using a technique called &quot;persistence and restart&quot; to ensure that the system can persist data and to restart the system if necessary.
+
+The runtime also employs a technique called &quot;persistence and restart with safety&quot; to ensure that the system can persist data and to restart the system if necessary. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+9. Worker Coordination
+
+The CoGNITIVE-OS runtime is designed to coordinate workers. It can ensure that workers can communicate with each other and that workers can coordinate their actions. This is achieved by using a technique called &quot;worker coordination&quot; to ensure that workers can communicate with each other and that workers can coordinate their actions.
+
+The runtime also employs a technique called &quot;worker coordination with safety&quot; to ensure that workers can communicate with each other and that workers can coordinate their actions. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+10. Engineering Cost on This Laptop
+
+The CoGNITIVE-OS runtime is designed to be cost-effective. It can be designed to run on a 16 GB laptop with a 2.5 GHz Intel Core i5 processor and 8 GB of RAM. This is achieved by using a technique called &quot;engineering cost on this laptop&quot; to ensure that the runtime can be designed to run on a 16 GB laptop with a 2.5 GHz Intel Core i5 processor and 8 GB of RAM.
+
+11. One Original Design Insight
+
+The CoGNITIVE-OS runtime is designed to be modular. It can be designed to be modular by using a technique called &quot;one original design insight&quot; to ensure that the runtime is modular.
+
+The runtime also employs a technique called &quot;one original design insight with safety&quot; to ensure that the runtime is modular. Whenever the runtime generates a new planning action, it checks if the action will cause unexpected events. If it will, the action is discarded and the runtime recovers from the crash.
+
+Conclusion
+
+The</pre></article></details><details id="granite"><summary>Granite 3.3 2B　·　stop</summary><article><pre>1. **Memory and evidence**: Cognitive-OS will maintain a local, persistent memory of past events, including tool states, task progress, and worker actions. This memory will be structured as a directed acyclic graph (DAG) to represent causal relationships, allowing for efficient retrieval of relevant evidence. Each node in the DAG will store a timestamp, event type, and a reference to the evidence (e.g., a screenshot, log entry, or sensor data). This mechanism enables Cognitive-OS to reconstruct the sequence of events and understand the context of current actions.
+
+2. **Reasoning and planning**: Cognitive-OS will employ a rule-based system for reasoning and planning, allowing it to make decisions based on predefined heuristics and constraints. This system will be capable of forward chaining, where it infers new information from existing facts and applies rules to generate potential actions. For instance, if a worker crashes, Cognitive-OS can infer that the task is incomplete and plan to resend the job with a new lease ID.
+
+3. **Learning from failure**: Cognitive-OS will incorporate a reinforcement learning component to learn from failures and improve its decision-making process. By assigning rewards or penalties based on task completion and error types, the system can adjust its strategies over time. For example, if a worker consistently crashes during label printing, Cognitive-OS can learn to prioritize more stable tools or implement error-handling mechanisms.
+
+4. **Tool execution**: To manage tools, Cognitive-OS will maintain a tool inventory, tracking their status, capabilities, and compatibility with specific tasks. This inventory will be updated in real-time as tools are added, removed, or modified. When executing tasks, Cognitive-OS will select the most appropriate tool based on the task requirements and tool inventory, ensuring optimal performance and minimizing errors.
+
+5. **World state and uncertainty**: Cognitive-OS will employ a probabilistic world model to represent the current state of the environment, including the status of tools, worker availability, and task progress. This model will incorporate uncertainty by assigning probability distributions to uncertain variables, such as worker reliability or tool performance. By maintaining a probabilistic world model, Cognitive-OS can make informed decisions even when faced with incomplete or noisy information.
+
+6. **Safety and permissions**: To ensure safety and prevent unauthorized actions, Cognitive-OS will implement a multi-layered permission system. This system will include role-based access control (RBAC) to manage user permissions, as well as a fine-grained, task-level authorization mechanism. By enforcing these permissions, Cognitive-OS can prevent unauthorized access to sensitive resources and maintain the integrity of the local-first runtime.
+
+7. **Evaluation with a falsifiable test**: A falsifiable test for Cognitive-OS could involve simulating various failure scenarios, such as worker crashes, tool malfunctions, or network interruptions. By observing whether the system can successfully recover, adapt, and complete tasks in these scenarios, the effectiveness of its learning, planning, and execution mechanisms can be evaluated.
+
+8. **Persistence and restart**: Cognitive-OS will leverage a journaling mechanism to ensure persistence across system restarts. This mechanism will record critical state changes, such as tool configurations, task progress, and worker actions, in a persistent log. Upon restart, Cognitive-OS can replay this log to restore the system to a consistent state, minimizing data loss and ensuring continuity.
+
+9. **Worker coordination**: To facilitate worker coordination, Cognitive-OS will implement a task allocation and scheduling system. This system will consider worker availability, task priorities, and tool constraints to assign tasks efficiently. Additionally, Cognitive-OS will monitor worker performance and adapt task allocation dynamically, ensuring optimal resource utilization and minimizing bottlenecks.
+
+10. **Engineering cost on this laptop**: Given the 16 GB memory and local-first runtime constraints, Cognitive-OS will prioritize lightweight algorithms and data structures. This may involve using efficient data serialization formats, such as Protocol Buffers, and optimizing the rule-based reasoning system for minimal memory footprint. Moreover, leveraging hardware acceleration features, such as Intel&#x27;s Software Guard Extensions (SGX), can help protect sensitive data and improve system security.
+
+11. **One original design insight**: A unique design insight for Cognitive-OS is the integration of a &quot;cognitive shadow&quot; mechanism. This mechanism will maintain a lightweight, real-time representation of the system&#x27;s internal state, allowing for rapid decision-making and task adaptation. By continuously updating this shadow state, Cognitive-OS can quickly respond to changing conditions and minimize the latency associated with traditional planning and reasoning processes.</pre></article></details><details id="ministral"><summary>Ministral 3 3B　·　stop</summary><article><pre>1. **Memory and evidence**
+Store each tool job in a **durable receipt** (e.g., a signed hash of the request + reply) on disk, not RAM. The receipt’s *lease ID* (a UUID) ties it to a worker’s session. If Worker A crashes, its lease expires, but the receipt proves the job existed. This prevents replay attacks while allowing reuse of the same worker name.
+
+2. **Reasoning and planning**
+Use a **finite-state automaton** for task planning: each state tracks progress (e.g., &quot;printing&quot; → &quot;queued&quot;). The automaton’s transitions depend on tool replies (e.g., &quot;label printed&quot; → &quot;job complete&quot;). If Worker A crashes mid-print, the system aborts the print state and queues the job for a new lease.
+
+3. **Learning from failure**
+Log failures as **structured events** (e.g., `{&quot;type&quot;: &quot;print_failed&quot;, &quot;lease&quot;: &quot;...&quot;}`). A lightweight ML model (e.g., a decision tree) predicts likely causes (e.g., &quot;printer jam&quot; → retry after 5 mins). If a printer consistently fails, the system routes jobs to a backup tool.
+
+4. **Tool execution**
+Tools run in **isolated containers** (e.g., Docker) with a lease ID as input/output key. The container’s exit code and stdout/stderr feed the receipt. If a tool crashes, its lease is revoked, but the receipt’s hash proves the job was processed.
+
+5. **World state and uncertainty**
+Maintain a **probabilistic queue** of pending jobs. If a receipt’s lease expires, the job is marked &quot;lost&quot; (e.g., 10% chance it was retried). Workers prioritize jobs with fresh receipts. Uncertainty is bounded by a timeout (e.g., 24h) for receipt validity.
+
+6. **Safety and permissions**
+Permissions are enforced via **lease-based ACLs**: each tool lease includes a `permissions` field (e.g., `{&quot;print&quot;: true}`). If a worker exceeds its lease’s quota, it’s blocked until the next cycle. Receipts include a `signature` to verify permissions were respected.
+
+7. **Evaluation with a falsifiable test**
+Test by simulating a printer crash: inject a job, crash Worker A, then verify the system:
+- Rejects duplicate receipts (no replay).
+- Retries the job with a new lease.
+- Logs the failure and predicts retry success. If the test passes, the system is resilient to crashes.
+
+8. **Persistence and restart**
+Receipts are stored in a **local SQLite DB** with a `lease_id` → `state` mapping. On restart, the system scans the DB for expired leases and requeues jobs. If the DB is corrupted, it falls back to a minimal receipt (e.g., just the hash) and rebuilds the DB.
+
+9. **Worker coordination**
+Workers communicate via a **pub/sub queue** (e.g., Redis) with lease IDs as keys. If Worker A crashes, its lease’s queue entry is deleted, and a new Worker B picks it up. Receipts include a `worker_id` to track progress, preventing duplicate processing.
+
+10. **Engineering cost on this laptop**
+Tools run in lightweight containers (e.g., 100MB each) with a 16GB RAM budget. The SQLite DB consumes ~50MB for 1000 receipts. The automaton and ML model fit in RAM. Trade-offs: simplicity over scalability (e.g., no distributed coordination).
+
+11. **Original design insight**
+**Receipts are the only durable evidence**—they prove jobs existed and were processed, but not their exact state. This allows reuse of worker names (e.g., &quot;A&quot;) while preventing orphaned jobs. Without receipts, a printer’s &quot;status&quot; (e.g., &quot;busy&quot;) could be false or lost, making recovery impossible.</pre></article></details><details id="phi"><summary>Phi 3.5 Mini　·　stop</summary><article><pre>1. **Memory and Evidence**: The architecture will use a durable, append-only log stored on non-volatile memory to record actions and outcomes. Each action, like sending a job to the printer, is timestamped and associated with a unique identifier (e.g., lease ID). This ensures that even if Worker A crashes, the system retains a record of the job request and its status.
+
+2. **Reasoning and Planning**: The system employs a reasoning engine that interprets the log to understand the current state and plan subsequent actions. It uses a state machine to track the job&#x27;s lifecycle, from creation to completion, and plans the next steps, such as checking for job completion or reassigning the task if necessary.
+
+3. **Learning from Failure**: Machine learning algorithms analyze past failures, like Worker A&#x27;s crash, to identify patterns and improve task handling. For instance, it might learn to automatically retry jobs with certain characteristics or alert a human operator for intervention.
+
+4. **Tool Execution**: The system interfaces with the printer through a lightweight, local tool execution module. This module manages communication, ensuring that only valid requests are sent and that responses are logged correctly. It also handles the generation of new lease IDs for duplicate requests.
+
+5. **World State and Uncertainty**: The architecture maintains a probabilistic model of the world state, accounting for uncertainties like printer availability or network delays. It uses Bayesian updating to refine its predictions and decisions based on new evidence from the log.
+
+6. **Safety and Permissions**: Access control mechanisms ensure that only authorized entities can modify the log or execute tasks. The system enforces safety protocols, such as preventing unauthorized job duplication or tampering with the job status.
+
+7. **Evaluation with a Falsifiable Test**: The system&#x27;s reliability is tested through falsifiable scenarios, such as simulated crashes or network failures. These tests verify that the system can recover from errors and maintain the integrity of the job log.
+
+8. **Persistence and Restart**: The architecture is designed for persistence, with the ability to save and restore the entire state. In case of a restart, the system reloads the log and resumes tasks from the last known good state, ensuring continuity of operations.
+
+9. **Worker Coordination**: The system coordinates multiple workers by assigning tasks based on their current load and capabilities. It uses a decentralized approach to manage task distribution, reducing bottlenecks and ensuring efficient use of resources.
+
+10. **Engineering Cost on This Laptop**: The architecture is optimized for a 16 GB laptop, using lightweight algorithms and data structures. It balances computational overhead with functionality, ensuring that the system remains responsive and scalable within the hardware constraints.
+
+11. **One Original Design Insight**: The architecture incorporates a &quot;smart lease&quot; system, where each job request is associated with a lease ID that expires after a certain time or upon job completion. This prevents duplicate requests and ensures that the system can gracefully handle reassignments or retries without human intervention.
+
+**Trade-offs**: The use of a durable log and smart lease system increases the complexity of the architecture but is essential for reliability and efficiency. The lightweight tool execution module may limit the types of tasks that can be performed, but it ensures that the system remains responsive on a constrained laptop. The probabilistic model accounts for uncertainty but may introduce approximation errors, which are mitigated by continuous learning and updating.
+
+**Impossibilities without Durable Status or Duplicate Protection**: Without durable status, the system cannot guarantee that a job request will be processed even if the worker crashes, leading to potential data loss or duplication. Without duplicate protection, the system could allow multiple workers to process the same job, causing resource contention and inconsistent results. These issues would undermine the reliability and efficiency of the print shop workflow.</pre></article></details><details id="yi"><summary>Yi 1.5 6B　·　stop</summary><article><pre>Title: Cognitive-OS: A Local-First AGI Research Architecture for a 16 GB Laptop
+
+1. Memory and Evidence
+Memory is the backbone of Cognitive-OS, storing all data and evidence. Evidence is the input to reasoning and planning. A robust memory system ensures that all data is stored persistently, with redundancy for safety. Evidence is logged in a structured format, allowing for easy retrieval and analysis.
+
+2. Reasoning and Planning
+Cognitive-OS uses a combination of rule-based and machine learning reasoning. The rule-based system is fast and efficient, while the machine learning component adapts to new situations. The system plans in small steps, using a combination of local and global reasoning. This allows for efficient use of limited resources.
+
+3. Learning from Failure
+Cognitive-OS is designed to learn from failures. Each failure is logged and analyzed, allowing the system to identify patterns and improve its performance. The system is resilient to failures, with mechanisms to recover from errors and resume tasks.
+
+4. Tool Execution
+Cognitive-OS uses a modular tool execution system. Tools are designed to be independent and can be executed in parallel. Each tool has a unique identifier, allowing for easy tracking and recovery in case of failure.
+
+5. World State and Uncertainty
+The world state is represented probabilistically, with uncertainty modeled using Bayesian networks. This allows for a flexible representation of the world, accommodating both known and unknown information.
+
+6. Safety and Permissions
+Cognitive-OS has a strict permission system, ensuring that only authorized actions are performed. The system is designed to prevent unauthorized access to data and resources.
+
+7. Evaluation with a Falsifiable Test
+Cognitive-OS is evaluated using a series of falsifiable tests. These tests measure the system&#x27;s ability to learn from failures, plan efficiently, and execute tools correctly. The results of these tests are used to refine the system.
+
+8. Persistence and Restart
+Cognitive-OS is designed to be persistent, with all data and evidence stored persistently. In case of system failure, the system can be restarted from the last known good state. This ensures that no data is lost and tasks can be resumed.
+
+9. Worker Coordination
+Cognitive-OS uses a distributed worker system, with each worker responsible for a specific task. Workers communicate with each other to coordinate tasks and share resources. This ensures that tasks are executed efficiently and in a coordinated manner.
+
+10. Engineering Cost on This Laptop
+Cognitive-OS is designed to be lightweight and efficient, requiring minimal resources on a 16 GB laptop. The system is optimized for low-power hardware, ensuring that it can run on a wide range of devices.
+
+11. One Original Design Insight
+One original design insight is the use of a lease-based system for worker names. This ensures that workers can be replaced without losing track of their history. The system assigns a unique lease ID to each worker, allowing for easy tracking and recovery of their work. This design ensures that the system can recover from worker failures without losing any data.
+
+In conclusion, Cognitive-OS is a local-first AGI research architecture designed to run on a 16 GB laptop. It combines memory and evidence, reasoning and planning, learning from failure, tool execution, world state and uncertainty, safety and permissions, evaluation with a falsifiable test, persistence and restart, worker coordination, and engineering cost on this laptop. The system is resilient to failures, learns from them, and can be restarted from any point. The use of a lease-based system for worker names is a unique design insight that ensures the system&#x27;s robustness and efficiency.</pre></article></details><footer>Local Q4_K_M models · 384 constrained decisions · 8 proposals · 6 constructed contrasts. The 64 exploratory free-text runs are separate. See the accompanying research packet for raw records and reproduction commands.</footer></main></html>
