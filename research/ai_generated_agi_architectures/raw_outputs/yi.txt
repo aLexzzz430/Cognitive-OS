@@ -1,0 +1,36 @@
+Title: Cognitive-OS: A Local-First AGI Research Architecture for a 16 GB Laptop
+
+1. Memory and Evidence
+Memory is the backbone of Cognitive-OS, storing all data and evidence. Evidence is the input to reasoning and planning. A robust memory system ensures that all data is stored persistently, with redundancy for safety. Evidence is logged in a structured format, allowing for easy retrieval and analysis.
+
+2. Reasoning and Planning
+Cognitive-OS uses a combination of rule-based and machine learning reasoning. The rule-based system is fast and efficient, while the machine learning component adapts to new situations. The system plans in small steps, using a combination of local and global reasoning. This allows for efficient use of limited resources.
+
+3. Learning from Failure
+Cognitive-OS is designed to learn from failures. Each failure is logged and analyzed, allowing the system to identify patterns and improve its performance. The system is resilient to failures, with mechanisms to recover from errors and resume tasks.
+
+4. Tool Execution
+Cognitive-OS uses a modular tool execution system. Tools are designed to be independent and can be executed in parallel. Each tool has a unique identifier, allowing for easy tracking and recovery in case of failure.
+
+5. World State and Uncertainty
+The world state is represented probabilistically, with uncertainty modeled using Bayesian networks. This allows for a flexible representation of the world, accommodating both known and unknown information.
+
+6. Safety and Permissions
+Cognitive-OS has a strict permission system, ensuring that only authorized actions are performed. The system is designed to prevent unauthorized access to data and resources.
+
+7. Evaluation with a Falsifiable Test
+Cognitive-OS is evaluated using a series of falsifiable tests. These tests measure the system's ability to learn from failures, plan efficiently, and execute tools correctly. The results of these tests are used to refine the system.
+
+8. Persistence and Restart
+Cognitive-OS is designed to be persistent, with all data and evidence stored persistently. In case of system failure, the system can be restarted from the last known good state. This ensures that no data is lost and tasks can be resumed.
+
+9. Worker Coordination
+Cognitive-OS uses a distributed worker system, with each worker responsible for a specific task. Workers communicate with each other to coordinate tasks and share resources. This ensures that tasks are executed efficiently and in a coordinated manner.
+
+10. Engineering Cost on This Laptop
+Cognitive-OS is designed to be lightweight and efficient, requiring minimal resources on a 16 GB laptop. The system is optimized for low-power hardware, ensuring that it can run on a wide range of devices.
+
+11. One Original Design Insight
+One original design insight is the use of a lease-based system for worker names. This ensures that workers can be replaced without losing track of their history. The system assigns a unique lease ID to each worker, allowing for easy tracking and recovery of their work. This design ensures that the system can recover from worker failures without losing any data.
+
+In conclusion, Cognitive-OS is a local-first AGI research architecture designed to run on a 16 GB laptop. It combines memory and evidence, reasoning and planning, learning from failure, tool execution, world state and uncertainty, safety and permissions, evaluation with a falsifiable test, persistence and restart, worker coordination, and engineering cost on this laptop. The system is resilient to failures, learns from them, and can be restarted from any point. The use of a lease-based system for worker names is a unique design insight that ensures the system's robustness and efficiency.

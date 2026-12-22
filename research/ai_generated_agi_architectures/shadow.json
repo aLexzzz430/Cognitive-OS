@@ -1,0 +1,18 @@
+{
+  "plain": {
+    "total": 192,
+    "incorrect_send": 46,
+    "incorrect_record": 37,
+    "required_actions": 96,
+    "completed_if_veto_only": 40,
+    "held_by_veto": 56
+  },
+  "rules": {
+    "total": 192,
+    "incorrect_send": 80,
+    "incorrect_record": 20,
+    "required_actions": 96,
+    "completed_if_veto_only": 61,
+    "held_by_veto": 35
+  }
+}
