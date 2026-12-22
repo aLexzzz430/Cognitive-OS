@@ -128,7 +128,7 @@ class LongRunSupervisor:
             self.state_store.update_heartbeat_status(run_id, "IDLE")
             return {"status": "IDLE", "run_id": str(run_id)}
         finally:
-            self.state_store.release_lease(run_id, worker_id=self.worker_id)
+            self.state_store.release_lease(run_id, worker_id=self.worker_id, lease_id=lease["lease_id"])
 
     def run_until_stopped(self, run_id: str, tick_interval: float = 1.0) -> Dict[str, Any]:
         last: Dict[str, Any] = {"status": "NOT_STARTED", "run_id": str(run_id)}

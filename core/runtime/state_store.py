@@ -1215,10 +1215,11 @@ class RuntimeStateStore:
         row = self._conn.execute("SELECT COUNT(*) AS count FROM leases").fetchone()
         return int(row["count"] if row is not None else 0)
 
-    def release_lease(self, run_id: str, *, worker_id: str) -> None:
+    def release_lease(self, run_id: str, *, worker_id: str, lease_id: str) -> None:
+        """Release only this acquisition, even if a replacement uses the same worker ID."""
         self._conn.execute(
-            "DELETE FROM leases WHERE run_id = ? AND worker_id = ?",
-            (str(run_id), str(worker_id)),
+            "DELETE FROM leases WHERE run_id = ? AND worker_id = ? AND lease_id = ?",
+            (str(run_id), str(worker_id), str(lease_id)),
         )
 
     def clear_expired_lease(self, run_id: str) -> bool:
