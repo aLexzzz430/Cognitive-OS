@@ -1,0 +1,15 @@
+To propose a concrete, bounded task toward general machine intelligence, I would suggest the following architecture:
+
+1. Memory: A neural network with a memory module that uses a combination of LSTM and convolutional layers to learn the layout of the road network, including the location of intersections, roads, and landmarks. The memory module would be trained on a dataset of images and sensor data from the simulator, allowing it to learn the patterns and relationships between different elements of the road network.
+
+2. World model: A graph-based world model that represents the road network, including the location of roads, intersections, and landmarks. The world model would be used to generate the simulator's output, including the layout of the roads, traffic patterns, and the location of obstacles. The world model would be trained on a dataset of images and sensor data from the simulator, allowing it to learn the patterns and relationships between different elements of the road network.
+
+3. Planning and orchestration: A multi-agent system that consists of a planning agent, a sensor fusion agent, and a control agent. The planning agent would propose routes and plans, the sensor fusion agent would combine sensor data from the simulator and real-world sensors to generate a 3D map of the environment, and the control agent would control the delivery vehicles to execute the planned routes. The planning agent would propose routes based on the world model, sensor data, and the memory module, which would provide it with the most up-to-date information about the road network.
+
+4. Tools and safety: A set of tools that allow the control agent to modify the world model, including a tool that can change the location of obstacles, a tool that can change the layout of the roads, and a tool that can change the traffic patterns. The control agent would use these tools to adapt to changes in the road network, such as the closure of a road due to a traffic accident.
+
+5. Learning: A reinforcement learning algorithm that allows the planning agent to learn from its mistakes. The planning agent would receive rewards for successful deliveries and penalties for failures, which would allow it to learn the optimal routes and plans.
+
+6. Evaluation: A baseline metric that would measure the performance of the system, such as the average delivery time and the accuracy of the route proposals. A concrete result that would falsify the proposal would be a scenario in which the system fails to deliver a package due to a change in the road network, such as a new road opening or a road closure.
+
+7. Feasibility: A prototype that consists of a simulator and a set of delivery vehicles. The simulator would generate a 3D map of the road network, including the location of obstacles and the layout of the roads. The delivery vehicles would be equipped with sensors and navigation systems that would allow them to adapt to changes in the road network and execute the planned routes. The prototype would be small and simple, with a small engineering risk of a software failure.
