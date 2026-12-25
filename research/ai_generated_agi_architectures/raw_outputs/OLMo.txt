@@ -1,0 +1,47 @@
+The architecture for a local delivery rescheduling system using a simulator, tailored to test the feasibility of general machine intelligence, can be designed around a system of agents and a dynamic environment model. The chosen concrete, bounded task is to reschedule deliveries after a road closure is detected within a local simulator environment. Here’s a detailed proposal:
+
+### 1. Memory
+
+The memory system is designed to persist between tasks using a combination of persistent storage (e.g., a database or file system) and in-memory caching. For persistence, a database is used to store the state of the delivery schedule, including the locations of all scheduled deliveries, the status of each delivery (scheduled, on hold, failed), and any historical data about road closures.
+
+The in-memory cache is used to quickly retrieve delivery schedules and road closure information without loading the entire database into memory each time. This is achieved through a cache layer that reads from the database and stores frequently accessed data in RAM, ensuring that the system can respond quickly to changes and adapt to new scenarios.
+
+**Why persist in a database?** Persistence ensures that the system can recover from failures, such as software crashes or hardware failures, allowing it to resume operations from the last known good state.
+
+**Why use an in-memory cache?** It provides a fast, responsive interface while maintaining the scalability and reliability needed for complex decision-making tasks.
+
+### 2. World Model
+
+The world model comprises a set of nodes and edges representing the roads, time periods, and various states (e.g., open, closed, on hold). Each node has properties like road name, closure status, and a timestamp. The edges are used to represent the connectivity between nodes, indicating paths that can be taken to reach a delivery destination.
+
+**Why a graph-based model?** The graph structure naturally models the complex, interconnected nature of road closures and delivery routes, making it intuitive for agents to navigate and reason about the environment.
+
+**How is the road closure represented?** As a node with a specific status (closed, on hold, etc.).
+
+**What is the uncertainty and the unexpected?** The road closure status is uncertain and can change dynamically, necessitating a reactive model that can adapt to new information.
+
+### 3. Planning and Orchestration
+
+The planning and orchestration component consists of a decision-making agent (e.g., a simple AI agent with decision trees or heuristic algorithms) that takes into account the current road closure status, the cached delivery schedule, and the current route options.
+
+**Which component proposes, checks, and revises the route?** The decision-making agent proposes routes based on the current status and constraints, checks the feasibility of proposed routes against the road closure status, and revises the plan if necessary.
+
+**How many agents are involved?** Typically, there would be one primary decision-making agent, supplemented by local decision-making agents (e.g., backup agents for redundant paths) to handle edge cases and unexpected conditions.
+
+**Why a single agent?** A single agent is sufficient for this initial prototype, as the complexity of route optimization is manageable within the scope of a single agent's decision-making capabilities.
+
+### 4. Tools and Safety
+
+The toolset includes a simple interface for the decision-making agent to interact with the simulator, allowing it to query the road closure status, propose routes, and accept or reject them based on safety considerations (e.g., road closure, pedestrian density).
+
+**What can a tool change?** The tool can change the road closure status, the cached delivery schedule, and the proposed routes.
+
+**What stops an action?** The tool can stop an action if the proposed route is deemed unsafe due to road closure, or if it conflicts with other constraints (e.g., delivery time, vehicle capacity).
+
+### 5. Learning
+
+The system learns from failures by adjusting the decision-making agent's decision tree based on the outcomes of its actions. If a route is rejected due to a road closure, the agent's learning algorithm can adjust to prefer alternative routes or to prioritize routes that are less impacted by road closures.
+
+**What gets updated after failure?** The learning algorithm updates the decision tree to reflect the agent's failure to achieve the desired outcome, improving future decisions.
+
+**How do you undo a bad update?** The system should have mechanisms to backtrack and revert changes, such as a rollback feature or a history log

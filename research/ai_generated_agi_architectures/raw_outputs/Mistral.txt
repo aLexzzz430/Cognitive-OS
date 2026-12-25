@@ -1,0 +1,13 @@
+1. **Memory**: Use a *temporal graph database* (e.g., Neo4j) to store route segments as nodes with timestamps and road closures as edges labeled with status ("open," "closed"). Retrieve by querying past states (e.g., "Show all segments from time *T−1h* to *T*"), and forget entries older than 24h via a *time-warp* mechanism—only keeping the most recent 12h of data. This ensures freshness while managing memory bounds.
+
+2. **World model**: Represent roads as *probabilistic geometric graphs* with dynamic edge weights (e.g., 0.5 for closed, 1.0 for open), and time as a *discrete clock* with uncertainty as a Gaussian distribution around predicted arrival times. Unexpected closures are modeled as *latent variables* updated via Bayesian inference when observed (e.g., via a sensor’s real-time input).
+
+3. **Planning/orchestration**: Deploy a *hybrid planner* with two agents: a *short-term* (A*) for local optimizations (e.g., avoiding closed segments) and a *long-term* (MDP solver) for global rescheduling. Proposals are checked via a *collision detector* (e.g., raycasting) and revised if the new route exceeds a *time budget* (e.g., >10% longer than original).
+
+4. **Tools/safety**: Tools can only modify *route segments* (e.g., via a "reassign" API) if the new segment’s predicted time is within ±15% of the original. A *hard constraint* is that no tool can alter a closed segment—only reroute around it.
+
+5. **Learning**: Update the *probabilistic weights* of roads closed during failures (e.g., via reinforcement learning) and undo bad updates by *resetting* those weights to 0.5 (default) if the agent’s *success rate* drops below 80% for 3 consecutive trials.
+
+6. **Evaluation**: Baseline: a greedy nearest-neighbor rerouter. Metric: *reschedule success rate* (e.g., >70% of closures resolved within 1h). Falsify if the system fails to reroute a road closure in the *third attempt* under 100 trials.
+
+7. **Feasibility**: Prototype: a *Python + PyTorch* simulator with a 5km² grid. Risk: *overfitting to simulator* (e.g., ignoring real-world edge cases like one-way streets). Unusual idea: Test *quantum annealing* for faster MDP solvers in the 500-node graph limit.

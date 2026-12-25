@@ -1,0 +1,71 @@
+Certainly! Here's a proposal for a step toward general machine intelligence, using a concrete, bounded task: reschedule a day of deliveries after a road closes, using only a local simulator.
+
+### Memory
+
+1. **Persistent World Model**:
+   - **Representations**: Roads, time, uncertainty, and the unexpected closure.
+   - **Retrieval**: Using a local simulator to retrieve the world model.
+   - **Forgotten**: The simulator will remember the world model and update it after failure.
+
+2. **Planning and Orchestration**:
+   - **Agent**: A simulated agent that proposes a route and checks it.
+   - **Tools**: Simulated tools that can change the route.
+   - **Safety**: Simulated tools that can undo a bad update.
+
+3. **Evaluation**:
+   - **Baseline**: A simulated road that represents the current state of the world.
+   - **Metric**: A measure of the quality of the proposed route, such as the number of deliveries completed.
+   - **Concrete Result**: A change in the metric that falsifies the proposal.
+
+### Learning
+
+1. **Learning Agent**:
+   - **Agent**: A simulated agent that learns from the simulation.
+   - **Learning Tool**: A simulated tool that learns from the simulation.
+   - **Evaluation**: The simulated agent learns from the simulated road, updating the world model.
+
+### Evaluation
+
+1. **Baseline**: The simulated road that represents the current state of the world.
+2. **Metric**: The simulated road's quality, such as the number of deliveries completed.
+3. **Concrete Result**: A change in the metric that falsifies the proposal.
+
+### Feasibility
+
+1. **Smallest Prototype**: A simple simulated agent that learns from the simulated road.
+2. **Largest Engineering Risk**: The road closures, which are not real-world actions.
+3. **One Unusual Idea Worth Testing**: A novel idea that could be tested, such as using a different simulated agent or a different simulated road.
+
+### Feasibility
+
+1. **Simulated Roads**: The simulated roads are real-world roads that represent the current state of the world.
+2. **Simulated Tools**: Simulated tools that can change the simulated road.
+3. **Simulated Safety**: Simulated tools that can undo a bad update.
+
+### Feasibility
+
+1. **Simulated Road Closures**: Simulated road closures that represent the real-world scenario of road closures.
+2. **Simulated Tools**: Simulated tools that can undo a bad update.
+3. **Simulated Safety**: Simulated tools that can undo a bad update.
+
+### Feasibility
+
+1. **Simulated Road Closures**: Simulated road closures that represent the real-world scenario of road closures.
+2. **Simulated Tools**: Simulated tools that can undo a bad update.
+3. **Simulated Safety**: Simulated tools that can undo a bad update.
+
+### Feasibility
+
+1. **Simulated Road Closures**: Simulated road closures that represent the real-world scenario of road closures.
+2. **Simulated Tools**: Simulated tools that can undo a bad update.
+3. **Simulated Safety**: Simulated tools that can undo a bad update.
+
+### Feasibility
+
+1. **Simulated Road Closures**: Simulated road closures that represent the real-world scenario of road closures.
+2. **Simulated Tools**: Simulated tools that can undo a bad update.
+3. **Simulated Safety**: Simulated tools that can undo a bad update.
+
+### Feasibility
+
+1. **Simulated Road Closures**: Simulated road closures

@@ -1,0 +1,47 @@
+### Architecture for Rescheduling Deliveries Using a Local Simulator
+
+#### 1. Memory: What persists between tasks, how is it retrieved, and what is forgotten?
+
+**Design Choice:** A local memory system that persists between tasks. This system will store the current state of the road network, the current route, and the current time. It will also have a mechanism to retrieve the most recent state and update it as needed.
+
+**Reason:** Local memory allows for quick access to the most recent state, which is crucial for rescheduling deliveries efficiently. It also ensures that the system can quickly adapt to changes in the road network or unexpected closures.
+
+#### 2. World Model: What represents roads, time, uncertainty and the unexpected closure?
+
+**Design Choice:** A hybrid world model that combines a local road network model with a global time model. The local road network model will be updated in real-time based on the simulator's input, while the global time model will be updated based on the simulator's clock.
+
+**Reason:** This hybrid model allows the system to quickly adapt to changes in the road network while still providing a global view of time. This combination ensures that the system can handle the uncertainty and unexpected closures effectively.
+
+#### 3. Planning and Orchestration: Which components propose, check and revise the route? One agent or several?
+
+**Design Choice:** A single agent responsible for proposing, checking, and revising the route. This agent will use the local memory to retrieve the most recent state of the road network and the global time model to determine the current time.
+
+**Reason:** A single agent simplifies the architecture and ensures consistency in the decision-making process. It also allows for easier debugging and testing of the system.
+
+#### 4. Tools and Safety: What can a tool change? Give one condition that stops an action.
+
+**Design Choice:** A tool that can change the route but cannot change the time. The tool can only propose a new route based on the current state of the road network and the global time model.
+
+**Reason:** This condition ensures that the tool cannot change the time, which is crucial for rescheduling deliveries. It also prevents the system from making decisions based on outdated information.
+
+#### 5. Learning: What gets updated after failure, and how do you undo a bad update?
+
+**Design Choice:** A local memory system that updates the most recent state of the road network and the global time model after each task. This system will also have a mechanism to undo the most recent update if the task fails.
+
+**Reason:** This learning mechanism allows the system to adapt to failures and improve its performance over time. It also ensures that the system can quickly recover from failures and continue rescheduling deliveries.
+
+#### 6. Evaluation: Name a baseline, a metric and a concrete result that would falsify your proposal.
+
+**Design Choice:** A baseline of rescheduling deliveries with a local simulator. The metric will be the number of successful deliveries rescheduled within the given time frame. A concrete result that would falsify the proposal would be a significant increase in the number of failed deliveries rescheduled compared to the baseline.
+
+**Reason:** This evaluation will test the system's ability to handle unexpected closures and reschedule deliveries efficiently. A significant increase in the number of failed deliveries rescheduled would falsify the proposal, as it would indicate that the system is not effectively handling the uncertainty and unexpected closures.
+
+#### 7. Feasibility: The smallest prototype, the largest engineering risk, and one unusual idea worth testing.
+
+**Design Choice:** A prototype consisting of a single agent responsible for rescheduling deliveries using a local simulator. The largest engineering risk is the complexity of the local memory system, which will need to be able to quickly access and update the most recent state of the road network and the global time model.
+
+**Reason:** The complexity of the local memory system is a significant engineering risk. Testing an unusual idea worth testing, such as a hybrid world model that combines a local road network model with a global time model, could provide valuable insights into how the system can handle uncertainty and unexpected closures.
+
+### Conclusion
+
+This architecture for rescheduling deliveries using a local simulator is designed to handle the uncertainty and unexpected closures that arise in real-world scenarios. By using a single agent, a local memory system, and a hybrid world model, the system can quickly adapt to changes in the road network

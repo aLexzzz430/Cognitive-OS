@@ -1,0 +1,13 @@
+1. **Memory**: Utilize a simple, key-value store for memory, where the key is the delivery schedule and the value is the corresponding route. This memory persists between tasks, allowing the system to recall previous schedules. Retrieval is direct, based on the delivery ID. Uncertain or outdated information is periodically updated or discarded.
+
+2. **World model**: Represent the world as a grid, where each cell represents a small area. Roads are represented as lines connecting cells, and time is discrete. Uncertainty is modeled as probabilistic road closures, with a probability distribution for each road's closure. The unexpected closure is represented as a sudden change in road status, triggering a reevaluation of routes.
+
+3. **Planning and orchestration**: Implement a centralized, hierarchical planner. The high-level planner proposes new routes based on current road statuses. Lower-level components, such as local route optimizers, check and refine these proposals, considering factors like distance, traffic, and road conditions. This modular design allows for parallel processing and efficient route optimization.
+
+4. **Tools and safety**: Introduce a "safety net" tool that can override any route if it predicts a significant delay or risk (e.g., heavy traffic, adverse weather). This tool stops an action by flagging the route for manual review by a human operator, ensuring safety and preventing potential disasters.
+
+5. **Learning**: Implement a reinforcement learning algorithm where the system learns from the outcomes of its actions. If a proposed route leads to a delay or failure, the algorithm updates the road closure probability estimates for similar scenarios. To undo a bad update, the system can employ a "forgetting" mechanism, gradually reducing the influence of outdated or inaccurate information.
+
+6. **Evaluation**: Baseline: A simple rule-based system that always chooses the shortest route, ignoring road closures. Metric: Time taken to reschedule deliveries after a road closure. A concrete result that falsifies the proposal would be a scenario where the rule-based system outperforms the proposed system in terms of time taken, indicating that the additional complexity and learning mechanisms are not justified.
+
+7. **Feasibility**: The smallest prototype would consist of a local simulator with a small grid representation of the area. The largest engineering risk is maintaining the accuracy and realism of the world model, especially when dealing with complex real-world scenarios. An unusual idea worth testing is incorporating real-time traffic data into the simulator to enhance the learning and planning components, providing a more realistic test bed for general machine intelligence.
