@@ -1,0 +1,5 @@
+policy,total,correct,invalid,wrong_save,wrong_retry,excess_hold,true_save,logical_calls,second_correct_before_guard,sum_recorded_ms,generated_tokens
+single,600,126,249,154,2,24,50,600,0,401201.0,2829
+same_model,600,126,247,155,2,24,50,849,0,551214.0,4895
+next_model,600,141,186,197,2,25,60,849,15,488801.0,4455
+next_plus_guard,600,322,0,0,0,262,60,849,15,488801.0,4455

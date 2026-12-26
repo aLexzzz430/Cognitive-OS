@@ -1,0 +1,186 @@
+[
+  {
+    "case": "blank",
+    "route": "native",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "blank",
+    "route": "text",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "blank",
+    "route": "checked",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "spaces",
+    "route": "native",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "spaces",
+    "route": "text",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "spaces",
+    "route": "checked",
+    "adapter_ok": false,
+    "error": "empty_candidate",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "partial",
+    "route": "native",
+    "adapter_ok": false,
+    "error": "JSONDecodeError",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "partial",
+    "route": "text",
+    "adapter_ok": false,
+    "error": "JSONDecodeError",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "partial",
+    "route": "checked",
+    "adapter_ok": false,
+    "error": "JSONDecodeError",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "list",
+    "route": "native",
+    "adapter_ok": false,
+    "error": "expected_dict",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "list",
+    "route": "text",
+    "adapter_ok": false,
+    "error": "expected_dict",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "list",
+    "route": "checked",
+    "adapter_ok": false,
+    "error": "expected_dict",
+    "value": {
+      "n": 7
+    },
+    "fallback_calls": 1,
+    "primary_calls": 1
+  },
+  {
+    "case": "empty_object",
+    "route": "native",
+    "adapter_ok": true,
+    "error": "",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "empty_object",
+    "route": "text",
+    "adapter_ok": true,
+    "error": "",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "empty_object",
+    "route": "checked",
+    "adapter_ok": true,
+    "error": "",
+    "value": {},
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "zero",
+    "route": "native",
+    "adapter_ok": true,
+    "error": "",
+    "value": {
+      "n": 0
+    },
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "zero",
+    "route": "text",
+    "adapter_ok": true,
+    "error": "",
+    "value": {
+      "n": 0
+    },
+    "fallback_calls": 0,
+    "primary_calls": 1
+  },
+  {
+    "case": "zero",
+    "route": "checked",
+    "adapter_ok": true,
+    "error": "",
+    "value": {
+      "n": 0
+    },
+    "fallback_calls": 0,
+    "primary_calls": 1
+  }
+]
