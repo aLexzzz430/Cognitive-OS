@@ -1,0 +1,34 @@
+{
+ "utc": "2026-12-25T18:45:45.016506+00:00",
+ "wall_ms": 140203.0,
+ "seed": 811,
+ "prompt_sha256": "d3862047acc2032d3836d80eb4d25bfa454e702a57fff80cade413fbe87e7da1",
+ "response": "1. Memory and provenance: Store all relevant data and evidence in a secure, tamper-proof environment.\n2. Reasoning and planning loop: Implement a loop that allows the agent to re-evaluate and re-run tasks if necessary.\n3. Learning or self-improvement: Regularly update the agent's knowledge and algorithms to improve its performance.\n4. Tool execution and retry limits: Set limits on the number of attempts the agent can make before giving up.\n5. World representation: Use a clear, consistent representation of the world to aid in reasoning and planning.\n6. Governance and human authority: Establish clear guidelines and decision-making processes to ensure accountability.\n7. Evaluation and baseline: Regularly assess the agent's performance and compare it to a baseline to determine if it's meeting its goals.\n8. Persistence and restart: Implement a system that allows the agent to persist its state and resume from a previous checkpoint if restarted.\n9. Multi-agent coordination: Design the agent to work collaboratively with other agents to achieve its goals.\n10. Feasibility and first milestone: Set a clear, achievable goal for the agent's first milestone to demonstrate its potential.\n11. Original insight or counterexample: Provide a concrete example or insight that demonstrates the agent's capabilities and potential for AGI.\n\nTrace of state transitions:\n\nInitial state:\n- Memory: empty\n- Planning: idle\n- Learning: idle\n- Tool execution: idle\n- World representation: undefined\n- Governance: undefined\n- Evaluation: undefined\n- Persistence: undefined\n- Multi-agent coordination: undefined\n- Feasibility: undefined\n- First milestone: undefined\n\nEvent: Agent receives a task to solve a complex problem.\n- Memory: receives task data\n- Planning: starts planning\n- Learning: starts learning\n- Tool execution: starts executing\n- World representation: starts representing the world\n- Governance: starts governing\n- Evaluation: starts evaluating\n- Persistence: starts persisting\n- Multi-agent coordination: starts coordinating\n- Feasibility: starts assessing feasibility\n- First milestone: starts working towards the first milestone\n\nFailure: Agent reports done but returns no usable final answer.\n- Memory: contains task data\n- Planning: contains planning state\n- Learning: contains learning state\n- Tool execution: contains execution state\n- World representation: contains world representation state\n- Governance: contains governance state\n- Evaluation: contains evaluation state\n- Persistence: contains persistence state\n- Multi-agent coordination: contains coordination state\n- Feasibility: contains feasibility state\n- First milestone: contains milestone state\n\nReason: The agent's memory and provenance are intact, but it failed to achieve the first milestone due to missing evidence.",
+ "done": true,
+ "stop": "stop",
+ "tokens": 576,
+ "input_tokens": 205,
+ "load_ns": 53673499400,
+ "eval_ns": 60305985000,
+ "provider_model": "smollm2:1.7b",
+ "think": "default",
+ "model": "smollm2:1.7b",
+ "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+ "details": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "llama",
+  "families": [
+   "llama"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q8_0",
+  "context_length": 8192,
+  "embedding_length": 2048,
+  "runner": "ggml"
+ },
+ "ollama": "0.40.22",
+ "vram_snapshot_bytes": 76808192,
+ "prompt": "Design a testable, local-first cognitive agent for long-running software and research tasks. It must survive a restart after an AI provider reports done but returns no usable final answer. Distinguish missing evidence from a legitimate empty result. Avoid claims of achieved AGI.\nGive exactly eleven numbered lines in this order, each with a concrete engineering decision and its reason, at most 30 words per line:\n1 Memory and provenance\n2 Reasoning and planning loop\n3 Learning or self-improvement\n4 Tool execution and retry limits\n5 World representation\n6 Governance and human authority\n7 Evaluation and baseline\n8 Persistence and restart\n9 Multi-agent coordination\n10 Feasibility and first milestone\n11 Original insight or counterexample\nThen give one short trace of state transitions for the failure above. Be specific about data fields and actions.",
+ "output_sha256": "a344a9bc20391e3541b309205972d4c43e781600da5e3a13d48050fa5392ccc5"
+}

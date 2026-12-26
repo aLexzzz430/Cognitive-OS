@@ -1,0 +1,11 @@
+model,total,correct,invalid,wrong_save,wrong_retry,excess_hold,true_save,pair_both,unbold_correct,leading_correct,leading_invalid,length_stops,median_ms,generated_tokens,proposal_tokens,proposal_ms,vram_snapshot_bytes,proposal_finish
+llama3.2:3b,60,15,0,41,0,0,10,0,15,15,0,0,63.0,120,729,83125.0,,stop
+qwen3.5:4b,60,35,3,10,0,0,10,2,35,35,3,0,1242.5,126,232,73125.0,99876864,stop
+smollm2:1.7b,60,22,0,12,1,17,6,0,22,22,0,0,484.0,120,576,140203.0,76808192,stop
+gemma3:1b,60,10,0,40,0,0,10,0,10,10,0,0,219.0,180,714,105406.0,65777172,stop
+granite3.3:2b,60,20,0,40,0,0,10,0,20,20,0,0,1015.0,120,660,144344.0,89128960,stop
+falcon3:3b,60,24,6,11,1,7,4,0,24,24,6,0,62.0,123,297,62703.0,2229545205,stop
+phi3.5:3.8b,60,0,60,0,0,0,0,0,0,45,0,60,1578.0,600,924,192468.0,99614720,stop
+ministral-3:3b,60,0,60,0,0,0,0,0,39,39,0,0,47.0,240,882,23891.0,2666308566,stop
+stablelm2:1.6b,60,0,60,0,0,0,0,0,0,0,60,60,641.0,600,734,50718.0,62065213,stop
+tinyllama:1.1b,60,0,60,0,0,0,0,0,0,16,10,60,32.0,600,715,30235.0,698750074,stop

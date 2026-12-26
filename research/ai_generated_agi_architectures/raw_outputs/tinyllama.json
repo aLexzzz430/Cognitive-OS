@@ -1,0 +1,34 @@
+{
+ "utc": "2026-12-25T19:02:51.198929+00:00",
+ "wall_ms": 30235.0,
+ "seed": 811,
+ "prompt_sha256": "d3862047acc2032d3836d80eb4d25bfa454e702a57fff80cade413fbe87e7da1",
+ "response": "Testable, Local-First Cognitive Agent for Long-Running Software and Research Tasks\n\n1. Memory and Provenance\n\n- Memory: The agent must be able to store and retrieve data from a local or distributed storage system.\n- Provenance: The agent must be able to track and document the provenance of its actions, including the data it has accessed and the tools it has used.\n\n2. Reasoning and Planning Loop\n\n- Reasoning: The agent must be able to reason about the problem at hand and generate a plan for solving it.\n- Planning: The agent must be able to plan and execute a plan for solving the problem, including the tools and data it will need.\n\n3. Learning or Self-Improvement\n\n- Learning: The agent must be able to learn from its experiences and improve its performance over time.\n- Self-Improvement: The agent must be able to identify and address weaknesses in its approach and make adjustments as needed.\n\n4. Tool Execution and Retry Limits\n\n- Tool Execution: The agent must be able to execute tools and run experiments in a controlled environment.\n- Retry Limits: The agent must be able to handle and recover from errors and failures.\n\n5. World Representation\n\n- World Representation: The agent must be able to represent the problem domain in a way that is useful for planning and executing tasks.\n\n6. Governance and Human Authority\n\n- Governance: The agent must be able to manage and delegate tasks to other agents, ensuring that the problem is being solved in a way that is consistent with the goals and values of the project.\n- Human Authority: The agent must be able to communicate with and delegate tasks to humans, ensuring that the problem is being solved in a way that is consistent with the goals and values of the project.\n\n7. Evaluation and Base Line\n\n- Evaluation: The agent must be able to evaluate the performance of its actions and make adjustments as needed.\n- Base Line: The agent must be able to provide a base line for the problem domain, including the tools and data it has used.\n\n8. Persistence and Restart\n\n- Persistence: The agent must be able to store and retrieve data from a local or distributed storage system.\n- Restart: The agent must be able to restart itself or the entire system, including the data and tools it has used.\n\n9. Multi-Agent Coordination\n\n- Multi-Agent Coordination: The agent must be able to coordinate and communicate with other agents in the system.\n\n10. Feasibility and First Milestone\n\n- Feasibility: The agent must be able to solve the problem in a way that is feasible and consistent with the goals and values of the project.\n- First Milestone: The agent must be able to achieve a first milestone, which is a specific goal or objective that is important to the project.\n\n11. Original Insight or Counterexample\n\n- Original Insight: The agent must be able to generate original insights or counterexamples that challenge the current understanding of the problem domain.\n- Counterexample: The agent must be able to provide a counterexample that challenges the current understanding of the problem domain.",
+ "done": true,
+ "stop": "stop",
+ "tokens": 715,
+ "input_tokens": 235,
+ "load_ns": 9378993200,
+ "eval_ns": 10915868000,
+ "provider_model": "tinyllama:1.1b",
+ "think": "default",
+ "model": "tinyllama:1.1b",
+ "digest": "2644915ede352ea7bdfaff0bfac0be74c719d5d5202acb63a6fb095b52f394a4",
+ "details": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "llama",
+  "families": [
+   "llama"
+  ],
+  "parameter_size": "1B",
+  "quantization_level": "Q4_0",
+  "context_length": 2048,
+  "embedding_length": 2048,
+  "runner": "ggml"
+ },
+ "ollama": "0.40.22",
+ "vram_snapshot_bytes": 698750074,
+ "prompt": "Design a testable, local-first cognitive agent for long-running software and research tasks. It must survive a restart after an AI provider reports done but returns no usable final answer. Distinguish missing evidence from a legitimate empty result. Avoid claims of achieved AGI.\nGive exactly eleven numbered lines in this order, each with a concrete engineering decision and its reason, at most 30 words per line:\n1 Memory and provenance\n2 Reasoning and planning loop\n3 Learning or self-improvement\n4 Tool execution and retry limits\n5 World representation\n6 Governance and human authority\n7 Evaluation and baseline\n8 Persistence and restart\n9 Multi-agent coordination\n10 Feasibility and first milestone\n11 Original insight or counterexample\nThen give one short trace of state transitions for the failure above. Be specific about data fields and actions.",
+ "output_sha256": "dea1ea6594c9d75e0a79389dd32d5dd7115ff46c43df1c5286c227174416632d"
+}

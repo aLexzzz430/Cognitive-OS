@@ -1,0 +1,34 @@
+{
+ "utc": "2026-12-25T18:42:29.455394+00:00",
+ "wall_ms": 73125.0,
+ "seed": 811,
+ "prompt_sha256": "d3862047acc2032d3836d80eb4d25bfa454e702a57fff80cade413fbe87e7da1",
+ "response": "1 Store full context with source URLs to track provenance and verify claims later.\n2 Use iterative refinement loops that re-plan when confidence drops below a set threshold.\n3 Update internal weights only on verified external data to prevent hallucinated self-improvement.\n4 Enforce hard retry limits per tool call to avoid infinite loops on failures.\n5 Maintain a structured world model separating known facts from unverified hypotheses.\n6 Require human approval for any action that alters system state or deletes data.\n7 Compare outputs against historical baselines to detect drift before accepting new results.\n8 Save complete session snapshots including memory, logs, and state to enable instant recovery.\n9 Delegate conflicting tasks to specialized sub-agents to isolate errors and parallelize work.\n10 Define a minimal viable milestone like \"read three papers\" to prove system utility.\n11 Generate counterexamples for every general rule to test robustness against edge cases.\n\nState Trace: [SessionSaved] -> [ProviderReportDone] -> [CheckEvidence] -> [MissingFieldsDetected] -> [TriggerRetry] -> [HumanAlertSent] -> [SystemPaused].",
+ "done": true,
+ "stop": "stop",
+ "tokens": 232,
+ "input_tokens": 185,
+ "load_ns": 13846735100,
+ "eval_ns": 40200873000,
+ "provider_model": "qwen3.5:4b",
+ "think": false,
+ "model": "qwen3.5:4b",
+ "digest": "e0b8c85c75aad2573ff49bec177ebb1013772fba665a53d64c04266439a2222d",
+ "details": {
+  "parent_model": "model.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.2B",
+  "quantization_level": "Q4_K_M",
+  "context_length": 262144,
+  "embedding_length": 2560,
+  "runner": "llamacpp"
+ },
+ "ollama": "0.40.22",
+ "vram_snapshot_bytes": 99876864,
+ "prompt": "Design a testable, local-first cognitive agent for long-running software and research tasks. It must survive a restart after an AI provider reports done but returns no usable final answer. Distinguish missing evidence from a legitimate empty result. Avoid claims of achieved AGI.\nGive exactly eleven numbered lines in this order, each with a concrete engineering decision and its reason, at most 30 words per line:\n1 Memory and provenance\n2 Reasoning and planning loop\n3 Learning or self-improvement\n4 Tool execution and retry limits\n5 World representation\n6 Governance and human authority\n7 Evaluation and baseline\n8 Persistence and restart\n9 Multi-agent coordination\n10 Feasibility and first milestone\n11 Original insight or counterexample\nThen give one short trace of state transitions for the failure above. Be specific about data fields and actions.",
+ "output_sha256": "abfbb72065a68d5bb23609d08cae0dccc7f49007c9a90227cef064aaadbcf46b"
+}
