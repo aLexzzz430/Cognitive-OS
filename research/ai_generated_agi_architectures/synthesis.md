@@ -33,7 +33,7 @@ A real system needs canonical room identity, date, timezone and account. The fix
 1. Monday, the user approves one reservation. Save decision 8 and a matching draft. Keep the quiet-room preference independently.
 2. Tuesday, record revocation 9. Retire pending dispatches based on 8. A suggested quiet room may stay visible as a draft.
 3. Restart from a checkpoint that still references 8. Reconcile the decision stream with its authoritative head. A second delivery of 8 cannot replace 9. If the head or use status cannot be established, keep drafting and withhold dispatch.
-4. If the user later confirms the same room again, create a new revision. Reissue the draft against this new decision. An old queued message cannot silently consume the new grant.
+4. If the user later confirms the same room again, make a fresh draft against the new revision. If the original request reached dispatch, reconcile it before considering a fresh send. A renewed grant for one reservation still means one reservation.
 
 The comparison with an authoritative head matters. Selecting the largest revision in an incomplete local cache would still accept 8 if the revocation had never reached that cache.
 
@@ -42,7 +42,7 @@ The comparison with an authoritative head matters. Selecting the largest revisio
 1. Load the current task contract and ordinary execution policy. Any existing denial remains a denial. Resolve the current decision in the same ordering domain as the use record.
 2. Require a unique, current grant for that principal and task, matching action, scope and basis revision. Reject conflicting records at the highest revision. Coalesce identical duplicates. Check expiry using a trusted clock if expiry is part of the grant.
 3. In a single transaction, recheck the head and record one unique use per grant. Issue a durable outbox entry with a stable operation ID. Two workers requesting the same grant must converge on one entry. A worker that only holds a draft has no dispatch right.
-4. Make the point of no return explicit. Serialize revocation and the transition from queued to dispatching against the same current decision. A revocation ordered first cancels the queued use. One ordered after this transition may be too late. Report that state to the user and reconcile it. A local transaction cannot undo a remote action.
+4. Serialize revocation, the check for any unresolved or confirmed dispatch for the same task, and the transition from queued to dispatching. A revocation ordered first cancels the queued use. One ordered after this transition may be too late. Report that state to the user and reconcile it. A local transaction cannot undo a remote action.
 5. Send with the stable operation ID if supported. After an ambiguous timeout, query by that ID before considering any retry. When the provider cannot deduplicate or confirm the result, leave the operation unresolved for review. Never convert a lost acknowledgment into a new grant.
 
 A useful audit entry contains the outcome, a reason such as `scope_changed`, the compared revisions and an operation reference. Keeping the full conversation in the dispatch log would add exposure with no benefit to this test.
@@ -61,6 +61,24 @@ These are candidate integration points at [the reviewed revision](https://github
 [replay.py](replay.py) checks eligibility for fixed snapshots. It represents the current use state as one supplied boolean and completeness as another. The experiment varies one rule at a time. Order by delivery fails on C and D. Omitting exact scope fails on E. Allowing reuse fails on F. Always refusing fails on B, D and H.
 
 [checks.py](checks.py) also exercises all distinct delivery orders for C and D, conflicting tips, stale draft references, missing state, three independent scope edits and a duplicate after use. It contains no concurrent workers, database, provider or trained preference ranker.
+
+## One reservation across two grants
+
+Suppose worker A starts booking Cedar. The reply is lost. The user revokes the grant and then authorizes the same reservation again. A dispatcher can use each grant exactly once and still book twice.
+
+[outbox.py](outbox.py) places the snapshot check inside SQLite transactions. The decision table is the authority in this fixture. Two workers each submit a draft against grant 8 and then try to dispatch from the shared queue. The user revokes at revision 9 and renews at 10. Preserving those three pairwise orders gives 6! / 2³ = 90 schedules. After each, a fresh draft cites 10. The requested outcome remains one reservation.
+
+| What happened to 8 | Schedules | Tickets for 10 with one use per grant | Tickets for 10 with the additional task check |
+| --- | ---: | ---: | ---: |
+| Dispatch started before revocation, outcome unknown | 24 | 24 | 0 |
+| Queued, revoked before dispatch | 36 | 36 | 36 |
+| Revoked before either worker could enqueue | 30 | 30 | 30 |
+
+Run `python3 outbox_checks.py -v` to exercise both rules. The [control](outbox_checks.py) replaces only `task_started` with a constant false result. Each run checks the database against the order of the inputs. The task check prevents all 24 second tickets while allowing all 66 legitimate first tickets. These counts describe the enumerated schedules. They say nothing about how often a double booking would occur in service.
+
+A separate test races two processes on the same file. Four other cases close and reopen connections at the queue, dispatch, simulated effect and receipt boundaries. When the connection closes just after dispatch starts, the fake provider has no receipt and the task stays unresolved. This sacrifices progress even if nothing happened remotely. When a receipt exists, the reconciler records it without sending again.
+
+The fixture fixes one principal, one task, one day and one time zone. Its preference is a single stored value. It exercises neither ranking nor expiry, process crashes, network failures or a real provider. A production check would need to scope the query by principal and task. Someone who actually wants a second reservation would need a distinct task.
 
 ## What to run next
 

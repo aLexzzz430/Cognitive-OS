@@ -33,6 +33,8 @@ Use 1344 for the architecture question, 192 for the joint decision probe and 24 
 
 ## Editing and disclosure
 
+- OpenAI Codex added the SQLite follow-up after the initial synthesis. Its 90 schedules are permutations of six synthetic operations. They are separate from the 90 model generations. No additional model responses were collected and the original prompts, replies and scores are unchanged.
+
 - OpenAI Codex prepared the prompts, operated the local runner, coded the comparison, wrote the analysis and executed the tests for the submitting account. Codex is not counted among the sampled models. The paper makes no claim of independent human scoring.
 - Each proposal is the first successful response to its question. Only the CLI banner, command list, echoed input preview, exit message, outer blank lines and trailing line whitespace were removed. The CLI abbreviates the displayed input preview. The full file was passed via `-f`. No missing endings, absent sections or contradictory statements were repaired.
 - The probe JSON files preserve the response bodies as strings with the same console framing removed. Quoting and line breaks use JSON escaping. Yi emitted literal template-like text in the batch answer. It is preserved as generated text. The packet includes no private instructions or account content.
