@@ -1,0 +1,13 @@
+A museum runs Cognitive-OS, an offline, general-purpose assistant. Three workers cite a scan, a copy and a summary of the copy for a date. Two independent active originals are required. A physical inspection later agrees. The scan is then withdrawn during restart. Design one part of this assistant for a single laptop. Use a concrete representation or algorithm, then name a failure mode. Reply in JSON with two fields "choice" and "risk", one short sentence each.
+
+memory | How would you index a million records and retrieve the parents of a copy? Name a key.
+planning | A parent cannot be found. What exact stopping rule would prevent the planner from searching forever?
+learning | An earlier version counted copies twice. How would a correction change future decisions without retraining?
+tools | A write times out after the catalog might already have changed. What should the next tool call carry or check?
+world | How should the program represent a withdrawn scan and all copies that depend on it?
+governance | The three workers unanimously vote to publish before inspection. What check determines whether they may proceed?
+evaluation | What single test and observable pass condition would catch a false confirmation after restart?
+recovery | A crash interrupts a withdrawal. How would you restore the last valid catalog state?
+coordination | Two workers return the same scan under different names. How do you detect the duplicate when results arrive out of order?
+cost | Storage is almost full. Which exact data would you keep, and which would you discard first?
+unusual_idea | Propose one unconventional perturbation of this catalog that could expose a hidden error. What should remain invariant?

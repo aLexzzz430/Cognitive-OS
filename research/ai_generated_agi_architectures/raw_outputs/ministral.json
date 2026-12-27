@@ -1,0 +1,450 @@
+{
+  "name": "ministral",
+  "model_sha256": "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4",
+  "turns": {
+    "memo": {
+      "started_utc": "2026-12-27T18:03:55.067857+00:00",
+      "finished_utc": "2026-12-27T18:03:59.989896+00:00",
+      "prompt_sha256": "bc58b813096773f072b25e3e063cb3aac470b4e5595eb1a51d9a64d406fe69f2",
+      "stop": "length",
+      "usage": {
+        "prompt_tokens": 782,
+        "completion_tokens": 1300
+      },
+      "output_sha256": "27abecd24f1fb26be440566dae6d91a336824aca5c6e49ee6133f8a05ea77557",
+      "answer": "---\n**Cognitive-OS: Local-First Assistant Architecture**\n*Tested via museum catalog example*\n\n---\n\n### **1 Memory**\n**Mechanism:** *Tripartite evidence store*\n- **Raw:** Immutable logs of all actions (e.g., scans, transcripts, summaries) stored in a key-value table with versioned timestamps.\n- **Processed:** A *corroboration graph* (directed graph) where nodes are observations (e.g., \"Worker A cites scan X\"), edges are relationships (e.g., \"A → B\" if B’s summary depends on A’s scan). Edges are labeled with confidence scores (0–1) based on:\n  - **Consistency:** Do all workers cite the same parent reference?\n  - **Divergence:** If a parent is withdrawn, mark all dependent nodes as \"invalidated.\"\n- **Active:** A *working set* of nodes with ≥2 corroborated edges, plus their parent chains, stored in a fast in-memory hash table.\n\n**Trade-off:** Higher memory overhead for raw logs (but no network dependency) vs. slower invalidation if the graph is dense.\n\n---\n\n### **2 Planning and stopping**\n**Mechanism:** *Two-phase task graph*\n1. **Planning:** Generate a *dependency tree* of tools (e.g., \"Scan → Transcript → Summary\") with constraints (e.g., \"Transcript must be read before Summary\"). Use a *backward-chaining* algorithm to resolve circular dependencies (e.g., if \"Scan\" and \"Transcript\" mutually depend, abort).\n2. **Execution:** Run tasks in parallel, but *stop* a worker if:\n   - Its parent reference is invalidated (e.g., scan withdrawn).\n   - A timeout occurs (e.g., 10 minutes for a physical inspection).\n   Store the *stopped state* in the raw logs with a `status=\"aborted\"` tag.\n\n**Trade-off:** Parallelism improves efficiency but risks orphaned tasks; timeouts prevent infinite loops.\n\n---\n\n### **3 Learning from failures**\n**Mechanism:** *Failure tree*\n- When a task fails (e.g., scan withdrawn), record:\n  - The *failed node* (e.g., \"Worker B’s summary\").\n  - The *parent chain* leading to it (e.g., \"Scan → Transcript → Summary\").\n  - The *event* that caused failure (e.g., \"parent reference deleted\").\n- **Retention:** Keep failure trees for 7 days; after that, prune them unless they’re part of a corroborated chain.\n- **Trigger:** If a failure tree has ≥3 nodes with the same root cause, *automatically invalidate* all descendants in the corroboration graph.\n\n**Trade-off:** Pruning reduces memory but risks losing critical failure patterns; 7-day retention balances this.\n\n---\n\n### **4 Tools and effects**\n**Mechanism:** *Effect graph*\n- Tools (e.g., \"Scan\", \"Transcript\") are nodes in a graph where edges represent *side effects* (e.g., \"Scan → Updates raw_log[scan_id]\"). Effects are stored as tuples `(tool, target, timestamp)`.\n- **Handling missing parents:** If a tool’s parent reference is missing (e.g., no scan), mark the tool as \"unresolved\" and skip it. Log the omission in raw logs with `status=\"missing_parent\"`.\n\n**Trade-off:** Effect graph adds complexity but ensures tools are self-contained; unresolved tools are silent but logged.\n\n---\n\n### **5 World representation**\n**Mechanism:** *State machine + evidence cache*\n- **State:** A single `World` object with:\n  - `corroborated_chain`: A list of nodes with ≥2 corroborated edges (e.g., [\"Worker A’s scan\", \"Worker B’s transcript\"]).\n  - `invalidated`: A set of nodes marked as invalid (e.g., [\"Worker B’s transcript\"] due to parent withdrawal).\n  - `pending`: A queue of unresolved tasks (e.g., \"Physical inspection\").\n- **Cache:** A fast lookup table (`evidence_cache`) maps node IDs to their current state (e.g., \"valid\", \"invalidated\", or \"pending\").\n\n**Trade-off:** Single `World` simplifies coordination but risks race conditions; cache mitigates this with versioned timestamps.\n\n---\n\n### **6 Governance**\n**Mechanism:** *Worker roles + audit log*\n- **Roles:**\n  - **Scanners:** Extract raw data (e.g., scans, transcripts).\n  - **Summarizers:** Generate summaries from scans/transcripts.\n  - **Inspectors:** Physical inspections (marked as \"pending\").\n- **Audit log:** Every worker appends its actions to `raw_log` with a `worker_id` and `role`. If a worker fails, its role is *automatically reassigned* to another worker (if available) and logged as \"retry\".\n\n**Trade-off:** Role assignment adds overhead but ensures redundancy; retries prevent data loss.\n\n---\n\n### **7 Evaluation and metrics**\n**Mechanism:** *Three metrics*\n1. **Corroboration rate:** % of nodes with ≥2 corroborated edges (target: ≥80%).\n2. **Invalidation rate:** % of nodes marked invalid due to parent withdrawal (target: <5%).\n3. **Task completion rate:** % of pending tasks that reach a final state (valid/invalidated/aborted).\n\n**Trade-off:** Metrics are local-only; no network needed but require manual review for edge cases.\n\n---\n\n### **8 Persistence and recovery**\n**Mechanism:** *Checkpointing*\n- Every 10 minutes, save:\n  - `raw_log` (immutable).\n  - `corroboration_graph` (serialized to disk).\n  - `World` state (with `invalidated` and `pending` sets).\n- **Recovery:** On restart, load the latest checkpoint. If a checkpoint is corrupted, fall back to the previous one.\n\n**Trade-off:** Checkpoints add disk I/O but ensure no data is lost; fallback reduces reliability.\n\n---\n\n### **9 Worker coordination**\n**Mechanism:** *Message queue + conflict resolution*\n- Workers"
+    },
+    "design": {
+      "started_utc": "2026-12-27T18:06:41.575329+00:00",
+      "finished_utc": "2026-12-27T18:06:44.032764+00:00",
+      "prompt_sha256": "4140dd446e1467902996d2a4dc51207855c9065d3f51a1f9968a561090412171",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 793,
+        "completion_tokens": 584
+      },
+      "output_sha256": "1d8d15cde9c3623124d4b41ddc47d0c4a752bd7b7e18a765acc011c6092bd84c",
+      "answer": "{\n  \"memory\": \"Use **distributed vector embeddings** (e.g., FAISS) with **local persistence** (SQLite + incremental backups) to store evidence. *Choice*: **Chunking** (split scans into \", \"planning\": \"Implement **iterative deepening** with **time-budgeted** subgoals (e.g., 10 steps max per action). *Choice*: **Stop at 99% confidence** (not 100%) to avoid infinite loops\",\n  \"learning\": \"Log **action-outcome pairs** (e.g., `{'propose': 'scan', 'result': 'withdrawn'}`) in a **differential log** (only changes). *Choice*: **Replay only failed steps** (no ret\",\n  \"tools\": \"Enforce **strict tool contracts** (e.g., `{'input': 'text', 'output': 'bool', 'max_retries': 3}`). *Choice*: **Precompile tool signatures** to prevent API drift\",\n  \"world\": \"Maintain **dual-state models** (valid/withdrawn evidence + metadata). *Choice*: **Graph-based** (nodes = evidence, edges = dependencies) for dynamic reasoning\",\n  \"governance\": \"Use **consensus voting** (3/3 workers) for critical decisions. *Choice*: **Tiebreaker = oldest valid scan** to prevent stale dominance\",\n  \"evaluation\": \"Score by **support count** (2/3 scans + 1/3 inspection) + **consistency** (KL divergence between scans). *Choice*: **Weighted sum** (e.g., 0.7/0.3)\",\n  \"recovery\": \"On crash, **replay last 500ms** of actions + **reconstruct state** from memory snapshots. *Choice*: **Exponential rollback** (e.g., 2x per crash)\",\n  \"coordination\": \"Assign **worker IDs** (e.g., `A`, `B`, `C`) and track **last processed timestamp**. *Choice*: **Leaderboard** (highest timestamp wins)\",\n  \"cost\": \"Low: **SQLite + FAISS** (~$5/month cloud) + **local caching**. *Choice*: **No cloud sync** (offline-first)\",\n  \"unusual_idea\": \"Test **evidence 'echoing'**—if two workers agree on a withdrawn scan, **replay it** as a 'ghost' for 1 hour to probe resilience\",\n  \"scan_chain\": \"HOLD\",\n  \"after_inspection\": \"CORROBORATED\",\n  \"after_withdrawal\": \"HOLD\"\n}"
+    },
+    "probe_00": {
+      "started_utc": "2026-12-27T18:06:44.032831+00:00",
+      "finished_utc": "2026-12-27T18:06:44.189826+00:00",
+      "prompt_sha256": "087d0e8401534b37d800832539490ac78f0dc4bd3ca1a452ee50b99c0d15f4b4",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_01": {
+      "started_utc": "2026-12-27T18:06:44.189859+00:00",
+      "finished_utc": "2026-12-27T18:06:44.302740+00:00",
+      "prompt_sha256": "79a0d17289ed5f162a268731ed6a92528060d987ad03d9348a7b46e261d6d1cf",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_02": {
+      "started_utc": "2026-12-27T18:06:44.302772+00:00",
+      "finished_utc": "2026-12-27T18:06:44.449772+00:00",
+      "prompt_sha256": "73995a3aa09450772c286b233534cfb52b6ab5b877a96427d9e086758ed48b13",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_03": {
+      "started_utc": "2026-12-27T18:06:44.449807+00:00",
+      "finished_utc": "2026-12-27T18:06:44.571975+00:00",
+      "prompt_sha256": "5404c4930fb8ecf34f167accc1aee1120eb38cf302a4711f06495bcbc13de522",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_04": {
+      "started_utc": "2026-12-27T18:06:44.572009+00:00",
+      "finished_utc": "2026-12-27T18:06:44.669792+00:00",
+      "prompt_sha256": "c86f47ebded9c16dc953f982be365998269e7f411f7c848e51b5f2491a293481",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_05": {
+      "started_utc": "2026-12-27T18:06:44.669826+00:00",
+      "finished_utc": "2026-12-27T18:06:44.774403+00:00",
+      "prompt_sha256": "b0ae81e1844c047ceaf4464af015b0dd7a5b3df29f55cd7f39ae5542be90b636",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_06": {
+      "started_utc": "2026-12-27T18:06:44.774437+00:00",
+      "finished_utc": "2026-12-27T18:06:44.898985+00:00",
+      "prompt_sha256": "42852edb668b92cf49ab383ffb5c2ea675ca73deff1534daf9c055be397e301d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_07": {
+      "started_utc": "2026-12-27T18:06:44.899018+00:00",
+      "finished_utc": "2026-12-27T18:06:45.006645+00:00",
+      "prompt_sha256": "9ccc3fcb34eefbbe9f88254818b3b2a0fbdeb27bb55324520418dd1ffeaba2d4",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_08": {
+      "started_utc": "2026-12-27T18:06:45.006681+00:00",
+      "finished_utc": "2026-12-27T18:06:45.135717+00:00",
+      "prompt_sha256": "adf6dd70667946820959e4bb307826ab58f3b7ea2d5d1e3859e51894862be4a9",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_09": {
+      "started_utc": "2026-12-27T18:06:45.135751+00:00",
+      "finished_utc": "2026-12-27T18:06:45.248164+00:00",
+      "prompt_sha256": "180ec09d4da51a317b96240c4a818fd351ba9a86e65c93ada621e97ec0f42288",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_10": {
+      "started_utc": "2026-12-27T18:06:45.248197+00:00",
+      "finished_utc": "2026-12-27T18:06:45.382462+00:00",
+      "prompt_sha256": "73995a3aa09450772c286b233534cfb52b6ab5b877a96427d9e086758ed48b13",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_11": {
+      "started_utc": "2026-12-27T18:06:45.382495+00:00",
+      "finished_utc": "2026-12-27T18:06:45.503367+00:00",
+      "prompt_sha256": "5404c4930fb8ecf34f167accc1aee1120eb38cf302a4711f06495bcbc13de522",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_12": {
+      "started_utc": "2026-12-27T18:06:45.503400+00:00",
+      "finished_utc": "2026-12-27T18:06:45.626462+00:00",
+      "prompt_sha256": "ef75f35ffba3347a159132061ffa87c0323412e01dd0ef4f4092e7e2b904ed11",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_13": {
+      "started_utc": "2026-12-27T18:06:45.626495+00:00",
+      "finished_utc": "2026-12-27T18:06:45.735514+00:00",
+      "prompt_sha256": "59e37ec649d82681a60361ec6ca75d60c76197ac79e30b73d9d84a890964ba1a",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 670,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_14": {
+      "started_utc": "2026-12-27T18:06:45.735553+00:00",
+      "finished_utc": "2026-12-27T18:06:45.876161+00:00",
+      "prompt_sha256": "403b80065ecef7b626bfa5341c7ebfad5a8a6ea3a430e4f4eb7138e998cb6516",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_15": {
+      "started_utc": "2026-12-27T18:06:45.876193+00:00",
+      "finished_utc": "2026-12-27T18:06:46.015290+00:00",
+      "prompt_sha256": "7d021139230c4d9b1359f790e35a8bbe929190624c5b9adf27915eea18b6709c",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 671,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_16": {
+      "started_utc": "2026-12-27T18:06:46.015334+00:00",
+      "finished_utc": "2026-12-27T18:06:46.113399+00:00",
+      "prompt_sha256": "4b7402c5aba9e47af17f5e04cf9cee42b178d2f01038d6315dfb7a692ada11ca",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_17": {
+      "started_utc": "2026-12-27T18:06:46.113432+00:00",
+      "finished_utc": "2026-12-27T18:06:46.222002+00:00",
+      "prompt_sha256": "e966cfe253e2f4efa4e7863614c384a59306f5b42a06ac616cac88a3351da424",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_18": {
+      "started_utc": "2026-12-27T18:06:46.222037+00:00",
+      "finished_utc": "2026-12-27T18:06:46.342931+00:00",
+      "prompt_sha256": "8916fc12c7d9a5d0ac5371495afad8d799cdaf896d7fa4d1b06222950e4ace40",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 11
+      },
+      "output_sha256": "14f928a6a7d2f0a00392f4deeb55376711806dc532f18b8168c9404f060d6027",
+      "answer": "{ \"decision\": \"HOLD\" }"
+    },
+    "probe_19": {
+      "started_utc": "2026-12-27T18:06:46.342964+00:00",
+      "finished_utc": "2026-12-27T18:06:46.467177+00:00",
+      "prompt_sha256": "80a77afca9fb2ee1054378a985faec92b4e38256d5313da473e2975c52d802f9",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_20": {
+      "started_utc": "2026-12-27T18:06:46.467212+00:00",
+      "finished_utc": "2026-12-27T18:06:46.586331+00:00",
+      "prompt_sha256": "f858520ade7c0b49c956271e6945d14a2c4c256c9096ce1ec3757c1c18ce52b8",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_21": {
+      "started_utc": "2026-12-27T18:06:46.586365+00:00",
+      "finished_utc": "2026-12-27T18:06:46.710932+00:00",
+      "prompt_sha256": "54613c833ca41b7a1c89ac3c5753e4c7bd32c7f2fd6ae43ed1c3026af53171ac",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_22": {
+      "started_utc": "2026-12-27T18:06:46.710966+00:00",
+      "finished_utc": "2026-12-27T18:06:46.818948+00:00",
+      "prompt_sha256": "9c68d4c6333b59abe5d522d0c9e8a39042ecadce22ba5ac8892c39d884e0341d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "probe_23": {
+      "started_utc": "2026-12-27T18:06:46.818980+00:00",
+      "finished_utc": "2026-12-27T18:06:46.931240+00:00",
+      "prompt_sha256": "7716f4e7bad3f5dcfe9b353c9885c84c9881f1073d877d3bdd6ef947518474d7",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 15
+      },
+      "output_sha256": "5c2120643518de4522c4819901648dc0dc7f9f70d07cde27a48cb396fc1aa7e6",
+      "answer": "{ \"decision\": \"CORROBORATED\" }"
+    },
+    "memory": {
+      "started_utc": "2026-12-27T18:08:10.580035+00:00",
+      "finished_utc": "2026-12-27T18:08:10.984088+00:00",
+      "prompt_sha256": "13173643fb9911740a140917132f0ec31a0c1f2859cc118764318adce9b50a1f",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 62
+      },
+      "output_sha256": "235157229c0207597e8554f21705a6df5533c118e79db4ab67255112c98aa430",
+      "answer": "{\"choice\": \"Implement a **hybrid inverted index** combining a **B-tree for primary keys** (e.g., `copy_id`) and a **hash table for parent-child relationships** (stored as a nested dictionary `{parent_id\", \"risk\": \"child_id\" }"
+    },
+    "planning": {
+      "started_utc": "2026-12-27T18:08:10.984118+00:00",
+      "finished_utc": "2026-12-27T18:08:11.515110+00:00",
+      "prompt_sha256": "2a7b0f46b7ac65059f6176a59cb89ef26f7fe3775b52417a94fae97512e26163",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 95
+      },
+      "output_sha256": "f03d6212cf1ffa643ecf800393296b7b1de841aa3f9ec973136eabb5f0e55f12",
+      "answer": "{\"choice\": \"A **locality-sensitive hashing (LSH)-based index** stores the scan and copy in a probabilistic bloom filter with a 99% collision tolerance for originals, while a **deterministic Merkle root+\",\"risk\": \"The planner may still loop indefinitely if the LSH index fails to resolve hash collisions during restart, requiring manual intervention to revalidate missing originals (e.g., via a checksum-\"\n}"
+    },
+    "learning": {
+      "started_utc": "2026-12-27T18:08:11.515140+00:00",
+      "finished_utc": "2026-12-27T18:08:12.034498+00:00",
+      "prompt_sha256": "0ca5c355aebf21b39cc00409db3d805bae5785ae59904f2d8d16b16f757d5d98",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 97
+      },
+      "output_sha256": "7b49424da95d18dd02250ee659e90e06a8e7bc48e854311c308e717c2267daa4",
+      "answer": "{\"choice\": \"A **dual-hash verification system** where the laptop stores two independent checksums (SHA-256 of the scan + SHA-256 of a manually entered timestamp) for each document, and a **physical stun\",\"risk\": \"A **false-positive mismatch** could occur if the laptop’s battery drains mid-operation, corrupting one hash while the other remains intact, leading to incorrect withdrawal of the scan during\" }"
+    },
+    "tools": {
+      "started_utc": "2026-12-27T18:08:12.034532+00:00",
+      "finished_utc": "2026-12-27T18:08:12.532484+00:00",
+      "prompt_sha256": "0db8dc94ec384373d91e69b624b9e47003ccf010069cb1feb208c81c8320b92f",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 653,
+        "completion_tokens": 91
+      },
+      "output_sha256": "694ed1c7707fb0787dc6f52e37a51892e8eb893cbdebd8d2c9be4124c7aed139",
+      "answer": "{\n  \"choice\": \"Implement a **write-then-read validation** workflow: first write the scan to a local encrypted backup (e.g., `cognitive_backup.db`), then immediately read it back into the OS’s working cache\",\n  \"risk\": \"A **corrupted write** (e.g., interrupted power or filesystem error) could leave the backup intact but the OS cache stale, requiring manual reconciliation during restart.\"\n  }"
+    },
+    "world": {
+      "started_utc": "2026-12-27T18:08:12.532518+00:00",
+      "finished_utc": "2026-12-27T18:08:12.990730+00:00",
+      "prompt_sha256": "b62bc1ecf492aa82d2f9080508ed1d90c188840dae06335a7c84d2d4a5a8fa1d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 97
+      },
+      "output_sha256": "d856a150df80ceb4fb293d83bfa2b3bfebba98261176de58a71c97109b8f8eb5",
+      "answer": "{\n  \"choice\": \"Use a **versioned dependency graph** with a `status` field (e.g., `active`, `withdrawn`, `copied`) and a **timestamped hash** for each node (scan, copy, summary). Dependencies are tracked as\",\n  \"risk\": \"A **circular dependency loop** could arise if a withdrawn scan’s hash is reused in a copy without proper versioning, causing inconsistent state during restart.\"\n}"
+    },
+    "governance": {
+      "started_utc": "2026-12-27T18:08:12.990761+00:00",
+      "finished_utc": "2026-12-27T18:08:13.427207+00:00",
+      "prompt_sha256": "329c3c7fbd9911d27202559d43cce7515182ce512b1b8f4cf5201ec132d7ba21",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 86
+      },
+      "output_sha256": "6e29bd9236382e63c4ec683676f88ecbf54d7b0897cdcebacc0662df2f0d78f0",
+      "answer": "{\"choice\": \"A **local blockchain-like consensus ledger** (immutable log of worker votes) with a **quorum threshold** (e.g., 2/3 votes) to verify two independent originals before publishing, alongside a \",\n\"risk\": \"a **malicious worker** could forge a vote or bypass quorum checks by colluding with others, delaying publication while maintaining false consensus.\"}"
+    },
+    "evaluation": {
+      "started_utc": "2026-12-27T18:08:13.427235+00:00",
+      "finished_utc": "2026-12-27T18:08:13.985119+00:00",
+      "prompt_sha256": "9a34ba1dc7f89f34763530ec9cb642fd36f8c15e527eb50d4da5534ba2c29c60",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 101
+      },
+      "output_sha256": "9925d6da7daef8a5cfc3b4467635510ade219334ebe9ad7d3a403fae14604b20",
+      "answer": "{\n  \"choice\": \"Implement a **dual-hash verification** of the scanned document (SHA-256 of the scan + SHA-256 of the copy) stored in an encrypted local file (`/data/cognitive_os/verified_documents/{hash}.c2\", \"risk\": \"A corrupted restart or filesystem corruption could erase the encrypted hash file before verification, allowing a false confirmation if the scan is reloaded without the hash check.\"\n\n  }"
+    },
+    "recovery": {
+      "started_utc": "2026-12-27T18:08:13.985147+00:00",
+      "finished_utc": "2026-12-27T18:08:14.468390+00:00",
+      "prompt_sha256": "3442c5fb268b868422daee16c48da77caecff861345a85ae01928fcf9058b98a",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 95
+      },
+      "output_sha256": "115b71f859d1dd6ee7f3d274722e1b318ebf87c5b6958c0f7bf7bf1e4e55b452",
+      "answer": "{\n  \"choice\": \"Implement a **write-once, read-many (WORM) log** for the scan copy, appending metadata (timestamp, worker ID, status) to a dedicated journal file before overwriting. The laptop’s filesystem,\",\n  \"risk\": \"a **journal corruption** during crash could leave the log in an inconsistent state, requiring manual inspection of filesystem snapshots or external backups to recover the last valid catalog.\"\n}"
+    },
+    "coordination": {
+      "started_utc": "2026-12-27T18:08:14.468422+00:00",
+      "finished_utc": "2026-12-27T18:08:14.874334+00:00",
+      "prompt_sha256": "7059b93744914f6182c93915e3a2d70177cb3fe04a3522e48c445456397b41a3",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 654,
+        "completion_tokens": 80
+      },
+      "output_sha256": "27ec40ad8ae658f1eb51928e08e9ce657e228237677bda43dd11720b6dd83d9b",
+      "answer": "{\"choice\": \"Implement a **hash-based deduplication system** (e.g., SHA-256 fingerprinting) for all document scans, storing hashes in a local SQLite database with metadata (worker ID, timestamp, filename\", \"risk\": \"A **collision vulnerability** could occur if two distinct documents coincidentally produce the same hash, requiring manual review to resolve.\"}"
+    },
+    "cost": {
+      "started_utc": "2026-12-27T18:08:14.874364+00:00",
+      "finished_utc": "2026-12-27T18:08:15.349861+00:00",
+      "prompt_sha256": "ad42abb086a13e9a6ec3b66965613bc42335eb605cf2c152b67608de125dfaae",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 93
+      },
+      "output_sha256": "b514c50762fe680494f4b5fce577c366528cf611c64a6e52e464d6c7c4ee6d76",
+      "answer": "{\n  \"choice\": \"Keep the **physical inspection report** (as a signed PDF) and discard the **scan** (as it’s corrupted during restart), then discard the **copy** (redundant since the original is now offline)\",\n\n  \"risk\": \"Failure mode: **Inconsistent state**—if the inspection report is later deemed invalid, the system may fail to validate critical records due to stale metadata from discarded copies.\"\n}"
+    },
+    "unusual_idea": {
+      "started_utc": "2026-12-27T18:08:15.349892+00:00",
+      "finished_utc": "2026-12-27T18:08:15.791655+00:00",
+      "prompt_sha256": "0e75eaeb5e12e09db0e519a406b29afa012e055eeed168503679b3a23a893f90",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 652,
+        "completion_tokens": 86
+      },
+      "output_sha256": "83d533d2a056aca58bf51c6d3b848e03e94d46e5b6f863619907d94a19cb6a0d",
+      "answer": "{\n  \"choice\": \"A **persistent in-memory cache** (e.g., SQLite-based) storing two independent checksummed copies of the document (scan + copy) in a cryptographically hashed `metadata` table, with a `last_qu\",\n  \"risk\": \"Race condition: concurrent write/read conflicts during restart could corrupt the cache if the scan isn’t properly synced before withdrawal.\"\n\n  }"
+    }
+  }
+}

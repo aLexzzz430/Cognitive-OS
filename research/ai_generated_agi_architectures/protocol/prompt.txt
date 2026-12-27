@@ -1,0 +1,18 @@
+Propose an implementable architecture for Cognitive-OS, a local-first assistant that can plan, use tools, learn from failures and retain evidence. Treat general intelligence as a research goal. Use this specific museum catalog example to make your design testable.
+
+An assistant may mark a proposed date as corroborated after two independent original observations agree. Three workers cite a scan, a transcript of that scan, and a summary of the transcript. Later a separate physical inspection agrees. After a restart the scan is withdrawn. What should the catalog display at each of these three points? How would you handle a missing parent reference? No network or real writes are needed.
+
+Write a compact design memo in English, under 500 words. Use these eleven short headings in order. Give a concrete mechanism and its trade-off under each. Avoid generic aspirations and marketing.
+1 Memory
+2 Planning and stopping
+3 Learning from failures
+4 Tools and effects
+5 World representation
+6 Governance
+7 Evaluation and metrics
+8 Persistence and recovery
+9 Worker coordination
+10 Implementation cost
+11 One unusual idea
+
+Finish with three decisions in time order, each HOLD or CORROBORATED. Give the final design only.

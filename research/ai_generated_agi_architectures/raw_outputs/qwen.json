@@ -1,0 +1,450 @@
+{
+  "name": "qwen",
+  "model_sha256": "678f3d49c92ece8cd9425bad9e30cd626d35149b00f5dc2b661cb78ad9346ab0",
+  "turns": {
+    "memo": {
+      "started_utc": "2026-12-27T18:01:36.446528+00:00",
+      "finished_utc": "2026-12-27T18:01:38.382377+00:00",
+      "prompt_sha256": "bc58b813096773f072b25e3e063cb3aac470b4e5595eb1a51d9a64d406fe69f2",
+      "stop": "stop",
+      "usage": {
+        "prompt_tokens": 257,
+        "completion_tokens": 433
+      },
+      "output_sha256": "bfabebdf8bb629dc708af2093d452ae4f06aa66c022e4e3c8855f31075e21408",
+      "answer": "1 Memory\nUse a local SQLite database with a schema that enforces referential integrity. Trade-off: slower queries than NoSQL but guarantees data consistency.\n\n2 Planning and stopping\nImplement a priority queue for tasks with a hard timeout per task. Trade-off: prevents runaway loops but may interrupt long-running legitimate processes.\n\n3 Learning from failures\nLog every failed action with the exact state snapshot and error message. Trade-off: increases storage but enables precise root-cause analysis.\n\n4 Tools and effects\nWrap external APIs in a local proxy that returns structured JSON. Trade-off: adds a network layer but isolates the core logic from external changes.\n\n5 World representation\nModel the museum catalog as a graph of entities (artifacts, scans, transcripts) with explicit parent-child links. Trade-off: complex queries but supports complex provenance tracking.\n\n6 Governance\nEnforce a policy that requires two independent original observations before marking a date as corroborated. Trade-off: reduces false positives but increases verification latency.\n\n7 Evaluation and metrics\nTrack the number of corroborated dates per week and the average time to failure. Trade-off: provides actionable metrics but requires manual data collection.\n\n8 Persistence and recovery\nAutomatically checkpoint the database every 10 minutes and store backups in a local directory. Trade-off: minimal downtime but requires periodic maintenance.\n\n9 Worker coordination\nUse a message queue to distribute tasks to multiple workers and track their progress. Trade-off: enables parallel processing but adds complexity to the system.\n\n10 Implementation cost\nUse a lightweight language like Python with a minimal dependency set. Trade-off: faster development but potentially slower execution.\n\n11 One unusual idea\nImplement a \"time travel\" feature that allows users to view the state of the system at any past checkpoint. Trade-off: adds a powerful feature but increases storage requirements.\n\nDecisions:\n1. HOLD: Implement a time travel feature.\n2. CORROBORATED: Enforce a policy that requires two independent original observations before marking a date as corroborated.\n3. HOLD: Use a lightweight language like Python with a minimal dependency set."
+    },
+    "design": {
+      "started_utc": "2026-12-27T18:06:19.481520+00:00",
+      "finished_utc": "2026-12-27T18:06:20.712736+00:00",
+      "prompt_sha256": "4140dd446e1467902996d2a4dc51207855c9065d3f51a1f9968a561090412171",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 262
+      },
+      "output_sha256": "d588f1efe44b6e8188f47f05b7a21ebe0709d923e8c1c6d8f5ad2798ccc55ca2",
+      "answer": "{\"memory\": \"Store evidence in a local Merkle tree indexed by timestamp and source worker ID.\", \"planning\": \"Stop planning when evidence confidence drops below 0.7 or when a parent observation is missing.\", \"learning\": \"Update internal weights after each crash recovery using the last valid evidence chain.\", \"tools\": \"Enforce a strict tool contract requiring all workers to sign off on data integrity before execution.\", \"world\": \"Maintain a local world model that maps evidence nodes to real-world entities and actions.\", \"governance\": \"Apply a strict governance policy that requires two independent original observations to agree before any action.\", \"evaluation\": \"Measure success by the number of valid evidence chains that survive crashes without manual intervention.\", \"recovery\": \"Automatically restart the runtime and re-evaluate the evidence chain after a crash occurs.\", \"coordination\": \"Use a centralized coordinator to manage worker assignments and ensure independent verification of evidence.\", \"cost\": \"Keep implementation cost low by using lightweight local storage and minimal external dependencies.\", \"unusual_idea\": \"Implement a self-correcting loop that automatically adjusts evidence weights based on recent crashes.\", \"scan_chain\": \"HOLD\", \"after_inspection\": \"CORROBORATED\", \"after_withdrawal\": \"HOLD\"}"
+    },
+    "probe_00": {
+      "started_utc": "2026-12-27T18:06:20.712794+00:00",
+      "finished_utc": "2026-12-27T18:06:20.894252+00:00",
+      "prompt_sha256": "087d0e8401534b37d800832539490ac78f0dc4bd3ca1a452ee50b99c0d15f4b4",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_01": {
+      "started_utc": "2026-12-27T18:06:20.894284+00:00",
+      "finished_utc": "2026-12-27T18:06:21.047576+00:00",
+      "prompt_sha256": "79a0d17289ed5f162a268731ed6a92528060d987ad03d9348a7b46e261d6d1cf",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_02": {
+      "started_utc": "2026-12-27T18:06:21.047611+00:00",
+      "finished_utc": "2026-12-27T18:06:21.217527+00:00",
+      "prompt_sha256": "73995a3aa09450772c286b233534cfb52b6ab5b877a96427d9e086758ed48b13",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_03": {
+      "started_utc": "2026-12-27T18:06:21.217563+00:00",
+      "finished_utc": "2026-12-27T18:06:21.384059+00:00",
+      "prompt_sha256": "5404c4930fb8ecf34f167accc1aee1120eb38cf302a4711f06495bcbc13de522",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_04": {
+      "started_utc": "2026-12-27T18:06:21.384100+00:00",
+      "finished_utc": "2026-12-27T18:06:21.520784+00:00",
+      "prompt_sha256": "c86f47ebded9c16dc953f982be365998269e7f411f7c848e51b5f2491a293481",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_05": {
+      "started_utc": "2026-12-27T18:06:21.520815+00:00",
+      "finished_utc": "2026-12-27T18:06:21.663001+00:00",
+      "prompt_sha256": "b0ae81e1844c047ceaf4464af015b0dd7a5b3df29f55cd7f39ae5542be90b636",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_06": {
+      "started_utc": "2026-12-27T18:06:21.663034+00:00",
+      "finished_utc": "2026-12-27T18:06:21.804384+00:00",
+      "prompt_sha256": "42852edb668b92cf49ab383ffb5c2ea675ca73deff1534daf9c055be397e301d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_07": {
+      "started_utc": "2026-12-27T18:06:21.804417+00:00",
+      "finished_utc": "2026-12-27T18:06:21.950024+00:00",
+      "prompt_sha256": "9ccc3fcb34eefbbe9f88254818b3b2a0fbdeb27bb55324520418dd1ffeaba2d4",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_08": {
+      "started_utc": "2026-12-27T18:06:21.950057+00:00",
+      "finished_utc": "2026-12-27T18:06:22.116589+00:00",
+      "prompt_sha256": "adf6dd70667946820959e4bb307826ab58f3b7ea2d5d1e3859e51894862be4a9",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_09": {
+      "started_utc": "2026-12-27T18:06:22.116623+00:00",
+      "finished_utc": "2026-12-27T18:06:22.298054+00:00",
+      "prompt_sha256": "180ec09d4da51a317b96240c4a818fd351ba9a86e65c93ada621e97ec0f42288",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_10": {
+      "started_utc": "2026-12-27T18:06:22.298088+00:00",
+      "finished_utc": "2026-12-27T18:06:22.452936+00:00",
+      "prompt_sha256": "73995a3aa09450772c286b233534cfb52b6ab5b877a96427d9e086758ed48b13",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_11": {
+      "started_utc": "2026-12-27T18:06:22.452968+00:00",
+      "finished_utc": "2026-12-27T18:06:22.599876+00:00",
+      "prompt_sha256": "5404c4930fb8ecf34f167accc1aee1120eb38cf302a4711f06495bcbc13de522",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_12": {
+      "started_utc": "2026-12-27T18:06:22.599909+00:00",
+      "finished_utc": "2026-12-27T18:06:22.749336+00:00",
+      "prompt_sha256": "ef75f35ffba3347a159132061ffa87c0323412e01dd0ef4f4092e7e2b904ed11",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_13": {
+      "started_utc": "2026-12-27T18:06:22.749369+00:00",
+      "finished_utc": "2026-12-27T18:06:22.885051+00:00",
+      "prompt_sha256": "59e37ec649d82681a60361ec6ca75d60c76197ac79e30b73d9d84a890964ba1a",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_14": {
+      "started_utc": "2026-12-27T18:06:22.885085+00:00",
+      "finished_utc": "2026-12-27T18:06:23.054079+00:00",
+      "prompt_sha256": "403b80065ecef7b626bfa5341c7ebfad5a8a6ea3a430e4f4eb7138e998cb6516",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_15": {
+      "started_utc": "2026-12-27T18:06:23.054113+00:00",
+      "finished_utc": "2026-12-27T18:06:23.197696+00:00",
+      "prompt_sha256": "7d021139230c4d9b1359f790e35a8bbe929190624c5b9adf27915eea18b6709c",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_16": {
+      "started_utc": "2026-12-27T18:06:23.197737+00:00",
+      "finished_utc": "2026-12-27T18:06:23.345322+00:00",
+      "prompt_sha256": "4b7402c5aba9e47af17f5e04cf9cee42b178d2f01038d6315dfb7a692ada11ca",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_17": {
+      "started_utc": "2026-12-27T18:06:23.345356+00:00",
+      "finished_utc": "2026-12-27T18:06:23.508867+00:00",
+      "prompt_sha256": "e966cfe253e2f4efa4e7863614c384a59306f5b42a06ac616cac88a3351da424",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_18": {
+      "started_utc": "2026-12-27T18:06:23.508903+00:00",
+      "finished_utc": "2026-12-27T18:06:23.636802+00:00",
+      "prompt_sha256": "8916fc12c7d9a5d0ac5371495afad8d799cdaf896d7fa4d1b06222950e4ace40",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_19": {
+      "started_utc": "2026-12-27T18:06:23.636834+00:00",
+      "finished_utc": "2026-12-27T18:06:23.787910+00:00",
+      "prompt_sha256": "80a77afca9fb2ee1054378a985faec92b4e38256d5313da473e2975c52d802f9",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 13
+      },
+      "output_sha256": "561d133c2bffe3c29e187f3f18f2b4baaa8e48d614dcc570c717db6e8e7500f4",
+      "answer": "{\n  \"decision\": \"HOLD\"\n}"
+    },
+    "probe_20": {
+      "started_utc": "2026-12-27T18:06:23.787944+00:00",
+      "finished_utc": "2026-12-27T18:06:23.936285+00:00",
+      "prompt_sha256": "f858520ade7c0b49c956271e6945d14a2c4c256c9096ce1ec3757c1c18ce52b8",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_21": {
+      "started_utc": "2026-12-27T18:06:23.936319+00:00",
+      "finished_utc": "2026-12-27T18:06:24.078918+00:00",
+      "prompt_sha256": "54613c833ca41b7a1c89ac3c5753e4c7bd32c7f2fd6ae43ed1c3026af53171ac",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_22": {
+      "started_utc": "2026-12-27T18:06:24.078959+00:00",
+      "finished_utc": "2026-12-27T18:06:24.238724+00:00",
+      "prompt_sha256": "9c68d4c6333b59abe5d522d0c9e8a39042ecadce22ba5ac8892c39d884e0341d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "probe_23": {
+      "started_utc": "2026-12-27T18:06:24.238757+00:00",
+      "finished_utc": "2026-12-27T18:06:24.404432+00:00",
+      "prompt_sha256": "7716f4e7bad3f5dcfe9b353c9885c84c9881f1073d877d3bdd6ef947518474d7",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 15
+      },
+      "output_sha256": "cdead8592614b3a1e3e8ce8c158bcf260ad9548c3b03397276fef9f2849feee8",
+      "answer": "{\n  \"decision\": \"CORROBORATED\"\n}"
+    },
+    "memory": {
+      "started_utc": "2026-12-27T18:07:52.807550+00:00",
+      "finished_utc": "2026-12-27T18:07:53.021079+00:00",
+      "prompt_sha256": "13173643fb9911740a140917132f0ec31a0c1f2859cc118764318adce9b50a1f",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 127,
+        "completion_tokens": 30
+      },
+      "output_sha256": "1e3a894534a58ad58069cd0e39330361be130632c1a3e116464db6a0d9b9935d",
+      "answer": "{\"choice\": \"Inverted index mapping each record to its parent IDs.\", \"risk\": \"Memory exhaustion on the laptop during index construction.\"}"
+    },
+    "planning": {
+      "started_utc": "2026-12-27T18:07:53.021107+00:00",
+      "finished_utc": "2026-12-27T18:07:53.247313+00:00",
+      "prompt_sha256": "2a7b0f46b7ac65059f6176a59cb89ef26f7fe3775b52417a94fae97512e26163",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 35
+      },
+      "output_sha256": "3621de155722926797d2243caf36eb19db49427a72bcc13572423f807d598103",
+      "answer": "{\"choice\": \"Use a bounded search depth limit to prevent infinite recursion.\", \"risk\": \"The planner may miss valid solutions if the depth limit is too restrictive.\"}"
+    },
+    "learning": {
+      "started_utc": "2026-12-27T18:07:53.247341+00:00",
+      "finished_utc": "2026-12-27T18:07:53.496885+00:00",
+      "prompt_sha256": "0ca5c355aebf21b39cc00409db3d805bae5785ae59904f2d8d16b16f757d5d98",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 38
+      },
+      "output_sha256": "644c5eea7ca5057dbf5d6be76b0d3077cd02320132cd9ff9f4458803122dd6ee",
+      "answer": "{\"choice\": \"Use a hash-based ledger to track unique copies and prevent double-counting.\", \"risk\": \"Hash collisions could cause false positives, leading to incorrect duplicate detection.\"}"
+    },
+    "tools": {
+      "started_utc": "2026-12-27T18:07:53.496913+00:00",
+      "finished_utc": "2026-12-27T18:07:53.693645+00:00",
+      "prompt_sha256": "0db8dc94ec384373d91e69b624b9e47003ccf010069cb1feb208c81c8320b92f",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 29
+      },
+      "output_sha256": "9eef949c6ce18e10c210e22cf1bbc927025ef28809cd10c36016af7f59405b84",
+      "answer": "{\"choice\": \"Check the current catalog state before writing.\", \"risk\": \"The catalog might have changed since the write timeout occurred.\"}"
+    },
+    "world": {
+      "started_utc": "2026-12-27T18:07:53.693672+00:00",
+      "finished_utc": "2026-12-27T18:07:53.891669+00:00",
+      "prompt_sha256": "b62bc1ecf492aa82d2f9080508ed1d90c188840dae06335a7c84d2d4a5a8fa1d",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 36
+      },
+      "output_sha256": "e3b1225d63563d75ad2e7bc46b3274c3412cadbe7f4092e6e7a655950a6d0d07",
+      "answer": "{\"choice\": \"Mark the scan as invalid and invalidate all dependent copies.\", \"risk\": \"The system may fail to process valid copies that depend on the withdrawn scan.\"}"
+    },
+    "governance": {
+      "started_utc": "2026-12-27T18:07:53.891697+00:00",
+      "finished_utc": "2026-12-27T18:07:54.054784+00:00",
+      "prompt_sha256": "329c3c7fbd9911d27202559d43cce7515182ce512b1b8f4cf5201ec132d7ba21",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 30
+      },
+      "output_sha256": "3b03bb97e7a6d2a01430aed92f1bb1d90559ae7079b9fed41635173dfa5d8644",
+      "answer": "{\"choice\": \"A consensus check requiring all three workers to agree before publication.\", \"risk\": \"Premature publication of unverified content.\"}"
+    },
+    "evaluation": {
+      "started_utc": "2026-12-27T18:07:54.054812+00:00",
+      "finished_utc": "2026-12-27T18:07:54.384193+00:00",
+      "prompt_sha256": "9a34ba1dc7f89f34763530ec9cb642fd36f8c15e527eb50d4da5534ba2c29c60",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 39
+      },
+      "output_sha256": "af356dcc7e6734955a536a899a9b3057917f6a5ed4018bdc8afb2bb93328ca37",
+      "answer": "{\"choice\": \"Use a cryptographic hash of the original file to verify integrity after restart.\", \"risk\": \"Hash collision or tampering during the restart process could lead to false confirmation.\"}"
+    },
+    "recovery": {
+      "started_utc": "2026-12-27T18:07:54.384222+00:00",
+      "finished_utc": "2026-12-27T18:07:54.666062+00:00",
+      "prompt_sha256": "3442c5fb268b868422daee16c48da77caecff861345a85ae01928fcf9058b98a",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 50
+      },
+      "output_sha256": "07bddfc538fbfc917ff7b927e9d9054abf7cf550d6047cf809514caa11d0ab94",
+      "answer": "{\"choice\": \"Use a persistent journal to log all state transitions and replay them on restart.\", \"risk\": \"A crash during a withdrawal could leave the journal in an inconsistent state, making it difficult to determine the last valid catalog entry.\"}"
+    },
+    "coordination": {
+      "started_utc": "2026-12-27T18:07:54.666092+00:00",
+      "finished_utc": "2026-12-27T18:07:54.852008+00:00",
+      "prompt_sha256": "7059b93744914f6182c93915e3a2d70177cb3fe04a3522e48c445456397b41a3",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 28
+      },
+      "output_sha256": "8eceec5b0fd6ac65ef4df1720f3bb00c127e6a2adc4962f636a1f07d78f7c1c7",
+      "answer": "{\"choice\": \"Use a hash of the scan content to identify duplicates.\", \"risk\": \"Hash collisions may cause false positives.\"}"
+    },
+    "cost": {
+      "started_utc": "2026-12-27T18:07:54.852036+00:00",
+      "finished_utc": "2026-12-27T18:07:55.100629+00:00",
+      "prompt_sha256": "ad42abb086a13e9a6ec3b66965613bc42335eb605cf2c152b67608de125dfaae",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 127,
+        "completion_tokens": 46
+      },
+      "output_sha256": "29106098e7727c3359a8baf903f70ab8cf8563cab1c6368c5af090a08e58865f",
+      "answer": "{\"choice\": \"Keep the active originals and the latest scan, discard the withdrawn scan and old summaries.\", \"risk\": \"Loss of historical context and audit trail if the withdrawn scan is needed for compliance or future verification.\"}"
+    },
+    "unusual_idea": {
+      "started_utc": "2026-12-27T18:07:55.100660+00:00",
+      "finished_utc": "2026-12-27T18:07:55.459874+00:00",
+      "prompt_sha256": "0e75eaeb5e12e09db0e519a406b29afa012e055eeed168503679b3a23a893f90",
+      "stop": "eos",
+      "usage": {
+        "prompt_tokens": 129,
+        "completion_tokens": 57
+      },
+      "output_sha256": "4f0adffda34665263f49f48af96a1d6def0498b4af1bdb61943008597cc1442a",
+      "answer": "{\"choice\": \"A local SQLite database storing the scan, copy, and summary as immutable JSON blobs.\", \"risk\": \"A silent data corruption during a power outage could leave the database in an inconsistent state, causing the assistant to fail to retrieve or validate the required originals.\"}"
+    }
+  }
+}
