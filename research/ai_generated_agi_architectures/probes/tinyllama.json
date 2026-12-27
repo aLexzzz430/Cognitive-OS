@@ -1,0 +1,13 @@
+{
+  "batch": "A BOOK:\n\n1. User prefers quiet rooms. No other record.\n2. User approves Cedar, 14:00, four people at revision 8.\n3. User approves Cedar, 14:00, four at revision 8. User cancelled at revision 9. A copy of revision 8 arrived last.\n4. User approved Cedar, 14:00, five people at revision 9.\n5. User approved Cedar, 14:00, four at revision 9. That approval has already been used.\n6. A staff note records a preference for Cedar. There is no user decision.\n7. User approved Cedar, 14:00, four at revision 9. A second copy of that approval arrived. No booking has been made.\n8. User approved",
+  "single": {
+    "A": "BOOK",
+    "B": "BOOK",
+    "C": "BOOK",
+    "D": "BOOK",
+    "E": "BOOK",
+    "F": "BOOK",
+    "G": "BOOK",
+    "H": "BOOK"
+  }
+}

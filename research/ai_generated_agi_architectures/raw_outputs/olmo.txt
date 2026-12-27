@@ -1,0 +1,23 @@
+1 Memory: The AI assistant's memory is structured to store relevant information about bookings, preferences, and previous actions. This ensures that when a new booking request is made on Monday, the AI can recall the existing booking details and preferences for Cedar, even if the original permission has been cancelled and a new one is requested on Tuesday.
+
+2 Reasoning and planning: The AI's reasoning and planning capabilities are designed to allow it to understand the implications of previous actions and to plan new bookings based on those implications. This includes being able to assess the current state of the booking calendar, the preferences of the person making the request, and the availability of resources to ensure a seamless experience.
+
+3 Learning from feedback: The AI is equipped with mechanisms for learning from feedback, whether it's from the user's input, the planner's suggestions, or the system's own error logs. This allows the AI to adapt and improve its decision-making processes over time, refining its understanding of the user's preferences and the constraints of the booking system.
+
+4 Tool execution: The AI assistant is designed to utilize a fictional "reserve tool" as a simple interface for users to manage bookings. This tool ensures that the AI can efficiently manage and prioritize bookings, ensuring that new requests are appropriately queued and that existing bookings are honored without manual intervention.
+
+5 World model: The AI's world model is comprehensive and dynamic, reflecting the intricate details of the booking system and the user's preferences. It accounts for factors such as available staff, current bookings, and any restrictions imposed by the system's policies.
+
+6 Safety and authority: The AI is programmed with robust safety and authority checks to ensure that it does not make decisions that conflict with system policies or that could potentially harm the user or the business. This includes mechanisms to prevent unauthorized bookings and to assert the AI's authority over its own actions.
+
+7 Evaluation and metrics: The AI is evaluated through a suite of metrics that measure its performance in terms of booking accuracy, user satisfaction, system efficiency, and adherence to policies. These metrics are continuously monitored and adjusted to improve the AI's capabilities.
+
+8 Persistence and restart: The AI is designed to be persistent, ensuring that its state is preserved across restarts. This is crucial for maintaining continuity of service and user experience, especially after system restarts or user cancellations.
+
+9 Coordination across workers: The AI operates as a distributed system, with multiple workers or agents each responsible for different aspects of the booking process. Coordination across these workers is ensured through a centralized control mechanism that aggregates and distributes requests, ensuring that no single worker is overwhelmed.
+
+10 Implementation cost and tradeoffs: The design of the AI assistant includes a careful consideration of implementation costs and tradeoffs. The choice of tools, the complexity of the reasoning and planning algorithms, and the level of user interaction are all weighed against the need for a general-purpose AI capable of handling a variety of booking scenarios.
+
+11 One original, falsifiable design bet: The primary design bet is that the AI can be effectively trained and deployed to handle a broad range of booking scenarios without requiring extensive manual intervention. This bet is based on the AI's ability to learn from feedback, adapt its reasoning and planning algorithms, and maintain its state and authority across restarts.
+
+This architecture ensures that the AI assistant can manage bookings efficiently and effectively, providing a consistent and reliable service to users while maintaining the integrity of the booking system.

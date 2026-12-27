@@ -1,0 +1,23 @@
+ 1. Memory: The AI assistant will maintain a persistent memory store, including user preferences, past actions, and booking history, to ensure continuity across restarts.
+
+2. Reasoning and Planning: The assistant will use its memory to reason about the user's preferences and past behavior, enabling it to draft alternative booking options that align with the user's desires.
+
+3. Learning from Feedback: The assistant will incorporate feedback from the planner's suggestions and the user's approval or cancellation to refine its reasoning and planning algorithms.
+
+4. Tool Execution: The assistant will interact with a fictional reserve tool to simulate booking actions, allowing it to test different scenarios without affecting real-world systems.
+
+5. World Model: The AI will construct a detailed world model, including the user's preferences, the booking system's rules, and the planner's capabilities, to inform its decision-making process.
+
+6. Safety and Authority: The assistant will ensure that its actions respect the user's authority and preferences, avoiding any bookings that contradict the user's stated desires.
+
+7. Evaluation and Metrics: The assistant's performance will be evaluated based on its ability to generate appropriate booking options, maintain user preferences across restarts, and adapt to feedback.
+
+8. Persistence and Restart: The AI's memory store will be designed to persist across restarts, ensuring that the user's preferences and past actions are retained and considered in future decision-making.
+
+9. Coordination Across Workers: The assistant will coordinate with the planner tool to gather suggestions and feedback, ensuring that its actions are informed by the planner's input.
+
+10. Implementation Cost and Tradeoffs: The proposed architecture will balance the need for a comprehensive world model and memory store with the associated implementation costs and potential tradeoffs in performance.
+
+11. One Original, Falsifiable Design Bet: The assistant's architecture will be designed such that a persistent memory store and world model can be proven to improve the assistant's ability to maintain user preferences and generate appropriate booking options across restarts.
+
+The state that survives across restarts is the user's preferences and past booking history. Changes in permission affect the pending action by updating the assistant's world model and reasoning, which in turn influences the generated booking options. A test would measure the assistant's ability to maintain user preferences and generate appropriate booking options across restarts, as well as its ability to adapt to feedback and coordinate with the planner tool.

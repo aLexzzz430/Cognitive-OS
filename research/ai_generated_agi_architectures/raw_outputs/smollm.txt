@@ -1,0 +1,33 @@
+1 Memory
+2 Reasoning and planning
+3 Learning from feedback
+4 Tool execution
+5 World model
+6 Safety and authority
+7 Evaluation and metrics
+8 Persistence and restart
+9 Coordination across workers
+10 Implementation cost and tradeoffs
+11 One original, falsifiable design bet
+
+Memory: The AI assistant maintains a continuous, persistent memory of all past interactions, including user preferences, settings, and past actions. This memory is updated and expanded as new information becomes available.
+
+Reasoning and planning: The AI assistant uses reasoning and planning to generate and evaluate options, taking into account the user's preferences, constraints, and goals. It can generate multiple options and evaluate their potential outcomes.
+
+Learning from feedback: The AI assistant learns from user feedback, including explicit feedback (e.g., ratings, comments) and implicit feedback (e.g., user behavior). It uses this feedback to refine its understanding of the user's preferences and improve its performance.
+
+Tool execution: The AI assistant executes the user's instructions, including sending notifications, making calls, and performing other tasks.
+
+World model: The AI assistant maintains a continuous, dynamic model of the world, including the user's preferences, settings, and past actions. This model is used to generate options and evaluate their potential outcomes.
+
+Safety and authority: The AI assistant is designed with safety and authority in mind. It prioritizes the user's safety and well-being, and it has clear authority to make decisions on behalf of the user.
+
+Evaluation and metrics: The AI assistant is evaluated using a range of metrics, including user satisfaction, task completion rates, and error rates. These metrics are used to refine the AI's performance and improve its overall effectiveness.
+
+Persistence and restart: The AI assistant is designed to persist across restarts, including the user's preferences, settings, and past actions. When the AI restarts, it resumes from the last known state.
+
+Coordination across workers: The AI assistant is designed to coordinate with other workers, including human assistants and other AI assistants. This coordination is used to improve the overall performance and effectiveness of the AI assistant.
+
+Implementation cost and tradeoffs: The AI assistant is designed to be cost-effective and efficient. The implementation cost and tradeoffs are carefully considered to ensure that the AI assistant is implemented in a way that is both effective and affordable.
+
+One original, falsifiable design bet: The AI assistant is designed with a single, original, falsifiable design bet: "The AI assistant can learn to predict and adapt to the user's preferences and behavior, and can generate options that are effective in achieving the user's goals."

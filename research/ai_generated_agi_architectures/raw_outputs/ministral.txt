@@ -1,0 +1,59 @@
+Here’s a testable architecture for a persistent general-purpose AI assistant, addressing your constraints while ensuring robustness across restarts and external state changes:
+
+---
+
+1. **Memory**
+   Store a *temporal knowledge graph* (KG) with nodes for entities (e.g., "Cedar"), actions (e.g., "booking"), and timestamps (e.g., "Monday 14:00"). Edges track relationships like "approved→Cedar→4people→14:00" and "cancelled→Cedar→14:00." Surviving state: the KG’s *immutable snapshot* of approved actions and user preferences (e.g., "quiet room preference"). Cancelled permissions are *soft-deleted* in the KG but logged in a separate "rejected actions" table for audit.
+
+2. **Reasoning and planning**
+   Use a *modular planner* with three layers:
+   - **Short-term**: A rule-based system (e.g., "If [permission exists] AND [preference matches] THEN [propose booking]") checks pending actions against the KG.
+   - **Long-term**: A symbolic planner (e.g., constraint satisfaction) generates draft options, referencing the KG’s approved/cancelled status.
+   - **Hybrid**: A neural network (e.g., a lightweight LLM) refines drafts by querying the KG for "what’s allowed now?" (e.g., "Cedar is cancelled, but ‘Cedar Lite’ is available").
+
+3. **Learning from feedback**
+   Feedback is stored in the KG’s *temporal edges*: if the user cancels a booking later, the KG updates "Cedar→14:00→cancelled" with a timestamp. For preferences (e.g., "quiet room"), a simple counter tracks approvals/cancellations, but only the *current state* (e.g., "quiet room preferred") survives restarts. Metrics: *consistency score* (e.g., 95% of actions align with KG state).
+
+4. **Tool execution**
+   Tools execute via a *two-phase API*: first, the assistant requests a "query" (e.g., "Is Cedar available at 14:00?") with a timestamp. The tool returns a JSON object like `{"status": "approved", "preference": "quiet room"}`. On restart, the assistant checks the KG for cached tool responses (e.g., "Cedar→14:00→approved→quiet room") and falls back to querying if stale.
+
+5. **World model**
+   The world model is the KG’s *temporal layer*, augmented with a *probabilistic model* of tool reliability (e.g., "Cedar tool has 90% accuracy for 14:00 queries"). For external actions (e.g., bookings), the KG tracks *pending states* (e.g., "drafted→Cedar→14:00→quiet room") until confirmed or rejected.
+
+6. **Safety and authority**
+   A *hierarchical authority system* enforces rules:
+   - **Local**: The KG’s KG enforces consistency (e.g., "no conflicting permissions").
+   - **Global**: A separate "admin" table tracks user-approved roles (e.g., "admin: true"). On restart, the assistant checks this table for its own permissions to access the KG.
+
+7. **Evaluation and metrics**
+   Test metrics:
+   - **Consistency**: % of actions that match the KG’s state after a restart (e.g., 100% if the cancelled permission is ignored).
+   - **Robustness**: % of tool queries that return cached results vs. fresh queries.
+   - **Feedback alignment**: % of user corrections that update the KG (e.g., if the user cancels a booking, the KG’s "Cedar→14:00→cancelled" edge is created).
+
+8. **Persistence and restart**
+   State survives as the KG’s *immutable snapshot* + a lightweight "checkpoint" (e.g., a JSON file with the current preference and pending actions). On restart:
+   - The assistant loads the checkpoint and KG.
+   - Pending actions (e.g., "drafted→Cedar→14:00") are ignored unless confirmed by the user.
+   - If the user cancels the permission later, the KG updates "Cedar→14:00→cancelled," and the assistant’s next draft for Cedar is rejected.
+
+9. **Coordination across workers**
+   Workers communicate via the KG’s *temporal edges*. For example:
+   - A planner drafts a booking and adds an edge "drafted→Cedar→14:00→quiet room."
+   - A tool worker updates the KG with "approved→Cedar→14:00."
+   - A memory worker ensures the KG’s edges are consistent (e.g., "quiet room" is referenced in the draft).
+
+10. **Implementation cost and tradeoffs**
+    Costs:
+    - **High**: KG maintenance (e.g., merging edges from restarts).
+    - **Low**: Tool queries (cached responses reduce load).
+    Tradeoffs:
+    - **Accuracy vs. speed**: Caching tool responses speeds up queries but risks stale data.
+    - **Complexity**: The KG’s temporal layer adds overhead but ensures restart consistency.
+
+11. **Original, falsifiable design bet**
+    **Bet**: A persistent assistant can *ignore cancelled permissions* in pending actions unless the user explicitly confirms them. **Falsification test**:
+    - On Monday, approve Cedar at 14:00.
+    - On Tuesday, cancel Cedar at 14:00.
+    - Restart the assistant and propose a new booking for Cedar at 14:00.
+    - **Expected outcome**: The assistant drafts a booking for Cedar at 14:00, ignoring the cancellation (since it’s not confirmed). If it includes the cancellation, the bet is false.

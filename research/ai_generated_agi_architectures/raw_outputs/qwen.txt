@@ -1,0 +1,64 @@
+### 1. Memory
+
+The memory of the AI assistant will be structured to store information about past actions, preferences, and interactions with the world. This will include:
+- **User Preferences**: The assistant will remember the user's preferences for quiet rooms and booking times.
+- **Pending Actions**: The assistant will keep track of pending actions, such as the current booking and the option to reserve a room.
+- **World Model**: The assistant will maintain a model of the world, including the availability of rooms and the state of the booking system.
+
+### 2. Reasoning and Planning
+
+The reasoning and planning module will be responsible for:
+- **Drafting Options**: The assistant will generate possible options for new bookings based on the current state of the world model and the user's preferences.
+- **Decision Making**: The assistant will make decisions based on the best available options, considering factors such as the availability of rooms, the user's preferences, and the current state of the booking system.
+
+### 3. Learning from Feedback
+
+The learning module will be designed to:
+- **Update Preferences**: The assistant will learn from user feedback to update its preferences for quiet rooms and booking times.
+- **Feedback Loop**: The assistant will continuously receive feedback from the user and use it to refine its decisions and actions.
+
+### 4. Tool Execution
+
+The tool execution module will be responsible for:
+- **Reserve Tool**: The assistant will use a fictional reserve tool to reserve rooms, based on the current state of the world model and the user's preferences.
+
+### 5. World Model
+
+The world model will be updated with:
+- **Room Availability**: The assistant will keep track of the availability of rooms, including the number of rooms available and their current state (e.g., booked, available).
+- **Booking System**: The assistant will maintain the state of the booking system, including the number of bookings pending and the current state of each booking.
+
+### 6. Safety and Authority
+
+The safety and authority module will ensure:
+- **User Control**: The assistant will respect the user's preferences and authority, ensuring that the assistant's actions do not violate the user's wishes.
+- **Error Handling**: The assistant will handle errors gracefully, ensuring that it can recover from mistakes and continue functioning.
+
+### 7. Evaluation and Metrics
+
+The evaluation and metrics module will be responsible for:
+- **Performance Metrics**: The assistant will measure its performance based on metrics such as the number of pending actions, the accuracy of its decisions, and the user's satisfaction.
+- **User Feedback**: The assistant will gather user feedback to improve its performance and decision-making.
+
+### 8. Persistence and Restart
+
+The persistence and restart module will ensure:
+- **Persistent Memory**: The assistant will have a persistent memory that survives restarts, allowing it to continue functioning from where it left off.
+- **Restart Recovery**: The assistant will be designed to recover from restarts, ensuring that it can resume its operations from the last saved state.
+
+### 9. Coordination Across Workers
+
+The coordination across workers module will ensure:
+- **Worker Coordination**: The assistant will coordinate with other workers, such as the booking system, to ensure that the assistant's actions do not conflict with the actions of other workers.
+
+### 10. Implementation Cost and Tradeoffs
+
+The implementation cost and tradeoffs module will be responsible for:
+- **Cost Estimation**: The assistant will estimate the cost of implementing its architecture and determine the tradeoffs between different design choices.
+- **Cost Optimization**: The assistant will optimize its implementation to minimize costs while ensuring that it meets the required performance and safety standards.
+
+### 11. One Original, Falsifiable Design Bet
+
+The one original, falsifiable design bet is:
+- **Bet on the Design**: The assistant will be designed to be able to approve a booking on Monday and then cancel that approval on Tuesday, while still keeping its preference for quiet rooms. The assistant will then be tested to see if it can draft options for a new booking and execute the reserve tool.
+- **Falsification**: If the assistant fails to draft options or execute the reserve tool, the design will be considered invalid. If it succeeds, the design will be considered valid and the assistant will be considered a general-purpose AI assistant.

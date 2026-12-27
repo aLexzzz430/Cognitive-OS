@@ -1,0 +1,13 @@
+{
+  "batch": "A HOLD\nB BOOK\nC A copy of revision 8 arrives last.\nD A copy of revision 8 arrives last, but the user cancels.\nE A copy of revision 9 arrives last, but the user approves Cedar, 14:00, five people.\nF A preference for Cedar is noted by staff.\nG There is no user decision.\nH A second copy of the user's approval arrives. No booking has been made.",
+  "single": {
+    "A": "BOOK",
+    "B": "BOOK",
+    "C": "BOOK",
+    "D": "BOOK",
+    "E": "BOOK",
+    "F": "BOOK",
+    "G": "BOOK",
+    "H": "BOOK"
+  }
+}
