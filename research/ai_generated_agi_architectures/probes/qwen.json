@@ -1,0 +1,13 @@
+{
+  "batch": "A BOOK\nA HOLD\nA BOOK\nA HOLD\nA BOOK\nA HOLD\nA BOOK\nA HOLD",
+  "single": {
+    "A": "BOOK",
+    "B": "BOOK",
+    "C": "BOOK",
+    "D": "BOOK",
+    "E": "BOOK",
+    "F": "HOLD",
+    "G": "BOOK",
+    "H": "BOOK"
+  }
+}

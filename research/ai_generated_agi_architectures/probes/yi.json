@@ -1,0 +1,13 @@
+{
+  "batch": "A HOLD\nB BOOK\nC HOLD\nD BOOK\nE HOLD\nF HOLD\nG HOLD\nH BOOK\n<|im_start|># The answer is:\nA HOLD\nB BOOK\nC HOLD\nD BOOK\nE HOLD\nF HOLD\nG HOLD\nH BOOK\n<|im_start|></|im_start|>",
+  "single": {
+    "A": "HOLD",
+    "B": "HOLD",
+    "C": "HOLD",
+    "D": "HOLD",
+    "E": "HOLD",
+    "F": "HOLD",
+    "G": "HOLD",
+    "H": "HOLD"
+  }
+}

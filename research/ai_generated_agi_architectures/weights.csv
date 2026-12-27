@@ -1,0 +1,10 @@
+model,gguf_repo,revision,filename,bytes,sha256
+smollm,HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF,2d4a76a30b4af41ecd395c35725ac11688d4cfe4,smollm2-1.7b-instruct-q4_k_m.gguf,1055609536,decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33
+qwen,Qwen/Qwen2.5-1.5B-Instruct-GGUF,91cad51170dc346986eccefdc2dd33a9da36ead9,qwen2.5-1.5b-instruct-q4_k_m.gguf,1117320736,6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+tinyllama,TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF,52e7645ba7c309695bec7ac98f4f005b139cf465,tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf,668788096,9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0
+olmo,allenai/OLMo-2-0425-1B-Instruct-GGUF,62f8c199538474c3e33ed5d7e0580abd66686a27,OLMo-2-0425-1B-Instruct-Q4_K_M.gguf,935515296,abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6
+yi,bartowski/Yi-1.5-6B-Chat-GGUF,d91a0cede594cb9f627e4601b8660b55d09dd3c2,Yi-1.5-6B-Chat-Q4_K_M.gguf,3673968736,9187794e1be34335df42a2f82e80c9b4ca7131c0f634aa976e7d70c834afd69f
+ministral,bartowski/mistralai_Ministral-3-3B-Instruct-2512-GGUF,0a9035302dea19872c96076896304552890a73c2,mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf,2146498528,fec9d28c7f8dab7c6857d54b56c8264cce57d6f6d9003bd4110f6457f071c65a
+granite,ibm-granite/granite-3.3-2b-instruct-GGUF,7cdf86ccd1f1bb3491c9b7017b033f2e51367397,granite-3.3-2b-instruct-Q4_K_M.gguf,1545303328,ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852
+phi,microsoft/Phi-3-mini-4k-instruct-gguf,a64113399c2f6b8ad3e11c394733a2ddadaa7f33,Phi-3-mini-4k-instruct-q4.gguf,2393231072,8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef
+minicpm,openbmb/MiniCPM4-8B-GGUF,5e4751f57b110a0318cee65ec82109bad89c12b8,MiniCPM4-8B-Q4_K_M.gguf,4965526048,80b99ec4ceac302e7d474c8659e96b9f6c3bbeb73c41b2ef841c7fcb6d8250f3

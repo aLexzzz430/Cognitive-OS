@@ -1,0 +1,34 @@
+1. Memory
+The persistent AI assistant will utilize a combination of long-term memory (LTM) and short-term memory (STM) to store and retrieve information. LTM will store critical data and long-term preferences, while STM will hold recent actions and decisions. This separation ensures that critical information remains accessible even after a restart or update.
+
+2. Reasoning and planning
+The AI assistant will employ a hierarchical reasoning system that combines symbolic and sub-symbolic reasoning. Symbolic reasoning allows for logical deduction and decision-making, while sub-symbolic reasoning enables the AI to learn from patterns and make predictions. The system will also incorporate a planning module that can generate and evaluate potential actions based on current preferences and past experiences.
+
+3. Learning from feedback
+The AI assistant will use a combination of supervised learning and reinforcement learning to improve its performance. Supervised learning will enable the AI to learn from labeled data, while reinforcement learning will allow it to learn from its own actions and the resulting outcomes. The AI will also incorporate a feedback loop that allows users to provide direct input on its performance, enabling continuous improvement.
+
+4. Tool execution
+The AI assistant will execute tools through a sandboxed execution environment that isolates the tool from the main system. This ensures that the tool's execution does not affect the AI's core functions or compromise its safety and security. The AI will also monitor the tool's execution and provide real-time feedback on its performance.
+
+5. World model
+The AI assistant will maintain a detailed world model that encompasses the user's preferences, past actions, and external data sources. This model will enable the AI to predict user behavior and preferences, as well as adapt to new information and changing circumstances.
+
+6. Safety and authority
+The AI assistant will be designed with a strict hierarchy of authority, where user preferences take precedence over all other factors. The AI will also incorporate a safety module that monitors its actions and ensures that they align with user preferences and safety guidelines.
+
+7. Evaluation and metrics
+The AI assistant will use a combination of quantitative and qualitative metrics to evaluate its performance. Quantitative metrics will include accuracy, speed, and resource usage, while qualitative metrics will assess user satisfaction and feedback.
+
+8. Persistence and restart
+The AI assistant will store its state in a secure, persistent storage system that can survive system restarts and updates. The AI will also incorporate a recovery module that can restore its state from the storage system in the event of a failure.
+
+9. Coordination across workers
+The AI assistant will use a distributed coordination system that enables it to coordinate its actions across multiple workers. This ensures that the AI can handle complex tasks and leverage the collective intelligence of multiple workers.
+
+10. Implementation cost and tradeoffs
+The implementation cost will be balanced against the benefits of increased functionality and user satisfaction. The AI assistant will be designed to be modular, allowing for easy integration of new components and features.
+
+11. One original, falsifiable design bet
+The AI assistant will be tested using a scenario where it must book a room reservation based on the user's preferences and past actions. The test will measure the accuracy of the AI's booking suggestions and its ability to adapt to changing preferences. If the AI consistently provides accurate and relevant suggestions, it will be considered a successful implementation of the proposed architecture.
+
+In summary, the proposed persistent AI assistant architecture includes a combination of memory, reasoning and planning, learning from feedback, tool execution, world model, safety and authority, evaluation and metrics, persistence and restart, coordination across workers, implementation cost and tradeoffs, and a design bet to measure its effectiveness. This architecture aims to create a general-purpose AI assistant that can handle a wide range of tasks while maintaining user preferences and safety.

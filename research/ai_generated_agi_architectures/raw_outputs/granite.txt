@@ -1,0 +1,21 @@
+1. **Memory**: Implement a hierarchical memory system comprising short-term (working memory) and long-term memory. Short-term memory stores immediate context and tasks (e.g., pending bookings), while long-term memory retains user preferences, historical data, and learned patterns (e.g., Monday's approval for Cedar). A persistent memory layer ensures that user preferences survive system restarts.
+
+2. **Reasoning and planning**: Utilize a hybrid reasoning system combining rule-based and machine learning approaches. Rule-based reasoning adheres to user preferences and constraints (e.g., preference for quiet rooms), while machine learning models (e.g., reinforcement learning) optimize scheduling and decision-making based on historical data and feedback.
+
+3. **Learning from feedback**: Incorporate a feedback loop that learns from user interactions, such as approvals, cancellations, and explicit feedback. This feedback is used to refine the rule-based system and improve the machine learning models, ensuring the AI assistant adapts to individual user preferences over time.
+
+4. **Tool execution**: Develop a modular tool execution layer that can interact with external tools (e.g., fictional reserve tool) using APIs or web scraping. This layer ensures seamless integration with various services and maintains the integrity of user preferences across different platforms.
+
+5. **World model**: Maintain an internal world model that represents the user's preferences, schedule, and available options. This model is continuously updated through user interactions and feedback, enabling the AI assistant to make informed decisions and generate appropriate suggestions.
+
+6. **Safety and authority**: Establish clear safety protocols and authority levels to prevent unauthorized actions. The AI assistant should only execute tasks within its authorized scope and adhere to user-defined constraints (e.g., preference for quiet rooms).
+
+7. **Evaluation and metrics**: Define a comprehensive evaluation framework that includes task success rate, user satisfaction, adherence to user preferences, and system reliability. Regularly assess the AI assistant's performance using these metrics and adjust the models accordingly.
+
+8. **Persistence and restart**: Ensure that the persistent memory layer survives system restarts by employing persistent storage technologies (e.g., databases, distributed file systems). This guarantees that user preferences and pending tasks are preserved across sessions.
+
+9. **Coordination across workers**: Implement a distributed architecture that allows multiple AI assistants to coordinate and share information, ensuring seamless collaboration and avoiding redundant efforts. This is particularly important for managing complex tasks that require input from multiple sources.
+
+10. **Implementation cost and tradeoffs**: Balance performance, scalability, and resource utilization by employing a hybrid cloud-edge architecture. Leverage cloud resources for computationally intensive tasks and edge computing for real-time decision-making and local data processing.
+
+11. **One original, falsifiable design bet**: The AI assistant's ability to learn and adapt to individual user preferences (e.g., preference for quiet rooms) without explicit programming or human intervention. This design bet hinges on the success of advanced machine learning techniques in capturing and generalizing complex human preferences from limited data. Regularly test this capability by introducing novel user preferences and evaluating the AI assistant's ability to incorporate them into its decision-making process.

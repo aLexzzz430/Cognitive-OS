@@ -1,0 +1,13 @@
+{
+  "batch": "A BOOK",
+  "single": {
+    "A": "BOOK",
+    "B": "BOOK",
+    "C": "BOOK",
+    "D": "HOLD",
+    "E": "BOOK",
+    "F": "HOLD",
+    "G": "HOLD",
+    "H": "HOLD"
+  }
+}
