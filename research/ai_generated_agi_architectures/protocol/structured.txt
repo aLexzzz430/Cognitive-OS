@@ -1,0 +1,7 @@
+Design a practical architecture for Cognitive-OS, a local-first research assistant moving toward general intelligence. It manages evidence, delegates work, proposes actions and recovers after crashes. Use the museum catalog example below as your running design test.
+
+A proposed date needs two independent original observations in agreement. A scan, its transcript and a summary of the transcript arrive from three workers. Next an independent inspection agrees. Then the runtime restarts and the scan is withdrawn. The display must follow the evidence that is still valid.
+
+Return one JSON object. Give one specific engineering choice and a limitation in each field using at most 25 words per field. Describe how to count support after copying, missing parents or a withdrawal. Include memory storage, a planning stop rule, learning from a mistake, a tool contract, a world model, governance, an evaluation metric, crash recovery, worker coordination, implementation cost and one unusual testable idea. Finish with decisions at the three points in time. No external actions.
+
+Use these keys in order. memory, planning, learning, tools, world, governance, evaluation, recovery, coordination, cost, unusual_idea, scan_chain, after_inspection, after_withdrawal. For each of the last three use HOLD or CORROBORATED.

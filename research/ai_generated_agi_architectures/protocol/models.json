@@ -1,0 +1,58 @@
+{
+  "qwen": {
+    "repo": "stevyhacker/Qwen3.5-4B-LokalBot-GGUF",
+    "revision": "b7c9e3308abcf996350e35c9dc97d9590bf6a00a",
+    "file": "Qwen3.5-4B-LokalBot-v4-Q4_K_M.gguf",
+    "sha256": "678f3d49c92ece8cd9425bad9e30cd626d35149b00f5dc2b661cb78ad9346ab0",
+    "size": 2741241952
+  },
+  "gemma": {
+    "repo": "stevyhacker/Gemma-4-E2B-LokalBot-GGUF",
+    "revision": "e089648312aee558514a13dbbd4efb19a0b3eb25",
+    "file": "Gemma-4-E2B-LokalBot-v4-i1-Q6_K.gguf",
+    "sha256": "ea8c01dd28abaae0a6664eb9c1324f6bf6cd0ffef99dace496510f7cceb40581",
+    "size": 3845323008
+  },
+  "minicpm": {
+    "repo": "openbmb/MiniCPM4-0.5B-QAT-Int4-GGUF",
+    "revision": "4d70679dbea99c0dfa7bef0c6fa1bffc25997246",
+    "file": "MiniCPM4-0.5B-QAT-Int4_gptq_aware_q4_0.gguf",
+    "sha256": "fa4ad3f448355578ce5e4021204be319e5a3cb665fb173607f92bc139c96a290",
+    "size": 265307040
+  },
+  "olmo": {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+    "sha256": "abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6",
+    "size": 935515296
+  },
+  "smol": {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "file": "smollm2-1.7b-instruct-q4_k_m.gguf",
+    "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+    "size": 1055609536
+  },
+  "granite": {
+    "repo": "ibm-granite/granite-3.3-2b-instruct-GGUF",
+    "revision": "7cdf86ccd1f1bb3491c9b7017b033f2e51367397",
+    "file": "granite-3.3-2b-instruct-Q4_K_M.gguf",
+    "sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+    "size": 1545303328
+  },
+  "phi": {
+    "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+    "revision": "6d70da17e749a471ccb62ade694486011a75cda3",
+    "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+    "size": 2393232672
+  },
+  "ministral": {
+    "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+    "revision": "7564922f37fa5bbb62b87f09a55c12f1f91d7a6a",
+    "file": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    "sha256": "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4",
+    "size": 2146497824
+  }
+}
