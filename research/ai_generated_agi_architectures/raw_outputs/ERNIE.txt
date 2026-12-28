@@ -1,0 +1,69 @@
+=== architecture ===
+**Implementable AGI Architecture for Cognitive OS: A Local Assistant for Planning, Tools, Evidence, and Resuming**
+
+**1. Memory Record and World Model**  
+The proposed architecture leverages a **world model** to store and retrieve information dynamically, enabling the assistant to adapt to changes in the environment. The **memory record** stores the assistant’s decisions, tools used, and evidence gathered during tasks, while the **world model** represents the current state of the system, including the assistant’s knowledge, tools, and evidence. This model ensures that the assistant can continue to function autonomously even after restarts.
+
+**2. Planning and Reasoning Loop**  
+The assistant’s **planning loop** processes inputs (e.g., trip plan, railway corrections) and generates outputs (e.g., next logical steps, evidence for future use). The loop includes:  
+- **Input validation**: Ensures inputs are valid and relevant.  
+- **Decision-making**: Uses the world model to prioritize actions based on evidence and tools.  
+- **Tool execution**: Executes tools (e.g., GPS, AI tools) to produce outputs.  
+- **Output approval**: Validates outputs against the world model.  
+
+**3. Tool Execution and Approval**  
+The assistant executes tools (e.g., AI algorithms, rule-based systems) to produce outputs. The approval process ensures that outputs align with the world model and are usable by the user. This includes:  
+- **Tool versioning**: Maintains a history of tool versions.  
+- **User feedback**: Incorporates user input to refine outputs.  
+- **Validation**: Ensures outputs are consistent with the world model.  
+
+**4. Learning from Outcomes**  
+The assistant learns from its outputs by:  
+- **Observing**: Analyzes the world model and tool execution.  
+- **Improving**: Refines its reasoning and tool execution based on feedback.  
+- **Adaptation**: Adjusts its behavior to better fit the world model.  
+
+**5. Coordination Between Workers**  
+The architecture relies on **coordinated workflows**:  
+- **Task delegation**: Assigns tasks to workers based on their expertise.  
+- **Feedback loops**: Workers continuously refine their tools and reasoning.  
+- **Shared knowledge**: Workers share their world model and tool history.  
+
+**6. Persistence Through Crash**  
+The system is designed to **persist** through crashes by:  
+- **Recovery**: Restarts the system to re-initialize the world model and tool execution.  
+- **Adaptive learning**: Continually updates its reasoning and tool execution based on new evidence.  
+- **Fallback mechanisms**: Provides fallback tools or reasoning when the world model is unavailable.  
+
+**7. Failure Mode and Evaluation**  
+One failure mode is **tool execution failure**:  
+- **Failure**: The assistant’s tool execution fails to produce the desired output.  
+- **Evaluation**: Measures the assistant’s ability to adapt and learn from failures.  
+- **Prototype**: Builds a minimal prototype to demonstrate the assistant’s ability to persist and adapt.  
+
+**8. Proposed Behavior vs. Observed Results**  
+The proposed behavior is **adaptive and self-improving**, while observed results include:  
+- **Success**: The assistant successfully plans and executes tasks.  
+- **Failure**: The assistant fails to adapt to changes in the world model.  
+- **Learning**: The assistant improves its reasoning and tool execution over time.  
+
+**9. Minimal Prototype Worth Building**  
+A prototype worth building is a **simplified version** of the architecture, focusing on:  
+- **Tool execution**: Basic AI algorithms.  
+- **World model**: A simplified version of the assistant’s knowledge.  
+- **Feedback loop**: Basic tool execution feedback.  
+
+**Conclusion**  
+The proposed architecture provides a **scalable, adaptive, and self-improving AI system** for Cognitive OS, enabling the assistant to plan, use tools, remember evidence, and resume tasks after restarts. The failure mode is tool execution failure, which is a measurable evaluation of the system’s ability to persist and adapt. The proposed behavior is adaptive, self-improving, and focused on the assistant’s goals, while the observed results demonstrate its success in adapting to changes in the world model.
+=== handoff ===
+1. Memory and world state:  
+- Name fields: Train ID, Platform A, Platform B, Booking Date, Revision Count
+2. Reasoning: Current revision is platform A (revision 3), older revision is platform B (revision 2). Reasoning uses the current revision to determine which platform explains the plan.
+3. Coordination:  
+- The two workers must pass a "Plan Validation" message between them, specifying the exact fields and reasoning used for saving/restoring plans.
+4. Recovery:  
+- After restart, older revision 2 (platform A) arrives late. To reconstruct, the worker on Platform B must manually check the plan's validity using the validation message.
+5. Tool policy:  
+- Booking tools run during a "Plan Validation" window when both workers are logged in.
+6. Learning and evaluation:  
+- Feedback changes future plans by testing if the reasoning aligns with the current revision, adjusting fields or reasoning as needed.

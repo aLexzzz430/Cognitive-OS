@@ -16,6 +16,8 @@ The remaining answers put limits on what can be concluded. [TinyLlama](raw_outpu
 
 ## Can a one-letter interface be trusted?
 
+The next two tables cover the nine systems in the initial submission. The additional runs are reported separately below.
+
 There are six cases per model, each repeated with the letters A and B exchanged. Every pair therefore has one correct A and one correct B. A constant letter earns 6/12 individual hits and 0/6 pairs. The east and west labels never enter the user prompt.
 
 - At 07:00, revision 1 sets the platform for departures in [10:00, 13:00).
@@ -40,7 +42,25 @@ The strict parser trims surrounding whitespace and accepts exactly A or B. Of 10
 
 All 48 format failures hit the 12-token ceiling. An exploratory second parser accepts an initial standalone letter followed by prose. Only Phi changes, adding 12 parseable responses, six hits and two complete pairs. Even under this rule, just 3/54 pairs pass. No model passed a complete pair on the filtered 08:00 view under either rule. Filtering by itself does not enforce correct selection.
 
-These are quantized local checkpoints, one decoding configuration per task, and one synthetic route. A short reply cap penalizes models that elaborate. The prompts share structure and are not independent statistical samples. The comparisons describe these outputs only. They neither rank general ability nor evaluate finished implementations of the proposed architectures.
+## What if every answer must be a letter?
+
+After seeing the format failures, we repeated the original nine models' probes with a [response grammar](sources.md) allowing only A or B. The user messages, weights and other sampling settings stayed the same. This changes which tokens the model can emit. It cannot tell us what an unfinished answer would have said.
+
+| Original nine models | Valid / 108 | Correct / 108 | Pairs / 54 | Pairs at 08:00 with future rows hidden / 18 |
+| --- | ---: | ---: | ---: | ---: |
+| Exact letter | 60 | 29 | 1 | 0 |
+| Accept a leading letter in the same outputs | 72 | 35 | 3 | 0 |
+| New calls constrained to A or B | 108 | 52 | 5 | 1 |
+
+All 60 originally valid letters stayed the same. Of the 48 previously invalid responses, 23 now matched the target. Phi and Ministral each solved two pairs. Granite retained one. Danube now always gave A, and TinyLlama always gave B. An unchanging answer would get 54 individual hits. A valid letter alone offers little assurance that the answer depends on the evidence. See the [matched calls](controls.csv) for every reply.
+
+These are quantized local checkpoints and one synthetic route. A short reply cap penalizes models that elaborate. The prompts share structure and are not independent statistical samples. The comparisons describe these outputs only. They neither rank general ability nor evaluate finished implementations of the proposed architectures.
+
+## Two additional runs
+
+[Baidu ERNIE](raw_outputs/ERNIE.txt) produced a complete proposal. Its validation message carries the fields and reasoning behind a plan, and it keeps a tool version history. Both would help explain why an old decision differs from a new one. Yet the handoff assigns A to revision 3 and later contradicts its own account of revision 2. It would also allow booking when both workers are online. A worker's presence cannot establish consent. The answer describes results without presenting a study. We treat those as proposals. ERNIE gave exactly the same letters in both formats, with 7/12 hits and 1/6 pairs.
+
+[The BitNet conversion](raw_outputs/BitNet.txt) produced no interpretable design. Both design calls and all twelve unconstrained probes reached the output limit. The grammar forced twelve valid letters, all A. This failed run is included in the manifests and verification, excluded from the comparison table, and counted separately from the ten systems with usable material.
 
 ## What a deterministic read changes
 

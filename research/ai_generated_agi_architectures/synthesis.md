@@ -16,7 +16,9 @@ If the user asks *why* the original route won, the platform record establishes o
 
 ## From proposals to a small design
 
-Use Qwen's separation of plans and corrections, OLMo's evidence references, Granite's comparison step and Ministral's distinction between candidate generation and constraint checking. Narrow the first implementation to one planner, a deterministic checker and a single writer. The replay adds an explicit read boundary and a source revision rule. Those are our design decisions.
+A constrained answer can be valid and still ignore a change in evidence. In the [format control](summary.md), only five of 54 pairs were correct on both label assignments. Require the selector to supply the notice ID with the platform. Before displaying a recommendation, check that the cited notice was visible at the requested boundary and won the revision comparison. A disagreement blocks the recommendation and preserves both records for review.
+
+Use Qwen's separation of plans and corrections, OLMo's evidence references, Granite's comparison step and Ministral's distinction between candidate generation and constraint checking. Narrow the first implementation to one planner, a deterministic checker and a single writer. The replay adds an explicit read boundary and a source revision rule. Those are our design decisions. Following ERNIE's proposal, record tool versions along with the fields used to validate a plan. A different tool version is one possible explanation for different outputs on the same evidence.
 
 | Record | Suggested fields | Write rule |
 | --- | --- | --- |

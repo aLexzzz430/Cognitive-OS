@@ -8,3 +8,5 @@ Phi,microsoft/Phi-3-mini-4k-instruct-gguf,a64113399c2f6b8ad3e11c394733a2ddadaa7f
 Qwen,Qwen/Qwen2.5-1.5B-Instruct-GGUF,91cad51170dc346986eccefdc2dd33a9da36ead9,qwen2.5-1.5b-instruct-q4_k_m.gguf,6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
 SmolLM,HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF,2d4a76a30b4af41ecd395c35725ac11688d4cfe4,smollm2-1.7b-instruct-q4_k_m.gguf,decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33
 TinyLlama,TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF,52e7645ba7c309695bec7ac98f4f005b139cf465,tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf,9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0
+BitNet,Tractorman/bitnet-b1.58-2B-4T-TQ2_0-GGUF,60fee1740fb3ff877f9fc2a08eb4285ad48fed4c,bitnet-b1.58-2B-4T-TQ2_0.gguf,da857a467da98d11fbaf6dd8776c472a047c3bcb5c42d2c6b6dcd96dfae06f51
+ERNIE,unsloth/ERNIE-4.5-0.3B-PT-GGUF,32b9743ef4cb56af53d71a6ab4b822d191ccb4fc,ERNIE-4.5-0.3B-PT-Q8_0.gguf,ca1655e92ce4f0d6d7df5a003dbbf95aaf8767d8afcc1f5b33f9ac8e9571673c
