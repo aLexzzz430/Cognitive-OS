@@ -1,0 +1,66 @@
+=== architecture ===
+ Title: Adaptive General Intelligence (AGI) Architecture for Cognitive OS
+
+
+The proposed AGI architecture for Cognitive OS, a local assistant, integrates a dynamic memory record, a flexible world model, and a robust planning and reasoning loop. The architecture is designed to adapt to new information, learn from outcomes, and maintain continuity through crashes.
+
+
+Memory Record and World Model:
+
+The memory record stores the assistant's knowledge, including the original trip plan, railway timetable, and user interactions. The world model represents the assistant's understanding of the environment, including railway schedules, tools, and user preferences. The memory record and world model are interconnected, allowing the assistant to reason based on both historical data and current context.
+ Written by [Your Name]
+
+The proposed AGI architecture for Cognitive OS, a local assistant, integrates a dynamic memory record, a flexible world model, and a robust planning and reasoning loop. The architecture is designed to adapt to new information, learn from outcomes, and maintain continuity through crashes.
+
+The memory record stores the assistant's knowledge, including the original trip plan, railway timetable, and user interactions. The world model represents the assistant's understanding of the environment, including railway schedules, tools, and user preferences. The memory record and world model are interconnected, allowing the assistant to reason based on both historical data and current context.
+
+Memory Record and World Model:
+
+The memory record is a structured database that stores information about the assistant's past interactions, decisions, and learned knowledge. It includes the original trip plan, railway timetable, and any updates or corrections. The world model is a representation of the assistant's understanding of the environment, including railway schedules, tools, and user preferences. It is continuously updated based on new information and user interactions.
+
+Planning and Reasoning Loop:
+
+The planning and reasoning loop is the core of the AGI architecture. It consists of three main components: decision-making, reasoning, and learning. The decision-making component uses the memory record and world model to generate a plan based on the user's request. The reasoning component evaluates the plan's feasibility and effectiveness, considering the updated railway timetable. The learning component updates the memory record and world model based on the outcomes of the plan execution.
+
+Tool Execution and Approval:
+
+The assistant executes plans using various tools, such as web browsers, APIs, and local applications. Each tool execution is evaluated based on predefined criteria, such as efficiency, accuracy, and user satisfaction. The assistant approves tool executions that meet the criteria and updates the memory record accordingly.
+
+Learning from Outcomes:
+
+The assistant learns from outcomes by updating the memory record and world model. It identifies patterns, trends, and correlations between actions and results, allowing it to refine its decision-making and reasoning processes.
+
+Coordination between Workers:
+
+The assistant can delegate tasks to multiple workers, such as web scraping, data analysis, and plan execution. Coordination between workers is achieved through a centralized scheduler that assigns tasks based on priority, availability, and expertise.
+
+Persistence through a Crash:
+
+The architecture ensures persistence through a crash by maintaining a backup of the memory record and world model. In case of a crash, the assistant can restore the backup and resume operations, minimizing data loss and downtime.
+
+Correction Walkthrough:
+
+When the railway corrects the timetable, the assistant updates the world model and re-evaluates the original trip plan. It then generates a new plan based on the updated timetable and user preferences. The assistant communicates the changes to the user, explaining the reasons behind the new plan and seeking user approval.
+
+Failure Mode:
+
+A potential failure mode is the inability to update the memory record and world model in real-time, leading to outdated information and incorrect decisions.
+
+Measurable Evaluation:
+
+The evaluability of the architecture can be measured by the accuracy of the assistant's decisions, user satisfaction, and the efficiency of the planning and reasoning loop.
+
+Smallest Prototype Worth Building:
+
+The smallest prototype worth building is a basic version of the AGI architecture, focusing on the memory record, world model, and planning and reasoning loop. This prototype can demonstrate the core functionality and provide valuable insights for further development.
+
+Distinguished Behavior:
+
+The proposed behavior of the AGI architecture distinguishes itself from observed results by its adaptability, learning capabilities, and persistence. It can handle unexpected changes, learn from outcomes, and maintain continuity through crashes, providing a more robust and reliable local assistant.
+=== handoff ===
+ 1. Memory should store `train_id`, `platform_info` (with fields for platform name, revision number), `booking_status`, and a timestamped log of world state changes to track the sequence of events accurately.
+
+2. The planner uses `platform_info` with the highest revision number as it represents the most current information; however, if revisions conflict without approval, both platforms' data should be considered for decision-making.
+
+3. Workers must exchange their latest `platform_info` and a timestamped log of actions taken to ensure they are working from synchronized world states post-restart.
+ Written by OpenAI.

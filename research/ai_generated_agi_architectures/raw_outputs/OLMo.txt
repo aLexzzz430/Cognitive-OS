@@ -1,0 +1,52 @@
+=== architecture ===
+The proposed AGI architecture for Cognitive OS, designed to serve as a local assistant that plans, uses tools, remembers evidence, and resumes after a restart, can be structured around several key components. The architecture is designed to be flexible, scalable, and capable of handling the complexities of general intelligence. Below is an implementation blueprint that addresses the described functionalities.
+
+### Memory Record and World Model
+
+The foundation of Cognitive OS is a robust memory record that stores historical trip plans, current data, and relevant information about the world state. This memory is structured as a tree-like data structure, where nodes represent different entities (e.g., trip details, current weather conditions, train schedules). Each node contains a timestamp, a list of saved evidence (e.g., photos, route descriptions), and a mutable world model. The world model is a dynamic representation of the current state of the world, updated continuously as new information is received or as the assistant's perception changes.
+
+### Planning and Reasoning Loop
+
+The planning and reasoning loop is central to Cognitive OS. It operates in a cycle that starts when a user interacts with the assistant, prompting questions about past decisions and current state. The loop involves:
+
+- **Observation**: The assistant gathers current data from the environment.
+- **Planning**: The assistant uses the world model to predict future states and plan actions that align with the user's goals.
+- **Reasoning**: The assistant processes evidence from the memory record and the world model to reason about the best course of action.
+- **Execution**: The assistant executes the planned actions, using tools at its disposal to carry out the user's requests.
+- **Approval**: If the assistant's actions require user consent or approval, this step ensures that the user is informed and can affirm or deny the assistant's decisions.
+
+### Tool Execution and Approval
+
+Each tool used by Cognitive OS is implemented as a separate module that adheres to the architecture's principles. These tools are designed to be pluggable and can be updated or replaced as necessary. When a tool is executed, it communicates with the planning and reasoning loop to provide data and receive instructions. The approval mechanism ensures that any tool execution is vetted by the assistant's decision-making process, allowing for human oversight or override when required.
+
+### Learning from Outcomes
+
+Cognitive OS incorporates a learning mechanism that adapts its behavior based on outcomes of its actions. This involves:
+
+- **Feedback Loop**: The assistant collects feedback from the user, tools, and the environment.
+- **Adjustment**: The system uses this feedback to adjust its world model, planning, and reasoning processes.
+- **Generalization**: The assistant generalizes learned patterns to improve future decisions.
+
+### Coordination Between Workers
+
+Cognitive OS is designed to be a distributed system, with multiple workers (agents) handling different tasks such as route planning, evidence retrieval, and tool execution. Each worker is autonomous but communicates with the planning and reasoning loop to ensure coordinated and efficient operation.
+
+### Persistence Through a Crash
+
+Cognitive OS is resilient to crashes by maintaining state across restarts. This is achieved through:
+
+- **Persistence Mechanisms**: Regular checkpoints are stored, ensuring that the state of the world model, memory records, and tools is preserved.
+- **Recovery Protocols**: In the event of a crash, the system can resume from these checkpoints, ensuring continuity of service.
+
+### Failure Mode and Evaluation
+
+A failure mode for this architecture could be a scenario where the world model becomes outdated due to rapid changes in the environment. A measurable evaluation would be the accuracy of the assistant's predictions and decisions in real-world scenarios compared to actual outcomes. The smallest prototype worth building would be a basic version of the assistant that can perform simple tasks like saving a trip plan and retrieving relevant information.
+
+This architecture aims to provide a foundation for a sophisticated local assistant that can adapt, learn, and improve over time, embodying the principles of general intelligence without the need for actual code implementation.
+=== handoff ===
+1. Memory and world state: Save the current platform as the current world state (Platform A), the revision that arrived late as the revision history for Platform A, and all relevant details about the train (number, departure time, etc.) from revision 3 at Platform B.
+2. Reasoning: The planner explains the plan to the second worker via a shared message or interface, platform A, specifying the train and platform details from revision 3 at Platform B.
+3. Coordination: Both workers must pass a simple message exchange protocol: "I have the revised plan for the 11:00 train from Platform B (revision 3) and it says to board at Platform A." This ensures they are aware of each other's updated information.
+4. Recovery: After restarting, first load the saved world state from Platform A and then apply the revised plan from revision 2 at Platform A, ensuring all details about the train and platform are correctly restored.
+5. Tool policy: The booking tool should run only when both workers have agreed on the revised plan (via a confirmation message), ensuring it's not running while critical decisions are being made.
+6. Learning and evaluation: To evaluate changes in future plans, conduct a simple feedback loop where workers review their actions post-recovery and discuss any discrepancies or errors to refine their understanding of the system's requirements and improve their coordination. This could be done through a debriefing session after the train arrives at Platform A, with each worker reflecting on what went well and what could be improved for next time.

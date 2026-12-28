@@ -1,0 +1,114 @@
+=== architecture ===
+### Concrete Engineering Proposal for Cognitive OS
+
+#### 1. Memory Record and World Model
+
+**Memory Record:**
+- **Data Structure:** Use a hierarchical data structure to store information about the user, the trip plan, and the railway corrections.
+- **Components:**
+  - **User Profile:** Contains details such as name, location, and preferences.
+  - **Trip Plan:** Stores the original plan, including the connection choices.
+  - **Railway Corrections:** Records the changes in the timetable.
+  - **Tool Usage:** Tracks the tools used and their effectiveness.
+  - **Evidence:** Stores any evidence gathered during the trip, such as photos or videos.
+
+**World Model:**
+- **Components:**
+  - **Environment:** Represents the physical world, including the user's location, the trip route, and the railway network.
+  - **Entities:** Includes objects and entities that interact with the user, such as trains, stations, and tools.
+  - **Actions:** Defines the user's actions and the actions of the entities in the environment.
+
+#### 2. Planning and Reasoning Loop
+
+**Planning and Reasoning:**
+- **Components:**
+  - **Goal Definition:** Defines the user's goal, such as reaching a destination.
+  - **Action Selection:** Determines the best actions to achieve the goal, considering the current state of the world model.
+  - **Tool Execution:** Executes the selected actions, using the tool model to determine the best tool to use.
+  - **Evidence Gathering:** Collects evidence to support the reasoning process.
+  - **Feedback Loop:** Continuously updates the world model based on the user's actions and the evidence gathered.
+
+#### 3. Tool Execution and Approval
+
+**Tool Execution:**
+- **Components:**
+  - **Tool Model:** Contains information about the tools available, their capabilities, and their limitations.
+  - **Tool Execution:** Determines the best tool to use for a given action, considering the current state of the world model and the user's preferences.
+  - **Tool Approval:** Ensures that the tool is approved before execution, based on the user's preferences and the tool's capabilities.
+
+#### 4. Learning from Outcomes
+
+**Learning:**
+- **Components:**
+  - **Feedback Mechanism:** Tracks the user's actions and the outcomes of those actions.
+  - **Learning Model:** Uses the feedback to update the world model and the tool model, improving the planning and reasoning loop.
+  - **Reinforcement Learning:** Uses reinforcement learning to optimize the actions based on the outcomes.
+
+#### 5. Coordination Between Workers
+
+**Coordination:**
+- **Components:**
+  - **Worker Model:** Represents the workers involved in the trip, such as the railway and the user.
+  - **Worker Interaction:** Manages the interactions between the user and the workers, ensuring that the user's goals are achieved.
+  - **Worker Approval:** Ensures that the workers' actions are approved, based on the user's preferences and the worker's capabilities.
+
+#### 6. Persistence Through a Crash
+
+**Persistence:**
+- **Components:**
+  - **Data Backup:** Regularly backs up the memory record and world model to ensure that the data is not lost in case of a crash.
+  - **Recovery Mechanism:** Provides a mechanism to recover the data from the backup, ensuring that the user's progress is not lost.
+  - **Restart Mechanism:** Allows the user to restart the trip from the last saved state, ensuring that the user's progress is not lost.
+
+#### 7. Failure Mode and Measurable Evaluation
+
+**Failure Mode:**
+- **Component:**
+  - **Tool Failure:** If a tool is not available or is not approved, the user may not be able to execute the action.
+  - **Action Failure:** If an action is not selected or is not approved, the user may not be able to achieve the goal.
+
+**Measurable Evaluation:**
+- **Evaluation Metric:** The evaluation metric is the number of successful actions taken by the user.
+- **Evaluation Criteria:** The user is considered successful if they achieve their goal, regardless of the number of actions taken.
+
+#### 8. Smallest Prototype Worth Building
+
+**Prototype:**
+- **Components:**
+  - **Memory Record:** A simple data structure to store the user's profile, trip plan, and railway corrections.
+  - **World Model:** A simple environment model to represent the user's location, the trip route, and the railway network.
+  - **Tool Model:** A simple tool model to represent the available tools and their capabilities.
+  - **Tool Execution:** A simple tool execution mechanism to determine the best tool to use for a given action.
+  - **Tool Approval:** A simple tool approval mechanism to ensure that the tool is approved before execution.
+  - **Feedback Mechanism:** A simple feedback mechanism to track the user's actions and the outcomes of those actions.
+  - **Learning Model:** A simple learning model to update the world model and the tool model based on the feedback.
+  - **Worker Model:** A simple worker model to represent the workers involved in the trip.
+  - **Worker Interaction:** A simple worker interaction mechanism to manage the interactions between the user and the workers.
+  - **Worker Approval:** A simple worker approval mechanism to ensure that the workers' actions are approved.
+  - **Data Backup:** A simple data backup mechanism to store the memory record and world model.
+  - **Recovery Mechanism:** A simple recovery mechanism to recover the data from the backup.
+  - **Restart Mechanism:** A simple restart mechanism to allow the user to restart the trip from the last saved state.
+
+This prototype is a minimal implementation that can be built and tested to evaluate the effectiveness of the Cognitive OS architecture.
+=== handoff ===
+1. Memory fields:
+   - `train_schedule`: A list of all train schedules with platforms and revisions.
+   - `current_revision`: The current revision number for a specific platform.
+
+2. Reasoning:
+   - Platform A is the current platform because it has the most recent (revision 3) plan that was saved before any restarts occurred.
+   - Platform B is not the current platform because its plan was saved after the first restart, making it outdated.
+
+3. Coordination:
+   - The two workers must pass their plans to each other for coordination and verification purposes.
+
+4. Recovery:
+   - After a restart, the system should reconstruct the train schedule by merging all available revisions from platforms A and B.
+   - If there are multiple versions of the same plan on different platforms, the most recent version is considered current.
+
+5. Tool policy:
+   - Booking tools can run whenever they need to make decisions based on the current train schedule without waiting for approval or coordination with other workers.
+
+6. Learning and evaluation:
+   - Feedback changes future plans by updating the `current_revision` field in the memory.
+   - To test this change, a new simulation could be run where the system is restarted after an update to the `current_revision` field, ensuring that the booking tools make decisions based on the most recent plan.

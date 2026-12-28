@@ -1,0 +1,221 @@
+=== architecture ===
+Proposal for an Implementable AGI Architecture for Cognitive OS:
+
+### Memory Record and World Model
+
+1. **Memory Record**:
+   - **Description**: A memory record is a structured data structure that stores information about the state of the system. It can include variables, constants, and other data structures.
+   - **Structure**:
+     - **Data**: A list of variables that represent the current state of the system.
+     - **Variables**: A list of variables that represent the current state of the system.
+     - **Constants**: A list of constants that represent the current state of the system.
+     - **Other Data**: A list of other data structures that represent the current state of the system.
+   - **Usage**:
+     - **Usage**: The memory record is used to store information about the system's current state.
+   - **Example**:
+     ```python
+     def memory_record(self, state):
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current state
+         state = state.copy()
+         # Store the current
+=== handoff ===
+Designing a small, local cognitive architecture for AGI research involves several key components. Here's a detailed design that can be implemented this week:
+
+### Memory and World State
+1. **Name the exact fields to save:**
+   - Platform A (train)
+   - Platform B (platform)
+   - Revision 1 (plan)
+   - Revision 2 (booking)
+   - Revision 3 (platform B)
+   - Revision 4 (restart)
+
+### Reasoning
+2. **Which platform explains the plan and which is current? Why?**
+   - Platform A (train) explains the plan, while Platform B (platform) is current.
+   - The reason for this is that the train has just arrived at Platform A, so it explains the plan.
+
+3. **Why?**
+   - This is to ensure that the plan is accurate and up-to-date. If the platform B (platform) is not current, it would explain a different scenario than if the platform A (train) was correct.
+
+### Coordination
+4. **What must the two workers pass to each other?**
+   - Platform A (train) and Platform B (platform) must pass information to each other.
+   - The reason for this is that the train has just arrived at Platform A, so it explains the plan.
+
+5. **How do you reconstruct this after restart?**
+   - After a restart, older revision 2, platform A, arrives late.
+   - This means that the current platform B (platform) is not correct. The workers must pass information to each other to ensure that the correct platform B (platform) is used.
+
+### Recovery
+6. **How do you reconstruct this after restart?**
+   - After a restart, the workers can use the latest revision 2, platform A, for the same train.
+   - This means that the current platform B (platform) is correct and the workers must pass information to each other to ensure that the correct platform B (platform) is used.
+
+### Tool Policy
+7. **When may a booking tool run?**
+   - Booking tools can run when they are needed, such as when there is a need for a train or when there is a change in the current platform.
+   - The reason for this is that booking tools need to be able to update their plans based on new information.
+
+### Learning and Evaluation
+8. **What feedback changes future plans and how would you test the change?**
+   - Booking tools can use feedback from other tools, such as the train schedule or the current platform, to make better decisions about which platform B (platform) is correct.
+   - To test this change, one could create a new plan that uses the latest revision 2, platform A, for the same train and then compare it with the old
