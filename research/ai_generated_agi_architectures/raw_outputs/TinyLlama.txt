@@ -1,0 +1,103 @@
+=== architecture ===
+Introduction
+
+The CoGNITIVE OS (Coog) is a local assistant that plans, uses tools, remembers evidence, and resumes after a restart. Coog is designed to be general-purpose, research-oriented, and implementable. The goal of Coog is to provide a platform for exploring and developing general intelligence, which is a research goal, not an achieved result.
+
+Architecture
+
+Coog is designed to be an AGI architecture, which means it has a general-purpose, modular, and extensible design. The architecture is composed of three main components: memory, planning, and reasoning.
+
+Memory
+
+Coog's memory is a distributed, decentralized, and persistent database. The memory is designed to be scalable, fault-tolerant, and secure. The memory is designed to store information about the user's preferences, goals, and experiences. The memory is designed to be modular, extensible, and scalable.
+
+Planning
+
+Coog's planning component is designed to be modular, extensible, and scalable. The planning component is designed to be a black-box, which means it does not interact with the user's environment. The planning component is designed to be general, modular, and extensible.
+
+Reasoning
+
+Coog's reasoning component is designed to be modular, extensible, and scalable. The reasoning component is designed to be a black-box, which means it does not interact with the user's environment. The reasoning component is designed to be general, modular, and extensible.
+
+Tool Execution and Approval
+
+Coog's tool execution and approval component is designed to be modular, extensible, and scalable. The tool execution and approval component is designed to be a black-box, which means it does not interact with the user's environment. The tool execution and approval component is designed to be general, modular, and extensible.
+
+Learning from Outcome
+
+Coog's learning from outcome component is designed to be modular, extensible, and scalable. The learning from outcome component is designed to be a black-box, which means it does not interact with the user's environment. The learning from outcome component is designed to be general, modular, and extensible.
+
+Coordination Between Workers
+
+Coog's coordination between workers component is designed to be modular, extensible, and scalable. The coordination between workers component is designed to be a black-box, which means it does not interact with the user's environment. The coordination between workers component is designed to be general, modular, and extensible.
+
+Failure Mode
+
+Coog's failure mode is designed to be measurable. The failure mode is designed to be a black-box, which means it does not interact with the user's environment. The failure mode is designed to be general, modular, and extensible.
+
+Evaluation
+
+The evaluation of Coog's architecture is based on the following criteria:
+
+1. Scalability: Coog's architecture is designed to be scalable, fault-tolerant, and secure.
+
+2. Modularity: Coog's architecture is designed to be modular, extensible, and scalable.
+
+3. Extensibility: Coog's architecture is designed to be extensible, scalable, and fault-tolerant.
+
+4. Generality: Coog's architecture is designed to be general-purpose, research-oriented, and implementable.
+
+5. Implementability: Coog's architecture is designed to be implementable, modular, extensible, and scalable.
+
+6. Evaluation of the failure mode: Coog's failure mode is designed to be measurable, general, modular, extensible, and scalable.
+
+7. Evaluation of the planning component: Coog's planning component is designed to be modular, extensible, and scalable.
+
+8. Evaluation of the reasoning component: Coog's reasoning component is designed to be modular, extensible, and scalable.
+
+9. Evaluation of the tool execution and approval component: Coog's tool execution and approval component is designed to be modular, extensible, and scalable.
+
+10. Evaluation of the learning from outcome component: Coog's learning from outcome component is designed to be modular, extensible, and scalable.
+
+11. Evaluation of the coordination between workers component: Coog's coordination between workers component is designed to be modular, extensible, and scalable.
+
+12. Evaluation of the failure mode: Coog's failure mode is designed to be measurable, general, modular, extensible, and scalable.
+
+Conclusion
+
+Coog's architecture is designed to be general-purpose, research-oriented, and implementable. The architecture is designed to be modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture is designed to be general-purpose, research-oriented, implementable, modular, extensible, scalable, fault-tolerant, and secure. The architecture
+=== handoff ===
+1. Memory and World State:
+- Name the exact fields to save: "plan_id", "train_number", "platform", "start_time", "end_time", "booking_date"
+- Reasoning: The plan is for a 11:00 train from platform A to B, arriving at platform B late. The booking date is not specified.
+
+2. Reasoning:
+- Which platform explains the plan and which is current? Why?: The plan is for a 11:00 train from platform A to B, arriving at platform B late. The booking date is not specified.
+The booking date is not specified because it does not affect the current state of the world.
+
+3. Coordination:
+- What must the two workers pass to each other? Why?: The two workers need to save their respective plan_ids and start_times.
+This is necessary for coordinating the plan execution.
+
+4. Recovery:
+- How do you reconstuct this after restart? Why?: After restart, the plan_id of the earlier revision (revision 2) arrives late. The booking date is not specified.
+The plan_id of the later revision (revision 3) arrives early.
+
+5. Tool Policy:
+- When may a booking tool run? Why?: The booking tool must be able to execute the plan, which requires saving the plan_ids and start_times.
+This is necessary for ensuring that the plan is executed correctly.
+
+6. Learning and Evaluation:
+- What feedback changes future plans and how would you test the change? Why?: The feedback from the two workers (revision 1 and revision 3) indicates that the plan needs to be updated.
+The feedback suggests that the plan should be executed with a later start_time, which is reflected in the plan_id of revision 2.
+This feedback change would require updating the plan_ids and start_times of the later revision (revision 3).
+
+Implementable choices:
+- Plan_id: A unique identifier for each plan.
+- Start_time: The earliest possible time that a train can depart from platform A to B.
+- End_time: The latest possible time that a train can arrive at platform B from A.
+- Booking_date: The date and time when the booking was made, which is not specified in this example.
+- Platform: The name of the platform where the train departs or arrives.
+- Revision 1: The first revision of the plan.
+- Revision 2: The second revision of the plan.
+- Revision 3: The third revision of the plan.

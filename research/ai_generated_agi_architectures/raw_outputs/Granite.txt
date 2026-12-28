@@ -1,0 +1,52 @@
+=== architecture ===
+Title: Implementable AGI Architecture for Cognitive OS
+
+1. Memory Record and World Model:
+   - The Cognitive OS will maintain a comprehensive memory record of user interactions, tool usage, and relevant information. This memory will be stored in a structured format, enabling efficient retrieval and updating.
+   - A world model will be developed to represent the user's environment, including relevant entities, objects, and their relationships. This model will be continuously updated based on user interactions and tool usage.
+
+2. Planning and Reasoning Loop:
+   - The system will employ a multi-agent approach, where multiple reasoning agents collaborate to plan and reason. Each agent will specialize in specific domains, such as scheduling, decision-making, and knowledge representation.
+   - The agents will engage in a continuous dialogue, exchanging information and insights to generate a comprehensive plan. They will utilize various reasoning techniques, including logical deduction, probabilistic reasoning, and reinforcement learning.
+
+3. Tool Execution and Approval:
+   - When a tool is requested, the system will evaluate its suitability based on predefined criteria. Each tool will have associated attributes, such as accuracy, reliability, and relevance.
+   - The system will consult with relevant agents to determine if the tool is appropriate for the given task. If approved, the tool will be executed, and its output will be recorded for future reference.
+
+4. Learning from Outcomes:
+   - The Cognitive OS will incorporate a feedback loop to continuously learn from the outcomes of its actions. Each tool's output will be analyzed, and the system will update its knowledge base accordingly.
+   - The system will employ machine learning algorithms to identify patterns, correlations, and insights from the collected data. This will enable it to refine its decision-making process over time.
+
+5. Coordination between Workers:
+   - The system will utilize a distributed architecture, where multiple reasoning agents work in parallel to achieve a common goal. Each agent will have a specific responsibility, such as planning, tool selection, or evidence retrieval.
+   - The agents will communicate and coordinate with each other using a standardized interface, ensuring seamless integration and collaboration.
+
+6. Persistence through a Crash:
+   - To ensure persistence, the Cognitive OS will employ a robust checkpointing mechanism. At regular intervals, the system will save its state, including the memory record, world model, and reasoning progress.
+   - In the event of a crash, the system will resume from the last checkpoint, allowing it to continue its operations seamlessly.
+
+Correction Scenario:
+- When the railway corrects the timetable for the trip plan, the system will receive the updated information.
+- The system will compare the corrected timetable with the one initially chosen and evaluate the reasons for the previous choice.
+- It will analyze the user's preferences, constraints, and the available options to determine if the chosen connection would still be suitable.
+- The system will present the user with two questions: "Why did you choose that connection at the time?" and "Would you still choose it using what we know today?"
+- The system will provide a detailed explanation of the reasoning behind the previous choice and assess the impact of the timetable correction on the decision-making process.
+
+Failure Mode:
+- A potential failure mode could be the system failing to update the world model with new information, leading to outdated or incorrect assumptions.
+
+Measurable Evaluation:
+- The system will measure the accuracy of its predictions and decision-making by comparing its outputs with ground truth data.
+
+Smallest Prototype:
+- The smallest prototype worth building would be a simplified version of the Cognitive OS that can handle basic tasks such as scheduling and decision-making based on predefined rules and a limited set of tools.
+
+Distinguished Behavior:
+- The proposed behavior of the Cognitive OS will involve continuous learning, adaptation, and collaboration between reasoning agents, while maintaining persistence through checkpointing. This will enable the system to handle complex tasks, learn from its experiences, and provide accurate and relevant information to the user.
+=== handoff ===
+1. Memory and world state: Save train ID, platform number, revision number, arrival time.
+2. Reasoning: Platform A explains the plan; Platform B is current when receiving revision 3.
+3. Coordination: Workers pass revision number to each other for synchronization.
+4. Recovery: After restart, load latest saved revision from memory.
+5. Tool policy: Booking tool can run after platform B confirms receipt of revision 3.
+6. Learning and evaluation: Collect user feedback; test changes by running simulations with different inputs.

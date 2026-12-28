@@ -1,0 +1,10 @@
+model,repository,revision,filename,sha256
+Granite,ibm-granite/granite-4.0-1b-GGUF,638f3dd95f5183fadecdc7b57064b5f7eb6f8b87,granite-4.0-1b-Q4_K_M.gguf,22ec0f9cc99a90185312de3c882c84e7bd6789bdd050389844380a01a831d7f1
+Danube,h2oai/h2o-danube3-500m-chat-GGUF,73d306884d4f4ed09fa6d146fe3260e3b739dc74,h2o-danube3-500m-chat-Q4_K_M.gguf,021f78849c5670ecb2aa4cd7c5972eee0a3c9e41e33e5902c408a2ab989f0b43
+MiniCPM,mradermacher/MiniCPM4-0.5B-GGUF,232b2c20f1350b2dc667684f88c0737d7a070c2f,MiniCPM4-0.5B.Q4_K_M.gguf,c77c0e149683e2d29c5537128b7679fa7e3c6205c91021dc11f465b9424ac231
+Ministral,unsloth/Ministral-3-3B-Instruct-2512-GGUF,7564922f37fa5bbb62b87f09a55c12f1f91d7a6a,Ministral-3-3B-Instruct-2512-Q4_K_M.gguf,fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4
+OLMo,allenai/OLMo-2-0425-1B-Instruct-GGUF,62f8c199538474c3e33ed5d7e0580abd66686a27,OLMo-2-0425-1B-Instruct-Q4_K_M.gguf,abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6
+Phi,microsoft/Phi-3-mini-4k-instruct-gguf,a64113399c2f6b8ad3e11c394733a2ddadaa7f33,Phi-3-mini-4k-instruct-q4.gguf,8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef
+Qwen,Qwen/Qwen2.5-1.5B-Instruct-GGUF,91cad51170dc346986eccefdc2dd33a9da36ead9,qwen2.5-1.5b-instruct-q4_k_m.gguf,6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+SmolLM,HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF,2d4a76a30b4af41ecd395c35725ac11688d4cfe4,smollm2-1.7b-instruct-q4_k_m.gguf,decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33
+TinyLlama,TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF,52e7645ba7c309695bec7ac98f4f005b139cf465,tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf,9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0

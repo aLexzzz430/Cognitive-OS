@@ -1,0 +1,80 @@
+=== architecture ===
+### **Cognitive OS AGI Architecture for Trip Planning**
+*(Local Assistant with Dynamic Reasoning & Memory)*
+
+#### **Core Components**
+1. **Memory Record & World Model**
+   - A **temporal knowledge graph** stores trip details (departure times, connections, costs) with timestamps, alongside metadata (e.g., "updated by railway correction"). Evidence is tagged with confidence scores (e.g., "original plan: 95% reliable").
+   - The world model is a **probabilistic graph** of constraints (e.g., "train X now has a 10% delay risk"). Updates propagate via a **conflict-free replicated log (CRDT)** for crash resilience.
+
+2. **Planning & Reasoning Loop**
+   - A **multi-agent planner** (e.g., two workers: *Optimizer* and *Constraint-Solver*) iterates:
+     - *Optimizer* evaluates new data (e.g., corrected timetable) against past preferences (e.g., "prefer direct routes").
+     - *Constraint-Solver* checks feasibility with the world model (e.g., "new connection requires 2-hour buffer").
+   - **Disagreements** trigger a **meta-reasoning step** where the assistant asks the user: *"Why did you prefer this route originally?"* to align with intent.
+
+3. **Tool Execution & Approval**
+   - Tools (e.g., railway API) are **sandboxed** with versioned contracts. Approvals are logged as:
+     - *"Tool X returned Y; confidence: 80%; evidence: [query, response]."*
+   - **Failure mode**: If a tool returns inconsistent data (e.g., conflicting schedules), the assistant flags it as *"ambiguous"* and pauses execution until resolved.
+
+4. **Learning from Outcomes**
+   - After a trip, the system records:
+     - *"Actual result: Arrived 30 mins late; reason: Train X’s delay (confidence: 70%)."*
+   - It updates the world model (e.g., "Train X now has a 15% delay risk") and adjusts future plans accordingly.
+
+5. **Persistence & Crash Recovery**
+   - Memory is stored in a **durable log** (e.g., SQLite + crash recovery). On restart, the assistant:
+     - Reconstructs the trip plan from the log.
+     - Resumes with the last known state (e.g., "Last updated: 2024-02-20 14:30; pending: railway correction").
+
+---
+
+### **Walkthrough: Railway Timetable Correction**
+1. **User asks**: *"Why did you choose that connection?"*
+   - The assistant retrieves the memory record:
+     - *"Original plan: Connection A (depart 10:00, arrive 12:30); confidence: 95%; reason: shortest duration."*
+   - It displays the reasoning and asks: *"Would you still choose it now?"*
+
+2. **User responds**: *"No, the new connection is better."*
+   - The planner:
+     - Updates the world model with the corrected timetable.
+     - Resolves the conflict by selecting the new connection (with updated confidence: *"New connection B: 90% reliable"*).
+   - The memory record now includes: *"Revised plan: Connection B; reason: updated data."*
+
+---
+### **Failure Mode**
+- **Double-Spend Risk**: If the assistant approves two conflicting tools (e.g., one API says "train X departs at 10:00," another says "10:05"), it flags the inconsistency and asks the user to resolve it.
+
+### **Measurable Evaluation**
+- **Accuracy Rate**: % of plans that match user intent after corrections (e.g., 92% for trip plans with railway updates).
+
+### **Smallest Prototype**
+- A **monolithic version** of the planner with:
+  - A SQLite log for memory.
+  - A single agent (no meta-reasoning).
+  - Hardcoded world model (no probabilistic updates).
+  - Tools: A mock railway API and a user prompt interface.
+
+---
+**Key Distinction**: The assistant’s behavior is *intent-aligned* (asks for clarification) rather than *observation-driven* (assumes user’s last choice is correct). This ensures robustness against errors.
+=== handoff ===
+1. **Memory & world state**: Track these fields:
+   - *Train ID*, *platform (A/B)*, *revision number*, *timestamp*, *approval status* (unapproved/approved), *worker assigned*.
+
+2. **Reasoning**: The plan is explained by the **latest revision** (3) for platform B, since it’s newer and hasn’t been overridden. Platform A’s revision 2 is current only if explicitly approved or if no conflicting higher-revision entry exists.
+
+3. **Coordination**: Workers pass:
+   - *Current train state* (e.g., “Train X: Revision 3, Platform B, Unapproved”).
+   - *Conflict flag*: If a worker detects a newer revision for their platform, they notify the other to resolve it.
+
+4. **Recovery**: After restart, reconstruct by replaying:
+   - The last approved plan (if any) + all pending revisions (e.g., 2 for A, 3 for B).
+   - Use timestamps to order events: “Revision 3 arrived at 10:59; Revision 2 arrived at 11:05.”
+
+5. **Tool policy**: Booking tool runs only if:
+   - The plan is *conflict-free* (no newer revision exists for its platform) and *approved by a supervisor* (e.g., human or higher-tier agent).
+
+6. **Learning/evaluation**:
+   - **Feedback**: If a booking fails due to conflicts, log *“Revision X was ignored because Y”*. Adjust future plans to prioritize revisions with fewer conflicts.
+   - **Test change**: Simulate a restart where revision 2 arrives late—measure if the system now defaults to the newer revision (3) for platform B or flags both as invalid.

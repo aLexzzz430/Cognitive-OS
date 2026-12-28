@@ -1,0 +1,46 @@
+=== architecture ===
+An AGI architecture for Cognitive OS, a local assistant that plans, uses tools, remembers evidence and resumes after a restart, can be proposed as follows:
+
+1. Memory Record: The assistant's memory record should be a knowledge graph that stores information about the world, including the current state of the system, the user's preferences, and the user's past interactions. This graph should be structured in a way that allows for efficient querying and retrieval of information.
+
+2. World Model: The world model should be a representation of the current state of the system, including the user's preferences, the current weather, the current time, and any other relevant information. This model should be updated in real-time as new information becomes available.
+
+3. Planning and Reasoning Loop: The planning and reasoning loop should be a set of algorithms that allow the assistant to reason about the world and plan its actions. This loop should be able to handle uncertainty and ambiguity, and should be able to adapt to new information.
+
+4. Tool Execution and Approval: The assistant should be able to execute tools and commands, and should be able to receive approval from the user before executing any action. This approval should be based on the assistant's understanding of the user's preferences and goals.
+
+5. Learning from Outcomes: The assistant should be able to learn from its outcomes, and should be able to adapt to new information and new situations. This learning should be based on the assistant's understanding of the user's preferences and goals.
+
+6. Coordination between Workers: The assistant should be able to coordinate with other workers, such as other assistants or external systems, to achieve its goals. This coordination should be based on the assistant's understanding of the user's preferences and goals.
+
+7. Persistence through a Crash: The assistant should be able to persist through a crash, and should be able to recover from any errors or failures. This persistence should be based on the assistant's understanding of the user's preferences and goals.
+
+8. Failure Mode: One failure mode that the assistant should be designed to handle is a failure to update the world model or the memory record. This failure should be based on the assumption that the assistant will encounter new information or new situations that will require it to update its knowledge graph or memory record.
+
+9. Measurable Evaluation: The assistant should be evaluated based on its ability to achieve its goals and to meet the user's needs. This evaluation should be based on metrics such as accuracy, efficiency, and user satisfaction.
+
+10. Smallest Prototype Worth Building: The smallest prototype worth building should be a simple assistant that can perform basic tasks, such as scheduling a trip or setting an alarm. This prototype should be able to demonstrate the basic functionality of the assistant, and should be able to be expanded and improved upon as the assistant is developed.
+=== handoff ===
+1. Memory and world state: 
+   - Platform A's current plan
+   - Platform B's current plan
+   - Train schedule (train number, departure time)
+
+2. Reasoning: 
+   - Platform A explains the plan because it has the most recent information about the train's arrival time.
+   - Platform B is current because it needs to know which platform to use for the next step in the plan.
+
+3. Coordination: 
+   - The two workers must pass a message that includes their plans and the train schedule.
+   - They should agree on a common identifier (e.g., "train_1") before sending messages.
+
+4. Recovery: 
+   - After restart, they can use the last known plan from revision 3 to start over.
+   - If there's no previous plan, they can generate one based on their current plans and the train schedule.
+
+5. Tool policy: 
+   - A booking tool should run when a worker receives an update that changes its plan (e.g., platform B is now current).
+
+6. Learning and evaluation: 
+   - Feedback for changing future plans could come from workers who receive new information about the train's arrival time or other factors.
+   - Testing would involve verifying that the system can handle different scenarios, such as multiple trains arriving at different times or unexpected changes in the plan.
