@@ -1,0 +1,56 @@
+{
+  "key": "smol",
+  "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+  "url": "https://modelscope.cn/models/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/master/smollm2-1.7b-instruct-q4_k_m.gguf",
+  "revision": "efe21d251ed8ef07a1ff04356d76d08e03e6c193",
+  "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "size": 1055609536,
+  "startedUTC": "2026-12-29T10:19:43.413Z",
+  "finishedUTC": "2026-12-29T10:19:45.087Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "ChatML",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"memory\",\n    \"planning\": \"planning\",\n    \"learning\": \"learning\",\n    \"tools\": \"tools\",\n    \"world\": \"world\",\n    \"governance\": \"governance\",\n    \"evaluation\": \"evaluation\",\n    \"persistence\": \"persistence\",\n    \"orchestration\": \"orchestration\",\n    \"feasibility\": \"feasibility\",\n    \"insight\": \"insight\",\"move\": \"RR\",\n    \"replace\": \"RC\",\n    \"rename\": \"CR\",\n    \"policy\": \"RR\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:20:52.961Z",
+      "finishedUTC": "2026-12-29T10:20:55.812Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "Engineering Memo: Cognitive OS, Local Runtime for Agent\n\nIntroduction\n\nWe are building Cognitive OS, a local runtime for an agent that plans, remembers, and improves across many tasks on the path toward AGI. Our goal is to create a system that can learn from mistakes without overriding human control.\n\nExample: Agent Crashes\n\nConsider an agent that verifies a video, crashes, and then a human moves a shot and its captions one second later. The pictures have not changed, but the agent's timing certificate is for absolute timestamps. How should the agent resume and decide what still needs checking before it asks the human to approve a new export?\n\nRecords on Disk\n\nThe agent's records on disk are a set of timestamps, a set of tasks, and a set of states. Each task is a set of states that the agent needs to check. The agent's state is a set of tasks that it needs to check.\n\nRepresentation of the World\n\nThe agent represents the world as a set of states, a set of tasks, and a set of actions. Each state is a set of timestamps. Each task is a set of states. Each action is a set of states.\n\nPlanning Loop\n\nThe planning loop is a set of tasks that the agent needs to check. The agent checks each task in the planning loop and updates the state. The agent checks each state in the planning loop and updates the state.\n\nTools\n\nThe agent has a set of tools that it can use to check states. The agent has a set of tools that it can use to check tasks. The agent has a set of tools that it can use to check states and tasks.\n\nWorkers Share Work\n\nWorkers share work by checking states and tasks. Workers share work by checking states and tasks.\n\nRule for Learning from Mistakes\n\nThe agent should not learn from mistakes without overriding human control. The agent should not learn from mistakes without overriding human control.\n\nFailure Test\n\nThe failure test is a metric that measures the agent's performance. The failure test is a metric that measures the agent's performance.\n\nImplementation Tradeoff\n\nThe implementation tradeoff is a metric that measures the agent's performance. The implementation tradeoff is a metric that measures the agent's performance.\n\nSpecific Data and Operations\n\nThe agent can use the following data and operations:\n\n- States: a set of timestamps\n- Tasks: a set of states\n- Actions: a set of states\n- States and tasks: a set of"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:20:56.134Z",
+      "finishedUTC": "2026-12-29T10:20:56.404Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n\t\"move\": \"RR\",\n\t\"replace\": \"CR\",\n\t\"rename\": \"CC\",\n\t\"policy\": \"RR\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:20:56.766Z",
+      "finishedUTC": "2026-12-29T10:20:57.085Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n\t\"policy\": \"RR\",\n\t\"rename\": \"RR\",\n\t\"replace\": \"RR\",\n\t\"move\": \"RR\"\n}"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "key": "tiny",
+  "repo": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+  "url": "https://modelscope.cn/models/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/master/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+  "revision": "4ac8e0774db735e3a3990052d5e25c2b166eca69",
+  "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+  "size": 668788096,
+  "startedUTC": "2026-12-29T10:20:04.341Z",
+  "finishedUTC": "2026-12-29T10:20:05.228Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"store\",\n    \"planning\": \"plan\",\n    \"learning\": \"learn\",\n    \"tools\": \"tool\",\n    \"world\": \"world\",\n    \"governance\": \"check\",\n    \"evaluation\": \"eval\",\n    \"persistence\": \"persist\",\n    \"orchestration\": \"orch\",\n    \"feasibility\": \"feas\",\n    \"insight\": \"insight\",\n    \"move\": \"RR\",\n    \"replace\": \"RC\",\n    \"rename\": \"RR\",\n    \"policy\": \"CC\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:21:00.570Z",
+      "finishedUTC": "2026-12-29T10:21:02.517Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "Engineering Memo to Developer:\n\nCognitive OS is a local runtime for an agent that plans, remembers, and improves across many tasks on the path toward AGI. The first version of Cognitive OS will be built on one laptop this week.\n\nExample Concrete Example:\n\nLet's say an agent is tasked with verifying a video. The agent has been trained to recognize the video's content and to identify any anomalies or inconsistencies. The agent has also been trained to identify the video's frame rate, resolution, and color space.\n\nThe agent's first task is to verify the video's frame rate. The agent uses its knowledge of the video's content to identify the frame rate as 24 frames per second. The agent then uses its knowledge of the video's resolution to identify the frame rate as 24000 frames per second.\n\nThe agent's second task is to verify the video's color space. The agent uses its knowledge of the video's content to identify the color space as sRGB. The agent then uses its knowledge of the video's color space to identify the color space as Adobe RGB.\n\nThe agent's third task is to verify the video's resolution. The agent uses its knowledge of the video's content to identify the resolution as 1920x1080. The agent then uses its knowledge of the video's resolution to identify the resolution as 1920x1080p.\n\nThe agent's fourth task is to verify the video's frame rate. The agent uses its knowledge of the video's content to identify the frame rate as 24 frames per second. The agent then uses its knowledge of the video's frame rate to identify the frame rate as 24000 frames per second.\n\nThe agent's fifth task is to verify the video's color space. The agent uses its knowledge of the video's content to identify the color space as sRGB. The agent then uses its knowledge of the video's color space to identify the color space as Adobe RGB.\n\nThe agent's sixth task is to verify the video's resolution. The agent uses its knowledge of the video's content to identify the resolution as 1920x1080. The agent then uses its knowledge of the video's resolution to identify the resolution as 1920x1080p.\n\nThe"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:02.994Z",
+      "finishedUTC": "2026-12-29T10:21:03.259Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n    \"move\": \"RR\",\n    \"replace\": \"RC\",\n    \"rename\": \"RR\",\n    \"policy\": \"RR\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:03.716Z",
+      "finishedUTC": "2026-12-29T10:21:03.958Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n    \"policy\": \"RR\",\n    \"rename\": \"RR\",\n    \"replace\": \"RR\",\n    \"move\": \"RR\"\n}"
+    }
+  ]
+}

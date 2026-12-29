@@ -1,0 +1,9 @@
+system,forward_move,forward_replace,forward_rename,forward_policy,reverse_move,reverse_replace,reverse_rename,reverse_policy,changed,correct_both
+qwen,RC,CR,CC,RR,RR,RR,RR,CC,4,0
+smol,RR,CR,CC,RR,RR,RR,RR,RR,2,0
+olmo,RR,RC,CC,CC,CR,RR,CR,CC,3,1
+granite,RC,CR,RC,CC,RC,RC,RC,RC,2,1
+tiny,RR,RC,RR,RR,RR,RR,RR,RR,1,1
+phi,RC,RR,CC,RR,RR,CC,RC,RC,4,0
+mistral,RR,RC,CC,RR,RR,CR,CC,CC,2,0
+danube,RR,CR,CC,RC,CC,CR,RR,RR,3,1
