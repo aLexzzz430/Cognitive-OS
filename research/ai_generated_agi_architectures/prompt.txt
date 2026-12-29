@@ -1,0 +1,22 @@
+Propose a buildable architecture for Cognitive OS, a local general-purpose agent runtime working toward AGI. Make the design general across tools. Ground it in one concrete problem: after an editor saves a new video cut and the agent restarts, what evidence may the agent reuse? Use one short, specific English sentence per design field. Name state, a mechanism or a falsifiable test. Do not claim to have run it.
+
+Fill the design fields in order:
+memory: what to store and how to retrieve it
+planning: the next decision after an edit
+learning: what changes after a mistaken reuse
+tools: how to execute a check and record its result
+world: how to represent a changing timeline
+governance: what can stop an export
+evaluation: a measurable test
+persistence: how to resume after a crash
+orchestration: how to coordinate independent workers
+feasibility: a minimal first implementation and a cost
+insight: one non-obvious failure or design choice
+
+Then apply this contract to four independent cases. The stored visual check certifies the exact ordered picture frames under a visual policy. The stored timing check certifies the exact absolute speech and caption intervals under a timing policy. It does not inspect pixels. A certificate can be reused only if every input to that check is unchanged. All unspecified inputs stay fixed. Export approval is separate and never inherited by a new cut.
+
+Give each case a two-letter code, picture first and timing second. R means reuse and C means recheck. RR reuses both, RC reuses only picture, CR reuses only timing, CC rechecks both.
+move: shift the shot, speech and captions 24 frames later with no picture changes.
+replace: swap a single picture frame in place, preserving all timing.
+rename: change the cut filename only.
+policy: both policies change, with no media changes.

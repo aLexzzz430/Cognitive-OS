@@ -1,0 +1,5 @@
+Design Cognitive OS, a local runtime for an agent that plans, remembers and improves across many tasks on the path toward AGI. Write an engineering memo to the developer who has to build the first version on one laptop this week. Use about 220 words of plain English prose.
+
+Start with a concrete example. An agent verified a video, then crashed. While it was offline a human moved a shot and its captions one second later. The pictures have not changed. The timing certificate is for absolute timestamps. How should the agent resume and decide what still needs checking before it asks the human to approve a new export?
+
+Describe the records on disk, the representation of the world, the planning loop, the tools and how workers share work. Give one rule for learning from mistakes without overriding human control. Finish with a failure test, a metric and an implementation tradeoff. Name specific data and operations a programmer can use.

@@ -1,0 +1,56 @@
+{
+  "key": "olmo",
+  "repo": "unsloth/OLMo-2-0425-1B-Instruct-GGUF",
+  "url": "https://modelscope.cn/models/unsloth/OLMo-2-0425-1B-Instruct-GGUF/resolve/master/OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+  "revision": "b6b896f57298512fff7883dcd2337d817075e008",
+  "sha256": "54b26d5388274d038608b42fdf1afb7544d2e51a0fac4d1abf4a8c54a813fbbc",
+  "size": 935515360,
+  "startedUTC": "2026-12-29T10:19:49.697Z",
+  "finishedUTC": "2026-12-29T10:19:52.539Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"Store the original frame sequence and caption timings.\",\n    \"planning\": \"Plan to use the saved visual and timing checks.\",\n    \"learning\": \"Learn from the reused checks.\",\n    \"tools\": \"Implement a check and record functionality for visual and timing policies.\",\n    \"world\": \"Represent the timeline as a sequence of frames and captions.\",\n    \"governance\": \"Ensure export permission is separate and not inherited.\",\n    \"evaluation\": \"Evaluate the effectiveness of reuse and rechecking.\",\n    \"persistence\": \"Resume operations after a crash.\",\n    \"orchestration\": \"Coordinate independent agents working on the timeline.\",\n    \"feasibility\": \"Start with a minimal implementation and cost estimation.\",\n    \"insight\": \"Identify a non-obvious design choice or failure in the reuse mechanism. For example, the policy might not account for frame rate variations or the agent's ability to adapt to new captions and speech patterns after a rename operation. This '\",\"move\":\"CR\",\"replace\":\"RR\",\"rename\":\"CC\",\"policy\": \"CC\" }",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:21:08.881Z",
+      "finishedUTC": "2026-12-29T10:21:11.108Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "Let's consider an agent tasked with verifying a video. The agent checks the video, then crashes. When it comes back online, a human moves a shot and its captions one second later. The images remain unchanged, but the timestamps on the video indicate a change occurred one second after the shot was moved. This timing certificate is crucial for our system as it provides absolute proof of when the shot was moved.\n\nFor the agent's next task, we need a plan. First, the agent should check if the shot and captions are still in the same place as recorded. If they are, it means the human's action was correct and no further action is needed. However, if the shot or captions have moved, the agent must decide what to do next. Here's a simple rule for learning from past mistakes: the agent should not assume that moving a shot again will always fix the issue. Instead, it should learn from the first move and adapt its strategy. For instance, if the agent previously moved a shot and captions, and the human moved it again, it should analyze the timing certificate to understand the timing gap and adjust its approach accordingly.\n\nThe system's records on disk should include a log of all actions taken by the agent and the timestamps of those actions. The world representation should be a dynamic map where the agent can see changes and updates in real-time. The planning loop involves the agent assessing the current state of the world, identifying tasks, and deciding on the best course of action. Tools like a decision tree or a state machine can be used to represent the agent's state and plan transitions.\n\nEach worker in the system should be able to handle specific tasks, such as verifying a video or updating captions. They should share their work efficiently, ensuring no single worker becomes overwhelmed. The implementation tradeoff involves balancing the agent's autonomy and the need for human oversight. We want the agent to be smart enough to learn and improve but not so autonomous that it makes decisions that could be overridden by humans.\n\nA failure test could involve a scenario where the agent moves a shot and captions again, but the human notices the error and corrects it before the agent can verify the updated content. The metric should be the agent's ability to learn from past errors and improve its decision-making process. A key implementation tradeoff is between computational efficiency and the agent's ability to adapt quickly to new situations. Specific data and operations a programmer can use include querying the world state, updating the agent's state, and executing actions based on the agent's decisions."
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:11.743Z",
+      "finishedUTC": "2026-12-29T10:21:12.050Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n    \"move\": \"RR\",\n    \"replace\": \"RC\",\n    \"rename\": \"CC\",\n    \"policy\": \"CC\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:12.717Z",
+      "finishedUTC": "2026-12-29T10:21:13.026Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n    \"policy\": \"CC\",\n    \"rename\": \"CR\",\n    \"replace\": \"RR\",\n    \"move\": \"CR\"\n}"
+    }
+  ]
+}

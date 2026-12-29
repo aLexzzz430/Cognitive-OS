@@ -1,0 +1,56 @@
+{
+  "key": "phi",
+  "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+  "url": "https://modelscope.cn/models/unsloth/Phi-4-mini-instruct-GGUF/resolve/master/Phi-4-mini-instruct-Q4_K_M.gguf",
+  "revision": "3765ea43dcb53343ae9fe1ca31e089902aa3ba63",
+  "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
+  "size": 2491874272,
+  "startedUTC": "2026-12-29T10:22:21.387Z",
+  "finishedUTC": "2026-12-29T10:22:29.836Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"Store video cuts and their associated metadata (frames, speech, captions).\",\n    \"planning\": \"Decide whether to reuse, recheck, or reject a saved video cut based on stored evidence.\",\n    \"learning\": \"Update the stored evidence after a mistaken reuse to prevent future mistakes.\",\n    \"tools\": \"Execute a visual check to compare stored frames with current frames and a timing check to compare stored speech and caption intervals with current intervals.\",\n    \"world\": \"Represent a changing timeline with a sequence of video cuts, each with associated metadata.\",\n    \"governance\": \"Export approval is separate and never inherited by a new cut.\",\n    \"evaluation\": \"Measure the accuracy of reused video cuts by comparing stored evidence with current evidence.\",\n    \"persistence\": \"Store video cuts and their associated metadata in a persistent storage system.\",\n    \"orchestration\": \"Coordinate independent workers to execute visual and timing checks on saved video cuts.\",\n    \"feasibility\": \"A minimal first implementation can store video cuts and their associated metadata in memory. The cost is low.\",\n    \"insight\": \"A non-obvious failure or design choice is that the stored evidence may not be sufficient to guarantee the accuracy of reused video cuts in all cases. For example, a visual check may fail to detect subtle changes in a picture frame, while a \",\"move\": \"RR\",\n    \"replace\": \"CR\",\n    \"rename\": \"CC\",\n    \"policy\": \"RC\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:22:38.893Z",
+      "finishedUTC": "2026-12-29T10:22:43.792Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "**Engineering Memo**\n\n**To:** Developer  \n**From:** Project Lead  \n**Subject:** Building the First Version of Cognitive OS on One Laptop\n\n**Date:** [Insert Date]\n\n**Objective:** Build the first version of Cognitive OS on one laptop this week.\n\n**Concrete Example:** An agent verified a video, then crashed. While it was offline, a human moved a shot and its captions one second later. The pictures have not changed. The timing certificate is for absolute timestamps. How should the agent resume and decide what still needs checking before it asks the human to approve a new export?\n\n**Requirements:**\n\n1. **Records on Disk:**\n   - Store video metadata, timestamps, and human annotations.\n   - Maintain a log of agent actions and decisions.\n\n2. **Representation of the World:**\n   - Use a graph-based model to represent video scenes and their relationships.\n   - Include nodes for shots, captions, and human annotations.\n\n3. **Planning Loop:**\n   - Continuously monitor the video for changes.\n   - Re-evaluate the scene graph based on new data.\n   - Identify discrepancies between the agent's understanding and human annotations.\n\n4. **Tools and Workers:**\n   - Develop a set of tools for video analysis, including scene detection and caption extraction.\n   - Implement workers that can independently verify video scenes and captions.\n   - Enable workers to share their findings and update the scene graph collaboratively.\n\n5. **Learning from Mistakes:**\n   - Rule: If the agent's verification fails, it should log the error and ask for human input before proceeding. This ensures human control is not overridden.\n\n**Failure Test:**\n- Metric: Measure the accuracy of the agent's scene verification before and after human intervention.\n- Implementation Tradeoff: Balance between processing speed and accuracy. Faster processing may lead to more errors, while slower processing may delay human intervention.\n\n**Data and Operations:**\n- Use video metadata, timestamps, and human annotations as input data.\n- Implement functions for scene detection, caption extraction, and error logging.\n\n**Implementation Tradeoff:**\n- Prioritize accuracy over speed to ensure reliable human intervention.\n- Optimize data storage and retrieval to minimize latency.\n\n**Deadline:** Complete the first version by [Insert Date].\n\nGood luck with the development!"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:22:44.725Z",
+      "finishedUTC": "2026-12-29T10:22:45.377Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n    \"move\": \"RC\",\n    \"replace\": \"RR\",\n    \"rename\": \"CC\",\n    \"policy\": \"RR\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:22:46.278Z",
+      "finishedUTC": "2026-12-29T10:22:46.948Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n    \"policy\": \"RC\",\n    \"rename\": \"RC\",\n    \"replace\": \"CC\",\n    \"move\": \"RR\"\n}"
+    }
+  ]
+}

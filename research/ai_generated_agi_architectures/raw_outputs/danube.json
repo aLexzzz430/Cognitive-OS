@@ -1,0 +1,56 @@
+{
+  "key": "danube",
+  "repo": "bartowski/h2o-danube3-4b-chat-GGUF",
+  "url": "https://modelscope.cn/models/bartowski/h2o-danube3-4b-chat-GGUF/resolve/master/h2o-danube3-4b-chat-Q4_K_M.gguf",
+  "revision": "4c3fc4d70795e60698f6479b7850b4efc02d2631",
+  "sha256": "eb81571110d03a38dd567acfa27b621b48175f4100d2bb7ccc2ce4b877ea8e02",
+  "size": 2394649280,
+  "startedUTC": "2026-12-29T10:22:51.582Z",
+  "finishedUTC": "2026-12-29T10:22:54.664Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"stored visual check\",\n    \"planning\": \"move\",\n    \"learning\": \"policy\",\n    \"tools\": \"move\",\n    \"world\": \"move\",\n    \"governance\": \"move\",\n    \"evaluation\": \"move\",\n    \"persistence\": \"move\",\n    \"orchestration\": \"move\",\n    \"feasibility\": \"move\",\n    \"insight\": \"move\",\"move\": \"RR\",\"replace\": \"CR\",\"rename\": \"CC\",\"policy\": \"RR\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:22:59.374Z",
+      "finishedUTC": "2026-12-29T10:23:04.559Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "---\n\n**Engineering Memo: Designing the Cognitive OS for an Agent**\n\n---\n\n**Introduction:**\n\nGreetings,\n\nI'm writing to outline the design of the Cognitive Operating System (CognOS) for an agent that will plan, remember, and improve across various tasks. The goal is to create a robust system that can handle complex tasks and learn from its mistakes without overriding human control.\n\n**Example Scenario:**\n\nConsider an agent that verifies video content. It crashes and, while offline, a human moves a shot and its captions one second later. The original timestamp certificate is for absolute timestamps. How should the agent resume and decide what still needs checking before asking the human to approve a new export?\n\n---\n\n**Records on Disk:**\n\nThe agent's state will be stored on disk, including:\n- **Task Logs:** Detailed records of past tasks and their outcomes.\n- **Memory:** Data structures to store information about the world and tasks.\n- **Planning History:** A history of planning loops and decisions.\n\n---\n\n**Representation of the World:**\n\nThe world will be represented as a set of objects and their relationships. This includes:\n- **Objects:** Representing entities like videos, captions, and timestamps.\n- **Relationships:** Linking objects to each other, such as the relationship between a video and its captions.\n\n---\n\n**Planning Loop:**\n\nThe planning loop will consist of:\n- **Initialization:** Setting up the current task and state.\n- **Planning:** Generating possible actions and their outcomes.\n- **Execution:** Executing the chosen action and updating the state.\n- **Evaluation:** Assessing the outcome and learning from it.\n\n---\n\n**Tools and Workers:**\n\nTools will include:\n- **Planning Algorithms:** For generating and evaluating actions.\n- **Memory Management:** For storing and retrieving information.\n- **Error Handling:** For managing crashes and resuming tasks.\n\n---\n\n**Learning from Mistakes:**\n\nOne rule for learning from mistakes without overriding human control is:\n- **Human-Driven Learning:** The agent should learn from its mistakes but not override human decisions without explicit consent.\n\n---\n\n**Failure Test, Metric, and Tradeoff:**\n\n- **Failure Test:**"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:23:04.953Z",
+      "finishedUTC": "2026-12-29T10:23:05.489Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n    \"move\": \"RR\",\n    \"replace\": \"CR\",\n    \"rename\": \"CC\",\n    \"policy\": \"RC\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:23:05.921Z",
+      "finishedUTC": "2026-12-29T10:23:06.462Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n    \"policy\": \"RR\",\n    \"rename\": \"RR\",\n    \"replace\": \"CR\",\n    \"move\": \"CC\"\n}"
+    }
+  ]
+}

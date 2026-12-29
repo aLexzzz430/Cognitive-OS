@@ -1,0 +1,56 @@
+{
+  "key": "qwen",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "url": "https://modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/master/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "revision": "e8b19c78f775ccbcf6df15ceace6bb5276f09765",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "size": 1117320736,
+  "startedUTC": "2026-12-29T10:19:08.210Z",
+  "finishedUTC": "2026-12-29T10:19:25.145Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "Qwen",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"The agent stores the exact ordered picture frames and the exact absolute speech and caption intervals under visual and timing policies, respectively.\",\n    \"planning\": \"The agent plans the next decision after an edit by considering the current state and the policies.\",\n    \"learning\": \"The agent learns what changes after a mistaken reuse by comparing the current state with the previous state.\",\n    \"tools\": \"The agent uses a check to execute a test and record its result, and a mechanism to coordinate independent workers.\",\n    \"world\": \"The agent represents a changing timeline by storing the exact ordered picture frames and the exact absolute speech and caption intervals.\",\n    \"governance\": \"The agent stops an export by ensuring that all inputs to the check are unchanged.\",\n    \"evaluation\": \"The agent uses a measurable test to evaluate the correctness of the stored evidence.\",\n    \"persistence\": \"The agent resumes after a crash by using the stored evidence.\",\n    \"orchestration\": \"The agent coordinates independent workers by executing checks and recording results.\",\n    \"feasibility\": \"The minimal first implementation is a simple agent that stores the exact ordered picture frames and the exact absolute speech and caption intervals.\",\n    \"insight\": \"One non-obvious failure is that the agent cannot reuse evidence if the input to the check is changed.\",\n    \"move\": \"RR\",\n    \"replace\": \"RC\",\n    \"rename\": \"CR\",\n    \"policy\": \"CC\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:21:17.465Z",
+      "finishedUTC": "2026-12-29T10:21:20.229Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "**Engineering Memo: Design Cognitive OS**\n\n**Subject: Design Cognitive OS for AGI Development**\n\n**To: Developer**\n\n**From: [Your Name]**\n\n**Date: [Current Date]**\n\n---\n\n**Introduction**\n\nCognitive OS is a local runtime designed for agents that plan, remember, and improve across multiple tasks towards achieving AGI. This memo outlines the design considerations for the first version of Cognitive OS, focusing on a specific scenario: an agent verified a video, crashed, and the human corrected a shot one second later. The goal is to ensure the agent can resume its work and decide what needs to be checked before asking the human for approval.\n\n**Records on Disk**\n\nCognitive OS stores data in a structured format on disk. The records include:\n- **World State**: A snapshot of the current state of the world, including video frames, captions, and timestamps.\n- **Plan**: A sequence of actions and decisions made by the agent.\n- **Memory**: A repository of learned information and past experiences.\n- **Tool Representation**: Descriptions of the tools available to the agent, including their capabilities and limitations.\n\n**Representation of the World**\n\nThe world is represented as a series of snapshots, each with timestamps. The agent uses these timestamps to ensure that actions are performed at the correct times. For example, if the agent is verifying a video, it uses the timestamps to ensure that the video is checked at the correct moment.\n\n**Planning Loop**\n\nThe planning loop involves:\n- **Planning**: The agent plans the next set of actions based on the current state and the available tools.\n- **Execution**: The agent executes the plan, updating the world state and the plan.\n- **Evaluation**: The agent evaluates the outcome of the execution to determine if it needs to revise the plan.\n\n**Tools and Workers**\n\nCognitive OS supports multiple tools, each with specific capabilities. Workers share work by coordinating their actions to achieve a common goal. For example, if the agent is verifying a video, it might use a tool to check the video at the correct time, while another tool might be used to check the captions.\n\n**Learning from Mistakes**\n\nTo learn from mistakes without overriding human control, Cognitive OS implements a rule:\n- **Rule of Least Control**: The agent should only ask the human for approval if it is certain that the human's actions are correct. Otherwise, the agent should continue its work based on its current plan and memory.\n\n**Failure Test**\n\nA failure test for this scenario would involve:\n- The agent verifying a video.\n- The agent crashing.\n- The human correcting a shot one second later.\n- The agent resuming its work and deciding what needs to be checked"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:20.334Z",
+      "finishedUTC": "2026-12-29T10:21:20.579Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{ \"move\": \"RC\", \"replace\": \"CR\", \"rename\": \"CC\", \"policy\": \"RR\" }"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:20.683Z",
+      "finishedUTC": "2026-12-29T10:21:20.949Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{ \"policy\": \"CC\", \"rename\": \"RR\", \"replace\": \"RR\", \"move\": \"RR\" }"
+    }
+  ]
+}

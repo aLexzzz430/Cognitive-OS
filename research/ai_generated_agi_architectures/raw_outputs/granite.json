@@ -1,0 +1,56 @@
+{
+  "key": "granite",
+  "repo": "unsloth/granite-3.3-2b-instruct-GGUF",
+  "url": "https://modelscope.cn/models/unsloth/granite-3.3-2b-instruct-GGUF/resolve/master/granite-3.3-2b-instruct-Q4_K_M.gguf",
+  "revision": "88832bd33a73d001e1efe186d2e3b5af1b61528c",
+  "sha256": "8ec7f401c35853115d1d94cd7c350f4405f7468589759958eea54bd430c30963",
+  "size": 1545303296,
+  "startedUTC": "2026-12-29T10:19:57.475Z",
+  "finishedUTC": "2026-12-29T10:20:00.766Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n\t\"memory\": \"Store visual check (exact frame order) and timing check (exact speech and caption intervals) as certificates. Retrieve them for reuse or recheck.\",\n\t\"planning\": \"After an edit, the agent plans to either reuse the existing certificate (RR) or initiate a recheck (RC) for both visual and timing data.\",\n\t\"learning\": \"If a reused certificate (RR) is found incorrect, the agent updates its visual and timing policies accordingly.\",\n\t\"tools\": \"Execute a check by comparing the current video cut with the stored certificate. Record the result as a pass or fail.\",\n\t\"world\": \"Represent a changing timeline as a sequence of frames, speech intervals, and caption intervals, updating them as edits are made.\",\n\t\"governance\": \"Prevent an export by setting a flag that requires manual approval for each certificate reuse.\",\n\t\"evaluation\": \"Measure the accuracy of certificate reuse by comparing the edited video with the original, using a predefined metric.\",\n\t\"persistence\": \"Resume after a crash by loading the last stored certificate and allowing reuse or recheck as needed.\",\n\t\"orchestration\": \"Coordinate independent workers (visual and timing checkers) by assigning them tasks based on the current edit type (shift, replace, rename, or policy change).\",\n\t\"feasibility\": \"A minimal first implementation involves a single-threaded agent with basic memory and tool management, with a low cost in terms of computational resources.\",\n\t\"insight\": \"The non-obvious design choice is the use of certificates for both visual and timing data, allowing for precise reuse while maintaining the ability to recheck and update policies.\",\n\t\"move\": \"RR\",\n\t\"replace\": \"RC\",\n\t\"rename\": \"CR\",\n\t\"policy\": \"CC\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:21:25.779Z",
+      "finishedUTC": "2026-12-29T10:21:29.838Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "Subject: Cognitive OS Development - First Version Implementation\n\nDear Development Team,\n\nOur task this week is to create the initial version of Cognitive OS, a local runtime for an agent capable of planning, remembering, and improving across various tasks, aiming towards AGI. Let's illustrate this with a concrete example:\n\nAn agent verified a video, then encountered an issue while offline. A human moved a shot and updated captions one second later, without altering the visuals. To resume, the agent must determine which aspects require re-verification.\n\nTo address this, we'll implement the following:\n\n1. Disk Records: Maintain a comprehensive log of tasks, timestamps, and verification results. This will serve as the agent's memory, allowing it to recall past activities and their outcomes.\n\n2. Representation of the World: Utilize a hierarchical data structure to represent the video's content, including shots, captions, and timestamps. This will enable the agent to understand and differentiate between visual and textual changes.\n\n3. Planning Loop: The agent will follow a multi-step process: detect discrepancies, assess their impact, and prioritize tasks for re-verification. This will ensure efficient resource allocation and minimize redundant checks.\n\n4. Tools and Workers: Employ parallel processing techniques to distribute tasks among available CPU cores. This will enhance the agent's responsiveness and efficiency.\n\n5. Learning from Mistakes: Implement a rule that encourages the agent to learn from minor errors without overriding human control. For instance, if the agent incorrectly identifies a minor caption change, it will log the incident and adjust its confidence threshold for similar tasks in the future.\n\nFailure Test: To validate the system, we'll simulate a scenario where the agent encounters multiple discrepancies in quick succession. The metric will be the time taken to re-verify a predetermined number of tasks, with a target of minimizing this time without compromising accuracy.\n\nImplementation Tradeoff: Balancing the complexity of the hierarchical data structure with computational efficiency. We'll prioritize a moderately deep hierarchy to ensure comprehensive representation while maintaining performance.\n\nSpecific data and operations a programmer can use include:\n\n- `log_task(task_id, timestamp, result)`: To record task outcomes.\n- `compare_media(media1, media2)`: To detect visual and textual discrepancies.\n- `prioritize_tasks(task_list)`: To rank tasks based on impact and urgency"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:31.013Z",
+      "finishedUTC": "2026-12-29T10:21:31.425Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{\n    \"move\": \"RC\",\n    \"replace\": \"CR\",\n    \"rename\": \"RC\",\n    \"policy\": \"CC\"\n}"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:21:32.620Z",
+      "finishedUTC": "2026-12-29T10:21:33.071Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{\n    \"policy\": \"RC\",\n    \"rename\": \"RC\",\n    \"replace\": \"RC\",\n    \"move\": \"RC\"\n}"
+    }
+  ]
+}

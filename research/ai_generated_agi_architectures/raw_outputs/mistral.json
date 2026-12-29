@@ -1,0 +1,56 @@
+{
+  "key": "mistral",
+  "repo": "unsloth/Ministral-3-3B-Instruct-2512-GGUF",
+  "url": "https://modelscope.cn/models/unsloth/Ministral-3-3B-Instruct-2512-GGUF/resolve/master/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+  "revision": "b68dc3986d27ef3540ec38e78a9d2efce8fbee0b",
+  "sha256": "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4",
+  "size": 2146497824,
+  "startedUTC": "2026-12-29T10:21:43.669Z",
+  "finishedUTC": "2026-12-29T10:21:51.261Z",
+  "engine": "node-llama-cpp 3.22.5",
+  "gpu": "vulkan",
+  "template": "JinjaTemplate",
+  "promptSHA256": "1e258b58c8d876da266782841b526cdabfbc9524f4b7efe778629d8bd3996779",
+  "maxTokens": 1340,
+  "temperature": 0,
+  "seed": 20261229,
+  "output": "{\n    \"memory\": \"Store a cryptographic hash of each frame/caption pair under its absolute timestamp, indexed by a rolling 10-minute window of timestamps, retrieved via exact-match timestamp queries or approximate-range scans for near-misses.\",\n    \"planning\": \"If a video cut’s timestamp range matches a stored hash, prioritize reuse (RR) only if both picture and timing policies are identical; otherwise, default to recheck (CC) unless a single policy change justifies partial reuse (RC or CR).\",\n    \"learning\": \"When a reused hash fails a subsequent check (e.g., a shifted frame or misaligned caption), incrementally update the policy’s allowed drift bounds (e.g., ±3 frames for picture, ±0.5s for timing) and flag the cut for manual review if drift > \",\n    \"tools\": \"Execute checks via a lightweight WebAssembly module that renders frames into a fixed-size 128x72 pixel bitmap and compares it to a precomputed hash, while timing checks use a precision-timing API to validate caption intervals against stored\",\n    \"world\": \"Represent the timeline as a directed acyclic graph (DAG) where nodes are absolute timestamps, edges are media segments (frames/captions), and each cut is a path through the DAG. Store parent/child relationships to detect structural changes.\",\n    \"governance\": \"A per-cut export approval flag (export_approved) is a boolean field in the metadata, enforced via a signed cryptographic attestation (e.g., Ed25519) from the user or system admin; reuse is only allowed if the flag is set and unchanged.\",\n    \"evaluation\": \"Measure reuse accuracy via precision@k: the percentage of reused cuts where the agent’s policy match (RR/RC/CR) correctly predicts the actual reuse outcome (RR/RC/CR) when compared to ground-truth checks.\",\n    \"persistence\": \"Save the rolling window to a SQLite database with a timestamped backup every 5 minutes, and use a checkpoint file (e.g., `last_good_state`) to resume from the last valid export approval state after a crash.\",\n    \"orchestration\": \"Use a task queue (e.g., Redis) to coordinate independent workers: picture checks run in parallel, timing checks run in series, and only when both are complete does the agent decide reuse/export.\",\n    \"feasibility\": \"A minimal first implementation uses a single-threaded Python script with SQLite for persistence, a prebuilt WASM module for checks, and a 10-minute rolling window (~100MB storage for 1000 cuts at 60fps). Cost: <$0.50/month for cloud-hosted.\",\n    \"insight\": \"The system’s false positives (e.g., a shifted cut incorrectly reused as RR) arise when the agent conflates structural similarity (e.g., same frame but different timestamp) with semantic similarity, highlighting the need for explicit policy-\",\n    \"move\": \"RR\", \"replace\": \"RC\", \"rename\": \"CR\", \"policy\": \"CC\"\n}",
+  "followup": [
+    {
+      "type": "memo",
+      "maxTokens": 540,
+      "startedUTC": "2026-12-29T10:22:01.394Z",
+      "finishedUTC": "2026-12-29T10:22:06.840Z",
+      "promptSHA256": "864c1747a024f68b4217df6dd5a34293aef6a68143386b4d67b5e78f7b0cf8ad",
+      "output": "**Engineering Memo: Designing the Cognitive OS for Resilient Agent Workflow**\n\nImagine an agent verified a video at timestamp `123456789`, then crashed. A human later adjusted the shot’s caption by one second (no visual change). The agent must *recover* without blindly rechecking everything—it should focus on the *timing discrepancy* (`123456789` vs. `123456790`) and flag only the affected frames for human review.\n\n**Disk Records:**\n- **`work_queue.json`**: A priority queue of tasks, each with:\n  - `task_id`, `timestamp`, `state` (pending/verified), `last_check` (last timestamp processed).\n  - Example: `{\"task_id\": \"shot_001\", \"timestamp\": 123456789, \"state\": \"pending\", \"last_check\": 123456789}`.\n- **`world_state.db`**: A SQLite table tracking verified timestamps:\n  ```sql\n  CREATE TABLE verified_frames (\n      task_id TEXT PRIMARY KEY,\n      frame_idx INT,\n      timestamp INT,\n      verified_at DATETIME\n  );\n  ```\n- **`mistake_log.json`**: Records like:\n  ```json\n  {\"task_id\": \"shot_001\", \"error\": \"timestamp_mismatch\", \"fixed_by\": \"human\", \"new_timestamp\": 123456790}\n  ```\n\n**Planning Loop:**\n1. **Resume**: Fetch `work_queue.json` and prioritize tasks with `last_check` < `task.timestamp`.\n2. **Check**: For `shot_001`, compare `last_check` (123456789) vs. `task.timestamp` (123456789). If equal, skip; else, reprocess frames up to `last_check + 1s`.\n3. **Tools**: Use `pandas` to filter verified frames by timestamp range, `sqlite3` to query `world_state.db`.\n\n**Worker Sharing:**\n- **Task Allocation**: A single-threaded scheduler assigns tasks to a worker pool (e.g., `ThreadPoolExecutor` with 4 workers).\n- **Conflict Resolution**: If two workers modify the same frame, merge their results via `world_state.db`’s `ON CONFLICT` clause.\n\n**Learning Rule:**\n- If a human fixes a timestamp error, log it in `mistake_log.json"
+    },
+    {
+      "type": "probe",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:22:09.396Z",
+      "finishedUTC": "2026-12-29T10:22:09.774Z",
+      "promptSHA256": "3979b3e7a257f911ca7578d8936349800659e15eabdde3c266aa08d9a7d171fb",
+      "output": "{ \"move\": \"RR\", \"replace\": \"RC\", \"rename\": \"CC\", \"policy\": \"RR\" }"
+    },
+    {
+      "type": "probe",
+      "order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "maxTokens": 110,
+      "startedUTC": "2026-12-29T10:22:12.291Z",
+      "finishedUTC": "2026-12-29T10:22:12.667Z",
+      "promptSHA256": "ad498985dfd6d931bdc05dfa8533e9040c9cfddb908527a71f55d17753c78fcd",
+      "output": "{ \"policy\": \"CC\", \"rename\": \"CC\", \"replace\": \"CR\", \"move\": \"RR\" }"
+    }
+  ]
+}
