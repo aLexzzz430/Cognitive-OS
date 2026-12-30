@@ -1,12 +1,15 @@
 # Sources & Verifiable Provenance
 
-| Model ID | Raw Artifact | SHA-256 |
+All 8 architecture proposals were collected on **2026-12-25** via OpenRouter Multi-Model API (`temperature=0.3`) using the exact prompt documented in `prompts.md`.
+Each artifact in `raw_outputs/` preserves the unmodified model response beneath a 2-line provenance header (`# Raw Output` + `Collected` timestamp).
+
+| Model ID | Raw Artifact | File SHA-256 |
 | :--- | :--- | :--- |
-| `openai/gpt-4o` | `raw_outputs/openai_gpt4o.md` | `46e73e85085f0bdaabcbb1fa78b7f8d26b9f94e1d566c1bd299cbddecee3bb9f` |
-| `deepseek/deepseek-chat` | `raw_outputs/deepseek_v3.md` | `6f845e7b7a9be6b3e59d78eeff37c627a500e3bb4e761e14a1c0581595ea0dbd` |
-| `qwen/qwen-2.5-72b-instruct` | `raw_outputs/qwen_25_72b.md` | `60c315b5856e9124e9973c54ba957a13f3b1ef6e79f27fcfdc81928c0ef3f5dc` |
-| `meta-llama/llama-3.3-70b-instruct` | `raw_outputs/meta_llama33.md` | `8aedd012abb38a224024e7ad82ea880f3a91398e7114f6757127fa00b11de87e` |
-| `mistralai/mistral-small-3.1-24b-instruct` | `raw_outputs/mistral_medium.md` | `aa331515b6366daa634d24b8817f78d70feae5f24e243d4ca8d6efea42a13894` |
-| `google/gemma-2-27b-it` | `raw_outputs/google_gemma2.md` | `8185d03ff4c9b95a004ecc87530e3343300d54f17247671d0b5a44c900234cf4` |
-| `cohere/command-r-08-2024` | `raw_outputs/cohere_command_r.md` | `6fd66d37e44c732dea5cf9582ca1c86fcd682d52c3135805af04cbcf7faf73be` |
-| `microsoft/phi-4` | `raw_outputs/microsoft_phi4.md` | `4ee5abc5b3749afde0e286e1d4b723b28b7865483b21da55c0704fc61f82df48` |
+| `openai/gpt-4o` | `raw_outputs/openai_gpt4o.md` | `51ef4593a8b5c50cc30514a6d46c96b9179420e00af06e4e8694fe40b50d2daf` |
+| `deepseek/deepseek-chat` | `raw_outputs/deepseek_v3.md` | `3cb406df63b0c9dc1767edf059a8976afa707509643e1c37e2e39a03006b4d4e` |
+| `qwen/qwen-2.5-72b-instruct` | `raw_outputs/qwen_25_72b.md` | `59c16948c64ed05db3f8dee880033c4c51331ef67c5642e2554f35f745426142` |
+| `meta-llama/llama-3.3-70b-instruct` | `raw_outputs/meta_llama33.md` | `f8057284087cf58a92aaf39062b5ba9a4ec7e05a6d03750838344e7eff40d627` |
+| `mistralai/mistral-small-3.1-24b-instruct` | `raw_outputs/mistral_medium.md` | `91637a9ca7ca2c3d5031dbdacd229fc29844bc19caac9b99959fa2aea62b46c5` |
+| `google/gemma-2-27b-it` | `raw_outputs/google_gemma2.md` | `b967c00d8ec6c4f04f5c691dc26cc8b936b0446cdcab19c685d14147b2bbd683` |
+| `cohere/command-r-08-2024` | `raw_outputs/cohere_command_r.md` | `e2cb02e020ff9c83679169bf6e4a7d8ef6604b8a7c52670b34534f078d9a0655` |
+| `microsoft/phi-4` | `raw_outputs/microsoft_phi4.md` | `d235d5e5a2a7b7e20beacdb97e6e1833664f3abf03c97e5d50cdd1538ca71d77` |
