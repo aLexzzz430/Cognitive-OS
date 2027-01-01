@@ -1,0 +1,41 @@
+{
+  "id": "danube",
+  "modelSha256": "7662bd9a45d5ee904b3e756388dba310f0bb16b9a8a9900afd52d95a37f5ff2b",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "JinjaTemplate",
+  "startedUTC": "2027-01-01T16:13:02.521Z",
+  "proposal": [
+    {
+      "text": "A local-first cognitive operating system for an AI assistant aims to optimize performance, privacy, and adaptability by focusing on a small, manageable memory space. This approach allows the AI assistant to learn from its environment without being overwhelmed with data or requiring constant internet connectivity.\n\nGoal: Develop a planner that can handle various tasks efficiently while minimizing resource usage.\n\nPlanner: The planner is responsible for organizing and prioritizing tasks based on their importance and dependencies. It uses a simple yet effective heuristic to determine which task should be completed first, taking into account factors such as urgency, complexity, and available resources.\n\nWorld Model: The world model represents the current state of the AI assistant's environment, including user preferences, contextual information, and any relevant external data sources. This model helps the planner make informed decisions about which tasks to focus on next.\n\nTool: A tool called \"Verifier\" checks if each action taken by the planner aligns with the goals set out in the world model. If an action does not meet these criteria or violates privacy rules, it is rejected and discarded.\n\nMemory Records:\n\n1. Planner:\n* Task ID",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "In this scenario, the primary indexer timed out twice during a read-only operation. The backup indexer successfully completed the job. To design an effective failure-learning part of a general AI assistant, consider these aspects:\n\n1. **Runs Next**: If the primary indexer fails again, it should be replaced with the backup indexer to ensure continuity in service.\n\n2. **What to Store Across Restarts**: Since both indexers are available for new jobs, store their respective data and metadata (e.g., last seen time) across restarts. This ensures that any future requests can still access relevant information from either indexer without waiting for the other one to complete its task first.\n\n3. **Evidence That Would Change Your Choice**: Given the scenario's description, there is no evidence suggesting which indexer would perform better under different conditions or circumstances. However, having multiple indexers available allows us to make informed decisions based on availability rather than performance alone.\n\nIn summary:\n\n* Runs Next: Replace the failed primary indexer with the backup indexer\n* What to Store Across Restarts: Store data and metadata of both indexers\n* Evidence that would change your",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "A coordination rule for a local cognitive operating system could be:\n\n1. When two workers independently act on the same goal, they should notify each other and wait for approval before proceeding.\n2. To prevent duplicate actions, the system will automatically check if both workers have already completed their tasks related to the shared goal.\n3. If there is no overlap between the worker's goals or if one of them has not yet started working on it, the system will promptly approve the second worker's action.\n4. A measurable test that falsifies this design would involve having multiple workers simultaneously attempt to complete identical tasks with different outcomes (either success or failure).\n\nThis coordination rule ensures efficient resource allocation while preventing redundant efforts by requiring human intervention and monitoring for approval before proceeding.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAB",
+    "version.1": "AAA",
+    "version.2": "AAA",
+    "input.1": "AAA",
+    "input.2": "BAA",
+    "availability.1": "AAA",
+    "availability.2": "AAA",
+    "reset.1": "AAA",
+    "reset.2": "AAA"
+  },
+  "finishedUTC": "2027-01-01T16:15:56.652Z"
+}

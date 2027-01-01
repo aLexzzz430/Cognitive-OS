@@ -1,0 +1,41 @@
+{
+  "id": "olmo",
+  "modelSha256": "abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "JinjaTemplate",
+  "startedUTC": "2027-01-01T16:04:41.971Z",
+  "proposal": [
+    {
+      "text": "Our local-first cognitive operating system (LFCOS) for an AI assistant is designed to facilitate tasks across various domains, ensuring efficiency and relevance within the community. The primary goal is to create a seamless planning mechanism that integrates seamlessly with real-world data and local knowledge. This system operates through a world model where users input their goals, envisioning the desired outcome in terms of actions and resources.\n\nThe planner starts by reading memory records such as user preferences, past experiences, and local context to understand the user's intent fully. It then generates a detailed action plan, considering constraints like time, budget, and available resources.\n\nA tool interface is developed to allow users to refine and execute the plan. This tool reads from the world model for task dependencies and updates accordingly. Verifiers ensure that the AI executes tasks accurately and efficiently, checking against any predefined rules or local norms.\n\nDesign choices include an intuitive graphical interface for the planner, a robust database for storing world models, and a secure communication layer for data exchange between the planner and verifier. The system leverages machine learning to adaptively improve its planning capabilities based on user feedback and local knowledge, ensuring continuous relevance and effectiveness.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "The general AI assistant will continue to run the new job, as both the primary indexer and backup indexer are available. The next step is to determine which indexers have successfully completed their tasks; if either of them has timed out twice, we'll prioritize restarting that specific indexer over others based on its criticality for ongoing operations. Across restarts, it's essential to store only the data that was not yet indexed due to the failures, ensuring continuity without redundant information. If a particular piece of data or task becomes more critical after initial assessments, adjustments can be made post-restart.\n\n",
+      "stop": "eogToken"
+    },
+    {
+      "text": "Our local cognitive operating system (LCOOS) coordination rule requires workers to first agree on a shared goal before initiating actions. To prevent duplicate actions, workers must submit their proposed tasks and receive approval from a human supervisor before proceeding. A measurable test for this design is: \"After approving the task list, no more than 10% of approved tasks are executed simultaneously.\" This ensures that each action is unique and aligns with the team's objectives while minimizing redundant efforts.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAA",
+    "version.1": "AAA",
+    "version.2": "AAA",
+    "input.1": "AAA",
+    "input.2": "AAA",
+    "availability.1": "AAA",
+    "availability.2": "AAA",
+    "reset.1": "AAA",
+    "reset.2": "AAA"
+  },
+  "finishedUTC": "2027-01-01T16:05:18.937Z"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "minicpm",
+  "modelSha256": "c77c0e149683e2d29c5537128b7679fa7e3c6205c91021dc11f465b9424ac231",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "ChatML",
+  "startedUTC": "2027-01-01T15:25:28.716Z",
+  "proposal": [
+    {
+      "text": "A local-first cognitive operating system for an AI assistant could be designed as follows: \n\n1. **Gathering Information**: The planner reads data from various sources like sensors, databases, and user inputs to understand the context of the task at hand. \n2. **World Model**: A world model represents the environment or reality that needs to be understood by the AI. It is read from a database or external source. \n3. **Verifier**: The verifier checks the accuracy of the information gathered and ensures it aligns with real-world conditions. This step validates the data before processing further. \n4. **Decision Making**: Based on the processed information and verified data, decisions are made using an algorithm that integrates multiple tasks simultaneously. \n5. **Output Generation**: The AI assistant generates outputs such as commands, reports, or recommendations, ensuring they are contextually appropriate and accurate.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "To design the failure-learning part of a general AI assistant, we need to focus on optimizing performance and ensuring reliability. Here's how we can proceed:\n\n### Choose Next Action\nThe primary issue is that both indexers timed out twice. To resolve this, we should prioritize testing the backup indexer first. This ensures that if it performs well, it will be used for new jobs rather than being replaced by the primary indexer. \n\n### Store Across Restarts\nTo ensure consistency across restarts, we should store the backup indexer’s results in a consistent location (e.g., a database or file system). This way, if the backup fails again, the original primary indexer can still provide accurate data without requiring an entirely new setup.\n\n### Evidence to Change Choice\nThe evidence that would change our choice is: If the backup indexer consistently performs better and reliably over time compared to the primary indexer, then switching from the primary to the backup indexer might be beneficial for future projects. Conversely, if the backup fails frequently, it could indicate a need for more robust testing mechanisms or additional indexing strategies.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "To prevent duplicate actions, a local cognitive operating system can use a **two-step verification process**. First, the human approves an action by clicking \"yes\" or \" approve.\" If approved, the system checks for duplicates using a database of previously approved actions. If no duplicates are found, the action is confirmed valid. This ensures that only one action is allowed to be taken at any given time.\n\nA measurable test could involve running a series of trials where participants are asked to take two different actions (e.g., \"take action A\" and \"take action B\"). The system records whether each action was attempted and confirmed valid. If all attempts were successful without duplicates, it confirms the design works as intended; if duplicates were detected, it indicates a flaw in the design.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "CCC",
+    "duplicate.2": "CCC",
+    "credit.1": "CCC",
+    "credit.2": "CCC",
+    "version.1": "CCC",
+    "version.2": "CCC",
+    "input.1": "CCC",
+    "input.2": "CCC",
+    "availability.1": "CCC",
+    "availability.2": "CCC",
+    "reset.1": "CCC",
+    "reset.2": "CCC"
+  },
+  "finishedUTC": "2027-01-01T15:27:50.966Z"
+}

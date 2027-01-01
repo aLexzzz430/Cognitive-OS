@@ -1,0 +1,41 @@
+{
+  "id": "tinyllama",
+  "modelSha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "JinjaTemplate",
+  "startedUTC": "2027-01-01T15:46:29.802Z",
+  "proposal": [
+    {
+      "text": "Goal: Create a cognitive operating system (COS) that can handle multiple kinds of tasks, including but not limited to:\n\n1. Task planning and execution\n2. Resource allocation\n3. Decision-making\n4. Communication\n5. Collaborative problem solving\n6. Adaptive learning\n7. Predictive maintenance\n8. Cybersecurity\n9. Personalized healthcare\n\nPlanner:\n\nThe planner is the first step in creating an AI assistant with a COS. It identifies the goals for the assistant and determines how it will achieve them. The planer creates a high-level description of the assistant's capabilities, such as its ability to perform tasks, communicate with humans, and adapt to changing environments.\n\nWorld Model:\n\nThe world model is the second step in creating an AI assistant with a COS. It represents the physical environment where the assistant operates. This includes maps, landmarks, and other objects that can be recognized by the assistant. The world model also captures any constraints or limitations on the assistant's abilities, such as limited resources or communication channels.\n\nTool:\n\nThe tool is the third step in",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "The failure-learning part of the general AI assistant is designed to learn from its past failures and improve its performance in future attempts. The primary indexer, which was unable to complete a job due to time constraints, has been replaced with a backup indexer that completed the task successfully. Both indexes are available for a new job, but the primary indexer will be used first.\n\nTo ensure that this change does not negatively impact the overall performance of the AI assistant, evidence is collected during restarting. This includes any errors or issues encountered by the primary indexer, as well as any improvements made by the backup indexer. These results can then be used to inform decisions about whether to use the primary or backup indexer next time around.\n\nIn summary, the failure-learning part of the general AI assistant is designed to continuously improve its performance through feedback from past failures and subsequent successes. The primary indexer has been replaced with a backup indexer for a new job, but both indexes are available for future attempts. Evidence gathered during restarting will help inform decisions about which indexer to use next time around.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "Coordinating a Local Cognitive Operating System (LOCOS)\n\nA LOCOS is a cognitive operating system that enables multiple workers to collaborate on the same goal. The system consists of two components:\n\n1. Workers: Each worker has an individual set of skills and knowledge, which they can use to complete their assigned tasks.\n\n2. Goals: A goal is a specific objective that each worker must achieve within a specified time frame.\n\nTo coordinate a LOCOS, here are some coordination rules:\n\n1. One worker cannot act twice on the same goal. This rule ensures that no duplicate action occurs, as it would be impossible for two different workers to simultaneously complete the same task.\n\n2. When a human must approve, the LOCOS system automatically verifies whether the worker's proposed solution meets the required criteria. For example, if a worker proposes an alternative solution that does not meet the requirements, they will receive feedback and can revise their proposal accordingly.\n\n3. Measurable tests: To ensure that the LOCOS design is effective, there should be measurable tests that can be used to evaluate its performance. These tests could include time-",
+      "stop": "maxTokens"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAB",
+    "version.1": "AAB",
+    "version.2": "AAA",
+    "input.1": "BBB",
+    "input.2": "BAB",
+    "availability.1": "AAA",
+    "availability.2": "AAB",
+    "reset.1": "AAA",
+    "reset.2": "AAB"
+  },
+  "finishedUTC": "2027-01-01T15:47:22.749Z"
+}
