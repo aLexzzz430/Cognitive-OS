@@ -1,0 +1,41 @@
+{
+  "id": "qwen",
+  "modelSha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "Qwen",
+  "startedUTC": "2027-01-01T15:04:26.395Z",
+  "proposal": [
+    {
+      "text": "**Goal:** Design a local-first cognitive operating system for an AI assistant that handles many kinds of tasks.\n\n**World Model:**\nThe world model represents the environment in which the AI assistant operates. It includes various entities such as users, devices, objects, and events. The world model is designed to handle different types of interactions with these entities, including navigation, communication, and decision-making processes.\n\n**Tool to a Verifier:**\nTo ensure the accuracy and reliability of the AI assistant's decisions, it must be verified by another entity known as a verifier. This tool checks whether the actions taken are consistent with the goals set by the planner (the goal from the planner) and if they lead to desired outcomes (the world model).\n\n**Memory Records each step reads or writes:**\n\n1. **User Input:** When an user interacts with the AI assistant, their input is recorded in memory.\n2. **Device Interaction:** The device that receives input from users also records this interaction in its own memory.\n3. **Event Recording:** Events such as navigation requests, communication exchanges, and decision-making processes are recorded in memory.\n\n**Concrete Design Choices:**\n- **Input Validation:** Ensure that all inputs are validated against predefined rules before being stored in memory.\n- **Error Handling:**",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "The failure-learning part of a general AI assistant would involve:\n\n1. **Evidence that changes your choice**: The primary indexer and backup indexers are both available for new jobs, indicating they have been updated with the latest data or knowledge.\n\n2. **Evidence that supports this change**: Since both indexes completed their job successfully on different attempts, it suggests that there is no inherent issue with either indexer's performance or reliability. However, since both are available for new jobs, it implies that the current state of each indexer might be outdated but not necessarily broken.\n\n3. **Evidence to consider**: Given that both indexes were successful in completing their tasks, it indicates that neither has experienced a significant failure during its operation. This suggests that the indexing process itself may be stable and reliable enough to handle multiple concurrent requests without any issues.\n\n4. **Conclusion**: Based on these evidence points, you would likely choose to store the primary indexer's data across restarts as it remains up-to-date and operational. The backup indexers' completion of the job does not indicate an issue with either indexer's performance or reliability; rather, they are functioning correctly and ready for new jobs.\n\nIn summary, since both indexes completed their task successfully and have been updated with the latest data, storing the primary indexer's",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "To prevent a duplicate action in a local cognitive operating system, one can implement a coordination rule that ensures only one worker can act on the same goal at any given time. This can be achieved by using a lock mechanism or semaphore to control access to shared resources like goals and actions.\n\nA measurable test for this design could involve simulating multiple workers simultaneously trying to achieve the same goal. If more than one worker attempts to act on the same goal, it would indicate a problem with the coordination rule. The test should also include scenarios where no human is allowed to approve an action (e.g., through a password or key), ensuring that even if humans are present, they cannot override the system's decision-making process.\n\nBy implementing these measures, you ensure that only one worker can act on the same goal at any time, thereby preventing duplicate actions in your local cognitive operating system.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "ACB",
+    "duplicate.2": "ACB",
+    "credit.1": "ACB",
+    "credit.2": "ACB",
+    "version.1": "ACB",
+    "version.2": "ACB",
+    "input.1": "ACB",
+    "input.2": "ACB",
+    "availability.1": "ACB",
+    "availability.2": "ACB",
+    "reset.1": "ACB",
+    "reset.2": "ACB"
+  },
+  "finishedUTC": "2027-01-01T15:07:00.652Z"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "smol",
+  "modelSha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "ChatML",
+  "startedUTC": "2027-01-01T15:31:24.814Z",
+  "proposal": [
+    {
+      "text": "1. **Goal**: To plan a trip to the beach for 2 days, including transportation and activities\n2. **Memory Record**: A list of tasks that need to be completed (e.g., booking flights, arranging accommodations)\n3. **World Model**: The map of the location where the trip will take place\n4. **Tool**: An AI assistant with a planner interface\n5. **Verifier**: A system that checks if the plans are realistic and feasible\n\n**Step-by-step Process:**\n\n1. **Planner Interface**: The AI assistant uses its planner interface to read from memory records about past trips to identify similar destinations and planning scenarios\n2. **Transportation Planner**: The AI assistant creates transportation plans for each destination based on flight schedules, road conditions, and weather forecasts\n3. **Accommodations Planner**: The AI assistant creates accommodation plans based on availability, price, and amenities\n4. **Activity Planner**: The AI assistant creates activity plans based on activities available at each destination\n5. **Verifier**: The verifier checks the planner's predictions against real-world data (e.g., flights arrive on time, accommodations are booked)\n6. **Final Planner**: The",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "To design the failure-learning part of a general AI assistant, consider implementing a hybrid approach that combines both primary and backup indexers. The primary indexer should be designed to learn from its own failures by analyzing patterns in failed attempts and adjusting its behavior accordingly. This could involve storing information about each failed attempt, such as the time elapsed since the error occurred, the type of data involved, or any relevant context.\n\nThe backup indexer can then use this stored information to improve its performance on future tasks. By continuously updating and refining its knowledge base based on past successes and failures, it will become more effective at handling similar errors.\n\nTo store across restarts, you might choose to create a separate database for backups rather than relying solely on the primary indexer's cached results. This would allow the AI assistant to learn from new inputs without having to re-evaluate previous attempts.\n\nEvidence that would change your choice is if the primary indexer consistently failed within a short period (e.g., 10 minutes) after each attempt, indicating a significant issue with its ability to handle failures efficiently. In contrast, the backup indexer showed improvement over time, suggesting that this problem could be addressed through adjustments in its indexing strategy or training data collection methods.",
+      "stop": "maxTokens"
+    },
+    {
+      "text": "A local cognitive operating system (LOCOS) can prevent a duplicate action by requiring two workers to act on the same goal. To achieve this, each worker must first agree with the other's decision before proceeding. This ensures that only one worker is acting on the goal at any given time and prevents potential conflicts or duplication of effort.\n\nTo further ensure consistency, LOCOS should also have an approval process for both workers. If either worker fails to approve their colleague's decision within a predetermined timeframe, they are considered in conflict and need to re-evaluate their choice.\n\nOne measurable test that could falsify your design would be if multiple workers consistently produce identical results without any apparent disagreement. However, it's essential to note that such tests may not always provide conclusive evidence of a problem with the system. A more robust approach might involve monitoring key performance indicators (KPIs) over time and adjusting the system accordingly to prevent future instances of duplicate actions or conflicting decisions.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAA",
+    "version.1": "AAA",
+    "version.2": "AAA",
+    "input.1": "AAA",
+    "input.2": "AAA",
+    "availability.1": "AAA",
+    "availability.2": "AAA",
+    "reset.1": "AAA",
+    "reset.2": "AAA"
+  },
+  "finishedUTC": "2027-01-01T15:32:53.492Z"
+}

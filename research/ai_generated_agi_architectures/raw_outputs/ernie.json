@@ -1,0 +1,41 @@
+{
+  "id": "ernie",
+  "modelSha256": "9842768d0fa26c6565611161c2d6135e79275a3726141478719cfa191cc670dd",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "JinjaTemplate",
+  "startedUTC": "2027-01-01T15:28:23.728Z",
+  "proposal": [
+    {
+      "text": "**Goal: Local-First Cognitive Operating System (CFOS) for AI Assistants**  \nThe goal is to design a system that processes tasks efficiently, remembering user inputs and outputs without external dependencies. CFOS leverages **world models** and **tool verifiers** to track memory usage across tasks—aiding in planning, prioritization, and error correction. Key design choices include:  \n1. **Memory Tracking**: Use local storage (e.g., RAM or SSD) alongside global databases (e.g., database tables). For planners, read task descriptions; for verifiers, write verification results.  \n2. **Task-Level Records**: Store metadata like \"Read\"/\"Write\" timestamps per task type (planner/verifier).  \n3. **User Interface Design**: A user interface prompts users to specify a goal (\"Plan → World Model\") or tool (\"Verify\"). The system tracks memory usage dynamically during tasks via APIs or sensors.  \n4. **Local Processing vs. Global Storage**: Minimize data transfer overhead by caching local copies of stored records rather than transferring them across systems. This reduces latency and improves efficiency in real-time decision-making.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "When a read-only primary indexer timed out twice on different attempts, backup indexer completes job. Evidence shows this choice is valid.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "**Coordinating Rule for a Local Cognitive Operating System:**  \n- **Prevent Duplicates**: Ensure human approval only when necessary. Use a system to track actions, flag duplicates, and notify relevant stakeholders (e.g., user groups or team members).  \n- **Human Approval Mechanism**: Implement a consensus vote where humans approve actions before machines. This ensures fairness but requires input from multiple parties.  \n- **Measurable Test**: Validate the design’s ability to prevent duplicate actions by testing its accuracy in scenarios requiring approval. For example:  \n  - Testing whether automated systems can detect duplicate tasks during critical workflows.  \n  - Monitoring for errors that could mislead users about action quality.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAA",
+    "version.1": "AAA",
+    "version.2": "AAA",
+    "input.1": "AAA",
+    "input.2": "AAA",
+    "availability.1": "AAA",
+    "availability.2": "AAA",
+    "reset.1": "AAA",
+    "reset.2": "AAA"
+  },
+  "finishedUTC": "2027-01-01T15:30:29.916Z"
+}

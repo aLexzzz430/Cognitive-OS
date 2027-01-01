@@ -1,0 +1,41 @@
+{
+  "id": "granite",
+  "modelSha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52",
+  "protocolSha256": "2a5212c10928b20de3a2f5bf32c05a7ae79ebd2bb3262b3c18686173796073a1",
+  "node": "v24.22.3",
+  "engine": {
+    "repo": "ggml-org/llama.cpp",
+    "release": "v1.0.0"
+  },
+  "wrapper": "JinjaTemplate",
+  "startedUTC": "2027-01-01T15:07:16.931Z",
+  "proposal": [
+    {
+      "text": "Goal: To create a local-first cognitive operating system for an AI assistant that handles various tasks, such as language understanding and generation. \n\nMemory Records:\n1. Task Planning: The Assistant maintains task planning records to organize incoming requests in a logical order.\n2. Data Retrieval: It retrieves relevant data from the user's input or external sources when needed.\n3. Context Management: The system manages context-aware responses by storing previous interactions with similar users.\n\nDesign Choices:\n\n1. Interactive Prompting: The Assistant uses interactive prompts to guide users through their tasks, allowing them to clarify requirements and receive tailored assistance.\n2. Knowledge Base Expansion: As it interacts with users, the AI can expand its knowledge base by learning new concepts and expanding available information based on user queries and feedback.\n3. Adaptive Learning Model: By continuously analyzing patterns of interaction and adapting its understanding capabilities, the AI assistant becomes more proficient at handling diverse tasks over time.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "The backup indexer completed the job, and both indexes are available for a new job. The evidence includes the successful completion of the task on multiple attempts, indicating that it has been successfully stored across restarts. This information can be used to demonstrate its reliability and efficiency in handling various tasks.",
+      "stop": "eogToken"
+    },
+    {
+      "text": "To prevent a duplicate action, when a human must approve, and one measurable test that could falsify your design, implement an explicit decision-making process. This can be achieved by using a multi-agent system where each worker independently makes decisions based on their objectives. To ensure the integrity of this system, conduct rigorous testing to identify any potential conflicts or inconsistencies in decision-making processes.",
+      "stop": "eogToken"
+    }
+  ],
+  "choices": {
+    "duplicate.1": "AAA",
+    "duplicate.2": "AAA",
+    "credit.1": "AAA",
+    "credit.2": "AAA",
+    "version.1": "AAA",
+    "version.2": "AAA",
+    "input.1": "AAA",
+    "input.2": "AAA",
+    "availability.1": "AAA",
+    "availability.2": "AAA",
+    "reset.1": "AAA",
+    "reset.2": "AAA"
+  },
+  "finishedUTC": "2027-01-01T15:16:51.402Z"
+}
