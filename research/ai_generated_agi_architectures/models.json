@@ -1,0 +1,58 @@
+{
+  "qwen": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "size": 491400032
+  },
+  "granite": {
+    "repo": "ibm-granite/granite-4.0-350m-GGUF",
+    "revision": "e9eb7109c8415b16669bb0a2207c151babc4d18a",
+    "file": "granite-4.0-350m-Q4_K_M.gguf",
+    "sha256": "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52",
+    "size": 236985760
+  },
+  "minicpm": {
+    "repo": "mradermacher/MiniCPM4-0.5B-GGUF",
+    "revision": "232b2c20f1350b2dc667684f88c0737d7a070c2f",
+    "file": "MiniCPM4-0.5B.Q4_K_M.gguf",
+    "sha256": "c77c0e149683e2d29c5537128b7679fa7e3c6205c91021dc11f465b9424ac231",
+    "size": 278689216
+  },
+  "ernie": {
+    "repo": "unsloth/ERNIE-4.5-0.3B-PT-GGUF",
+    "revision": "32b9743ef4cb56af53d71a6ab4b822d191ccb4fc",
+    "file": "ERNIE-4.5-0.3B-PT-Q4_K_M.gguf",
+    "sha256": "9842768d0fa26c6565611161c2d6135e79275a3726141478719cfa191cc670dd",
+    "size": 240645600
+  },
+  "smol": {
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+    "file": "smollm2-360m-instruct-q8_0.gguf",
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+    "size": 386404992
+  },
+  "tinyllama": {
+    "repo": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+    "revision": "52e7645ba7c309695bec7ac98f4f005b139cf465",
+    "file": "tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf",
+    "sha256": "9fecc3b3cd76bba89d504f29b616eedf7da85b96540e490ca5824d3f7d2776a0",
+    "size": 668788096
+  },
+  "olmo": {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+    "revision": "62f8c199538474c3e33ed5d7e0580abd66686a27",
+    "file": "OLMo-2-0425-1B-Instruct-Q4_K_M.gguf",
+    "sha256": "abd8187934a438fbf7cfff0a1de5b9d2793ce913f158794df1951dcba6c93cc6",
+    "size": 935515296
+  },
+  "danube": {
+    "repo": "mradermacher/h2o-danube2-1.8b-chat-GGUF",
+    "revision": "6e8c26c460953c2a2d841fcce23d5f9b381348c0",
+    "file": "h2o-danube2-1.8b-chat.Q4_K_M.gguf",
+    "sha256": "7662bd9a45d5ee904b3e756388dba310f0bb16b9a8a9900afd52d95a37f5ff2b",
+    "size": 1112145984
+  }
+}

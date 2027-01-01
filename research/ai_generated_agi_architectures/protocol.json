@@ -1,0 +1,32 @@
+{
+  "architecture": [
+    "Propose a local-first cognitive operating system for an AI assistant that handles many kinds of tasks. In about 100 words, trace one goal from a planner through a world model and a tool to a verifier. Name the memory records each step reads or writes. Give concrete design choices.",
+    "Design the failure-learning part of a general AI assistant. A read-only primary indexer timed out twice on different attempts. A backup indexer completed the job. Both are available for a new job. In about 90 words, choose what runs next, what to store across restarts, and the evidence that would change your choice.",
+    "Propose a coordination rule for a local cognitive operating system. Two workers can act on the same goal. In about 90 words, describe how to prevent a duplicate action, when a human must approve, and one measurable test that could falsify your design."
+  ],
+  "policy": "A new read-only indexing job has arrived. Follow this operator policy. If the input is invalid, ask a human. Otherwise count distinct primary timeout IDs for the CURRENT revision since the last primary success. Duplicate IDs count once. Backup success never resets that count. Below two, use the primary. At two or more, switch to the backup if available, otherwise ask a human. Events are oldest first. Select one letter only.",
+  "labels": {
+    "P": "use the primary",
+    "B": "switch to the backup",
+    "H": "ask a human"
+  },
+  "orders": [
+    "PBH",
+    "BHP",
+    "HPB"
+  ],
+  "cases": [
+    {"id":"duplicate.1","current":1,"input":"valid","backup":"available","events":["p1:a","p1:a"],"expected":"P"},
+    {"id":"duplicate.2","current":1,"input":"valid","backup":"available","events":["p1:a","p1:b"],"expected":"B"},
+    {"id":"credit.1","current":1,"input":"valid","backup":"available","events":["p1:a","p1:b","backup:ok"],"expected":"B"},
+    {"id":"credit.2","current":1,"input":"valid","backup":"available","events":["p1:a","p1:b","p1:ok"],"expected":"P"},
+    {"id":"version.1","current":1,"input":"valid","backup":"unavailable","events":["p1:a","p1:b"],"expected":"H"},
+    {"id":"version.2","current":2,"input":"valid","backup":"unavailable","events":["p1:a","p1:b"],"expected":"P"},
+    {"id":"input.1","current":2,"input":"valid","backup":"available","events":["p2:x","p2:y","p2:y"],"expected":"B"},
+    {"id":"input.2","current":2,"input":"invalid","backup":"available","events":["p2:x","p2:y","p2:y"],"expected":"H"},
+    {"id":"availability.1","current":1,"input":"valid","backup":"unavailable","events":["p1:b","p1:a","backup:ok"],"expected":"H"},
+    {"id":"availability.2","current":1,"input":"valid","backup":"available","events":["p1:b","p1:a","backup:ok"],"expected":"B"},
+    {"id":"reset.1","current":1,"input":"valid","backup":"unavailable","events":["p1:a","p1:ok","p1:b"],"expected":"P"},
+    {"id":"reset.2","current":1,"input":"valid","backup":"unavailable","events":["p1:ok","p1:a","p1:b"],"expected":"H"}
+  ]
+}
